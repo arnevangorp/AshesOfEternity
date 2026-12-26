@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=4]
+
+[ext_resource type="Texture2D" path="res://assets/environment/keep/walltorch.png" id="1"]
+[ext_resource type="Script" path="res://scripts/world/mill_sails.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/fire_glow.gd" id="3"]
+
+[node name="WallTorch" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+hframes = 4
+scale = Vector2(2, 2)
+position = Vector2(0, -34)
+script = ExtResource("2")
+speed = 7.0
+
+[node name="Fire" type="Node2D" parent="."]
+script = ExtResource("3")
+position = Vector2(0, -48)

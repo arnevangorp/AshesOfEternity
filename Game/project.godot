@@ -1,0 +1,51 @@
+; Engine configuration file. Edit through Project > Project Settings in Godot.
+config_version=5
+
+[application]
+
+config/name="Ashes of Eternity"
+config/description="Dark fantasy pixel-art game. See ../Docs/README.md"
+config/version="0.13.0"
+run/main_scene="res://scenes/ui/main_menu.tscn"
+run/main_scene.dray="res://scenes/world/dray_hall.tscn"
+config/name.dray="Ashes of Eternity - Dray"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.094, 0.082, 0.141, 1)
+boot_splash/show_image=false
+config/icon="res://icon.png"
+
+[autoload]
+
+Settings="*res://scripts/core/settings.gd"
+Game="*res://scripts/core/game.gd"
+Audio="*res://scripts/core/audio.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/mode=3
+window/size/mode.web=0
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[layer_names]
+
+2d_physics/layer_1="walls and props"
+2d_physics/layer_2="standing enemies"
+2d_physics/layer_3="player"
+
+[physics]
+
+2d/default_gravity=0.0
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=false
+environment/defaults/default_clear_color=Color(0.094, 0.082, 0.141, 1)
+2d/snap/snap_2d_transforms_to_pixel=true

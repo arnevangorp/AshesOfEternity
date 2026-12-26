@@ -1,0 +1,253 @@
+{
+ "_readme": "One quest per level. kind ogres = bring down every ogre, prisoners = untie everybody. levers = let go every winch. take = fetch the thing named in item, then the gate opens without going back. key_item = the KeyPost with the key, opens = what it opens (cells need no opens), no_return = the gate opens as soon as everybody is free. key_holder = the ogre who carries the key of the cells. ask = first talk, waiting = while busy, thanks = last talk, afterwards the gate opens. side_key = a key for cells that are not part of the task. hint = show the way to what is left when only this many remain.",
+ "village": {
+  "kind": "ogres",
+  "hint": 3,
+  "meet": "Talk to the village chief at the well.",
+  "busy": "Ogres incapacitated: %d of %d",
+  "goal": "Incapacitate every ogre in and around the village.",
+  "back": "The village is safe. Go back to the chief.",
+  "done": "The gate is open. Go through.",
+  "barred_meet": "The gate is barred. Talk to the village chief first",
+  "barred_busy": "The gate is barred. Ogres still hold the village",
+  "barred_back": "The gate is barred. The village chief can open it",
+  "ask": [
+   "Traveler! Thank goodness. I'm the chief here. Chief of a well, eleven chickens and a lot of ogres, at the moment.",
+   "I can't save everybody. Every night they drag somebody off, through that big gate, to their torture chamber.",
+   "And nobody there can die. I'll let you think about that for a second. I think about it every night.",
+   "So, please. Put every ogre in and around this village on his knees. Then I'll open the gate for you. I'd offer gold, but it's really just the chickens."
+  ],
+  "waiting": [
+   "There are still some standing! Try the quiet corners, the cave, the old ruins across the river. They like corners.",
+   "I counted my people again this morning. Two fewer. I counted three times, hoping I was just bad at it."
+  ],
+  "thanks": [
+   "It's quiet. Hear that? That's quiet! I'd forgotten it makes that sound.",
+   "You gave us our village back. Thank you, traveler. From all of us. From the chickens too.",
+   "The bar's off the gate. My people are somewhere behind it. If you find them, tell them they can come home. Tell them there's soup."
+  ],
+  "after": [
+   "The gate's open. Go on, before I ask you to stay for dinner and it gets awkward.",
+   "There's a bell in the old mill. We rang it when somebody died. If it ever rings again, I won't be sad. Tell him that, if you find him."
+  ]
+ },
+ "ruins": {
+  "kind": "prisoners",
+  "hint": 1,
+  "meet": "Talk to the woman by the road.",
+  "busy": "Villagers freed: %d of %d",
+  "goal": "Free the three villagers in the ruins.",
+  "back": "Everybody is free. Go back to the runaway.",
+  "done": "The gate is unlocked. Go through.",
+  "barred_meet": "The gate is locked. Maybe somebody nearby has a key",
+  "barred_busy": "The gate is locked. Free the villagers first",
+  "barred_back": "The gate is locked. The runaway has the key",
+  "ask": [
+   "Get DOWN! ... Sorry. Hello. The chief sent you? Then he still remembers us! I owe that man an apology.",
+   "They stop here for a rest on the way to the torture chamber. I got out of my ropes. The other three didn't. I've got very thin wrists.",
+   "One's up in the ring of stones, one's on the square, one's in the ring below. With ogres around them, standing there like they've paid for it.",
+   "Untie them, please. I stole the key to the gate. I don't know why, I panicked. It's yours when they're free."
+  ],
+  "waiting": [
+   "Bring down whoever's on guard, then untie them. I'd help, but I'd scream the whole time.",
+   "They tie those ropes so tight. I still feel them when I'm trying to sleep."
+  ],
+  "thanks": [
+   "All three! They ran right past me! The old one waved with his stick and nearly fell over!",
+   "Here's the key. And mind the big one in front of the gate. He's in a mood. He's always in a mood.",
+   "We're going home. Home! I haven't said that word out loud in years. Home, home, home. Thank you."
+  ],
+  "after": [
+   "Funny, the road home looks a lot shorter than the road here did.",
+   "They didn't scream at night, you know, the others. They only asked. Always the same thing: when does it stop?"
+  ]
+ },
+ "keep": {
+  "kind": "prisoners",
+  "key_holder": "Jailer",
+  "hint": 3,
+  "meet": "Talk to the smith by the road.",
+  "busy": "Cells opened: %d of %d",
+  "goal": "Take the cell key from the big jailer in the torture chamber.",
+  "key_found": "You have the cell key. Open the three cells below the torture chamber.",
+  "back": "The cells are empty. Go back to the smith.",
+  "done": "The bars in front of the great stairs are down. Go up to the arena.",
+  "barred_meet": "The gate is shut.",
+  "barred_busy": "The gate is shut.",
+  "barred_back": "The gate is shut.",
+  "ask": [
+   "Not so loud! ... You're the one from the village? Really? I pictured somebody taller.",
+   "I'm the smith. I made every lock in this place, with an ogre breathing down my neck. And I mean breathing. My daughter's sitting behind one of them.",
+   "There are three people in the cells below the torture chamber. The jailer has the key. You can't miss him, he's the size of a shed.",
+   "Open those cells, and I'll drop the bars at the great stairs for you. I know exactly where that chain is weak. I'm the one who made it weak."
+  ],
+  "waiting": [
+   "Torture chamber's on the east side, past the courtyard. The cells are one floor down, steps on the far right. I drew you a map in my head.",
+   "The jailer never sleeps. He makes sure nobody else does either."
+  ],
+  "thanks": [
+   "She walked straight past the guards and slapped me for crying. That's my girl!",
+   "A deal's a deal. The bars are down. Up the great stairs there's the arena, and behind the arena's the way out.",
+   "But Vargun's up there, the Warden. Only the King's above him. He likes to talk first. Let him. And then don't stand where that sword's going."
+  ],
+  "after": [
+   "Have a drink from the lily font before you go up. And watch the ground. When it moves, you move.",
+   "All my life I've made locks. Just once I'd like to make something that opens and stays open."
+  ]
+ },
+ "camp": {
+  "kind": "take",
+  "item": "KeyPost",
+  "hint": 1,
+  "meet": "Talk to the man by the road.",
+  "busy": "Take the gate key at the stone hall. Try not to be seen.",
+  "goal": "Sneak to the stone hall and take the gate key.",
+  "back": "You have the key.",
+  "done": "You have the key! Go to the horn gate, north-east.",
+  "barred_meet": "The gate is locked. The key must be somewhere in the camp",
+  "barred_busy": "The gate is locked. The key hangs at the big stone hall",
+  "barred_back": "The gate is locked",
+  "ask": [
+   "Down! Down! ... It's me, the boatman! You got me out of that cell, so today I'm showing you a road. We're even after this.",
+   "This is Last Hearth, the biggest ogre camp on the river. Twenty of them, and they all snore. You know the rules: behind them, never in front of them, and no running.",
+   "The key to the horn gate hangs next to the door of the big stone hall, across the bridge. Take it, go around the east side, up to the gate. Easy. I'm lying, but it helps to say it.",
+   "Oh, and the chief's asleep in that hall. He keeps something behind his chair, something ice cold. I brought it up the river for him a hundred years ago. I've worn two pairs of socks ever since.",
+   "And if you ever need to go back to the cave, my boat's at the end of the small road in the south. Don't scratch it."
+  ],
+  "waiting": [
+   "Behind them, never in front. And no running! I'm whispering this very loudly.",
+   "The stone hall, across the bridge. The key's on a post beside the door."
+  ],
+  "thanks": [],
+  "after": [
+   "You've got it? You've GOT it! Off you go then, horn gate, all the way up in the north-east. I'll keep the boat ready, just in case.",
+   "They're no different from us, you know. I heard one of them at the river one night. He asked the water why he's still here. The water didn't know either. We just sat there, the three of us."
+  ]
+ },
+ "cave": {
+  "kind": "prisoners",
+  "key_item": "CaveKey",
+  "opens": "CaveBars",
+  "no_return": true,
+  "hint": 3,
+  "meet": "Talk to the woman by the road.",
+  "busy": "Miners freed: %d of %d",
+  "goal": "Sneak into the wooden fortress and take the key of the gold cave.",
+  "goal_after": "Free the three miners in the gold cave.",
+  "key_found": "You have the key! The gold cave is open. Free the three miners.",
+  "back": "Everybody is free.",
+  "done": "Everybody is free. The miners pull the barrier away. Take the road in the east.",
+  "barred_meet": "A barrier of logs. Somebody has to pull it away from the inside",
+  "barred_busy": "A barrier of logs. The miners know how it opens",
+  "barred_back": "A barrier of logs",
+  "ask": [
+   "Psst! Over here, dear! You opened my cell in the keep. I didn't go home. I know, I know. I went looking for my family.",
+   "My brother, his boy and his girl. They dig gold for the ogres, in that cave behind the fortress. My brother says it's only temporary. He's been saying that for four hundred years.",
+   "Now, don't march in there waving your sword. See the light on the ground? That's where an ogre's looking. Stay behind him, and walk. If you run, he'll hear you. If you sneeze, too.",
+   "In the high grass they can't see you at all. Hit one who hasn't noticed you, and he's on his knees before he can say ow. And if they do spot you: get out of sight and wait. They give up quickly. They're very bored.",
+   "The cave key hangs in the yard of the fortress. The front gate's barred from the inside. But there's a small road going up on the left, and at the back the fence has a gap. I made that fence. I made that gap, too."
+  ],
+  "waiting": [
+   "The small road on the left, up the stairs, around the back. Slow feet, dear.",
+   "The key's in the yard, close to the fire. The cave's right next to the fortress."
+  ],
+  "thanks": [],
+  "after": [
+   "All three! I heard them laughing! My brother laughs like a donkey. I'd missed it so much. Go on, the road in the east is open.",
+   "He says the digging wasn't the worst part. The worst part was knowing there'd be a tomorrow. There always is one, isn't there."
+  ]
+ },
+ "field": {
+  "kind": "prisoners",
+  "no_return": true,
+  "hint": 3,
+  "meet": "Talk to the soldier behind the bridge.",
+  "busy": "Dug out: %d of %d",
+  "goal": "The ogres bury people alive. Find the five graves and dig them out.",
+  "goal_after": "Dig out the five people who were buried alive.",
+  "back": "They are all out of the ground.",
+  "done": "All five are out of the ground. They lift the old gate in the north-east for you.",
+  "barred_meet": "An iron gate, stuck in its frame. One person alone cannot lift it",
+  "barred_busy": "The gate is too heavy for one person. The buried soldiers could help",
+  "barred_back": "The gate is too heavy",
+  "ask": [
+   "Mind my legs, please! I can still feel them. A thousand years, and people still step on them.",
+   "We were the army of the lily. We lost this battle on the day Death fell. Spears, arrows, that ridiculous sword out there. And nobody died. We just ... never got up again.",
+   "The ogres couldn't sleep because we talk so much. So now they bury us, one by one, and pile earth on top until it's quiet. I've had worse neighbours. But not many.",
+   "Five of us are down there. Wide awake. When the wind drops, I can hear them knocking.",
+   "Dig them out, will you? I can't promise they'll thank you. Some of them asked for it. But nobody should have to lie in the dark, waiting for something that isn't coming."
+  ],
+  "waiting": [
+   "Listen for the knocking. Two of them are in the north, by the old stones. One's in the west by the water, one's at the southern stairs. And two big fellows are carrying somebody to the open grave in the east.",
+   "I shouted down that you're coming. I don't think they believed me. I've shouted things before."
+  ],
+  "thanks": [],
+  "after": [
+   "I counted the voices tonight. All of them above the ground, all of them complaining. Best night since the war.",
+   "If you ever find the one who used to come for us, tell him we're not afraid of him any more. We had him all wrong. Tell him we're ready when he is."
+  ]
+ },
+ "fortress": {
+  "kind": "prisoners",
+  "key_item": "CellKey",
+  "no_return": true,
+  "hint": 4,
+  "meet": "Talk to the captain by the bridge.",
+  "busy": "Cells opened: %d of %d",
+  "goal": "Get into the fortress and take the cell key from the feast hall.",
+  "goal_after": "Open the four cells on the second floor.",
+  "key_found": "You have the cell key! The cells are one floor down.",
+  "back": "The cells are empty.",
+  "done": "The bars at the great stairs are down. Somebody sits on the throne.",
+  "barred_meet": "The door is shut.",
+  "barred_busy": "The door is shut.",
+  "barred_back": "The door is shut.",
+  "ask": [
+   "There you are! We old ones took the shortcut through the wood. When you've got a thousand years, you find all the shortcuts.",
+   "This is the Horned Fortress. The King left it a hundred years ago. Went up to his palace and shut the door. But at night there's still a light on in the throne hall. So either somebody's up there, or it's a very big candle.",
+   "There are four people in the cells. I asked an ogre once what they'd done. He'd forgotten. He just brings the bread, he said. He looked embarrassed.",
+   "The main gate's barred from the inside. But follow the road around the wall, to the right. There's a hole in the rock where they throw out their rubbish. It comes out in the yard. Hold your nose.",
+   "The key's in the feast hall, all the way up behind the garden. Open those cells. One of the four built the winch for the great stairs, and there's no other way up."
+  ],
+  "waiting": [
+   "Road to the right, around the wall, hole in the rock. You'll smell it.",
+   "The key's in the feast hall, behind the garden. The cells are one floor below."
+  ],
+  "thanks": [],
+  "after": [
+   "Listen. No bars, no chains. Who'd have thought a castle could be this quiet?",
+   "When you're up there: he's not a bad one, that fellow on the chair. He sent us blankets once. He asked us not to tell anybody. ... Oh. Well, now I've told you."
+  ]
+ },
+ "palace": {
+  "kind": "levers",
+  "side_key": "CellKey",
+  "side_found": "A key, with a note on it: cells. Three of them are still in use.",
+  "no_return": true,
+  "hint": 3,
+  "meet": "Talk to the old servant in the hall.",
+  "busy": "Chains loose: %d of %d",
+  "goal": "Loosen three chains: guards' room, forge, feast hall.",
+  "back": "The chains are loose.",
+  "done": "The bars at the great stairs are down. Go up.",
+  "barred_meet": "The gate is shut.",
+  "barred_busy": "The gate is shut.",
+  "barred_back": "The gate is shut.",
+  "ask": [
+   "You came in through the front door! Nobody's done that since the King shut it. I had to think what one says. Welcome? Is it welcome? Let's go with welcome.",
+   "Every evening for four hundred years I've carried his dinner up those stairs. And every evening I carry it down again. He doesn't eat. He looks at it, and he says: thank you, that looks lovely.",
+   "A hundred years ago he had bars put in front of the stairs. Three chains hold them: one where the guards sleep, one in the forge, one in the feast hall. He said: if anybody wants to see me THAT badly, let them work for it.",
+   "That gate in the middle only looks locked. Just push. It's heavy, it's old and it groans. We've a lot in common.",
+   "And one more thing. If you can really do what they say you can do ... would you see to him first? I can wait. Waiting's most of the job."
+  ],
+  "waiting": [
+   "Three chains! The guards' room is behind this gate, the forge is to the right of it, and the feast hall's at the top.",
+   "The key to the cells hangs in the armoury, down on the right. I'm not allowed to tell you that. I've forgotten who said so, so there we are."
+  ],
+  "thanks": [],
+  "after": [
+   "The bars are down! I heard it! I put my tray on the floor and just stood there. I never put my tray on the floor.",
+   "Go on up. I'm not carrying his dinner today. It's my first evening off, ever. What do people do? Do they sit?"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/station.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/test_room/prop_brazier.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_flame.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_glow.png" id="4"]
+
+[sub_resource type="CircleShape2D" id="s1"]
+radius = 9
+
+[sub_resource type="CanvasItemMaterial" id="s2"]
+blend_mode = 1
+
+[node name="EmberBrazier" type="StaticBody2D"]
+script = ExtResource("1")
+kind = "brazier"
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("s1")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -14.0)
+
+[node name="Extra" type="Sprite2D" parent="."]
+position = Vector2(0, -33)
+texture = ExtResource("3")
+hframes = 6
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("s2")
+texture = ExtResource("4")
+position = Vector2(0, -34)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.95, 0.5, 0.25, 0.55)

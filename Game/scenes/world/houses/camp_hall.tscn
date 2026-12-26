@@ -1,0 +1,193 @@
+[gd_scene load_steps=25 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/house_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/camp/hall_room.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/camp/furs_a.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/camp/furs_b.png" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/props/camp/cookfire.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/camp/throne.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/camp/weaponrack.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/camp/longtable.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/barrel.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/crate.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/woodpile_small.tscn" id="11"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/world/treasure.gd" id="13"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_glow.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/environment/camp/goldkey.png" id="15"]
+[ext_resource type="Script" path="res://scripts/world/calling.gd" id="16"]
+[ext_resource type="Script" path="res://scripts/world/sleeper.gd" id="17"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(560, 76)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(64, 320)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(250, 60)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(90, 30)
+
+[sub_resource type="RectangleShape2D" id="s5"]
+size = Vector2(40, 30)
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(30, 24)
+
+[sub_resource type="RectangleShape2D" id="s7"]
+size = Vector2(84, 22)
+
+[node name="Hall" type="Node2D"]
+script = ExtResource("1")
+exit_point = Vector2(320, 302)
+y_sort_enabled = true
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -10
+
+[node name="Furs_a" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+position = Vector2(452, 244)
+scale = Vector2(2, 2)
+z_index = -9
+
+[node name="Furs_b" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+position = Vector2(176, 172)
+scale = Vector2(2, 2)
+z_index = -9
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 78)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(44, 220)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(596, 220)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(160, 352)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(480, 352)
+shape = SubResource("s3")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 368)
+shape = SubResource("s4")
+
+[node name="Wall7" type="CollisionShape2D" parent="Walls"]
+position = Vector2(86, 322)
+shape = SubResource("s5")
+
+[node name="Wall8" type="CollisionShape2D" parent="Walls"]
+position = Vector2(554, 322)
+shape = SubResource("s5")
+
+[node name="Wall9" type="CollisionShape2D" parent="Walls"]
+position = Vector2(82, 122)
+shape = SubResource("s6")
+
+[node name="Wall10" type="CollisionShape2D" parent="Walls"]
+position = Vector2(558, 122)
+shape = SubResource("s6")
+
+[node name="Fire" parent="." instance=ExtResource("5")]
+position = Vector2(320, 232)
+
+[node name="Throne" parent="." instance=ExtResource("6")]
+position = Vector2(320, 150)
+
+[node name="Rack" parent="." instance=ExtResource("7")]
+position = Vector2(490, 140)
+
+[node name="Table" parent="." instance=ExtResource("8")]
+position = Vector2(170, 268)
+
+[node name="Barrel" parent="." instance=ExtResource("9")]
+position = Vector2(104, 166)
+
+[node name="Barrel2" parent="." instance=ExtResource("9")]
+position = Vector2(134, 150)
+
+[node name="Crate" parent="." instance=ExtResource("10")]
+position = Vector2(536, 186)
+
+[node name="Logs" parent="." instance=ExtResource("11")]
+position = Vector2(520, 290)
+
+[node name="Chair" type="Node2D" parent="."]
+script = ExtResource("12")
+position = Vector2(330, 166)
+find_id = "hall_chair"
+label = "Look at the chair"
+text = "One trunk, two tusks, worn smooth by a very large back. On the left side the dust is gone, as if somebody often leans over there."
+reach = 34.0
+
+[node name="Meal" type="Node2D" parent="."]
+script = ExtResource("12")
+position = Vector2(170, 282)
+find_id = "hall_meal"
+label = "Look at the table"
+text = "Bread, meat, a bowl of beans. All of it cut into very exact halves."
+reach = 44.0
+
+[node name="Tools" type="Node2D" parent="."]
+script = ExtResource("12")
+position = Vector2(490, 150)
+find_id = "hall_tools"
+label = "Look at the rack"
+text = "Hammers and hooks. All of them clean. One has a flower scratched into the grip."
+reach = 44.0
+
+[node name="GoldKey" type="Node2D" parent="."]
+script = ExtResource("13")
+position = Vector2(262, 142)
+thing = "gold_key"
+label = "Reach behind the chair"
+text = "Behind the chair, in a crack of the wall, something is cold as ice. A golden key. Somewhere far away, somebody breathes in."
+again = "Only the crack in the wall is left. It is still cold."
+goal = "The golden key! The boat in the south-west goes back to the gold cave."
+reach = 38.0
+
+[node name="Glow" type="Sprite2D" parent="GoldKey"]
+texture = ExtResource("14")
+position = Vector2(0, -22)
+scale = Vector2(1.6, 1.6)
+modulate = Color(0.7, 0.62, 1, 0.4)
+
+[node name="Key" type="Sprite2D" parent="GoldKey"]
+texture = ExtResource("15")
+position = Vector2(0, -24)
+rotation = 0.5
+
+[node name="Call" type="Node2D" parent="."]
+script = ExtResource("16")
+position = Vector2(236, 150)
+gone_with = "gold_key"
+
+[node name="Chief" type="AnimatedSprite2D" parent="."]
+script = ExtResource("17")
+position = Vector2(456, 262)
+
+[node name="ChiefBody" type="StaticBody2D" parent="."]
+position = Vector2(456, 254)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="ChiefBody"]
+shape = SubResource("s7")

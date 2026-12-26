@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credits: Ashes of Eternity</title>
+<meta name="description" content="Who made Ashes of Eternity, what it is made with, and which games it learned from.">
+<meta property="og:title" content="Ashes of Eternity">
+<meta property="og:description" content="Who made Ashes of Eternity, what it is made with, and which games it learned from.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/share.jpg">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/im-fell-english-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="t_credits" class="thanks" data-world="lilies">
+<a class="skip" href="#main" data-t="skip">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/icons/favicon.png" alt="" width="28" height="28"><span>Ashes of Eternity</span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="index.html" data-t="home">Home</a>
+    <a href="codex.html" data-t="codex">Codex</a>
+    <a href="play.html" data-t="play">Play</a>
+    <a href="credits.html" aria-current="page" data-t="credits">Credits</a>
+  </nav>
+  <div class="tools">
+    <label class="lang"><span class="sr" data-t="language">Language</span><select id="lang"></select></label>
+  </div>
+</header>
+
+<main id="main" class="credits" data-zone="glade">
+  <article class="roll panel" id="roll">
+    <h1 data-t="credits">Credits</h1>
+    <section class="who">
+      <div class="who-fig" data-fig="traveler"></div>
+      <div><h2>Arne Van Gorp</h2><p data-t="m_arne"></p></div>
+    </section>
+    <section class="who">
+      <div class="who-fig" data-fig="wisp"></div>
+      <div><h2>Claude</h2><p data-t="m_claude"></p><p class="small" data-t="m_claude_note"></p></div>
+    </section>
+    <section>
+      <h2 data-t="m_games"></h2>
+      <dl class="list">
+        <div><dt lang="en">Hyper Light Drifter</dt><dd><span data-t="m_hld"></span> <span class="by">Heart Machine</span></dd></div>
+        <div><dt lang="en">Elden Ring</dt><dd><span data-t="m_elden"></span> <span class="by">FromSoftware, Bandai Namco</span></dd></div>
+        <div><dt lang="en">Pokémon</dt><dd><span data-t="m_poke"></span> <span class="by">Game Freak, Nintendo, The Pokémon Company</span></dd></div>
+      </dl>
+      <p class="small" data-t="m_games_note"></p>
+    </section>
+    <section>
+      <h2 data-t="m_tools"></h2>
+      <dl class="list">
+        <div><dt lang="en">Godot Engine 4.7</dt><dd><span data-t="m_godot"></span> <span class="by">Juan Linietsky, Ariel Manzur, Godot Engine contributors</span> <a href="game/LICENSE-Godot.txt" lang="en">MIT License</a></dd></div>
+        <div><dt lang="en">Python</dt><dd><span data-t="m_python"></span> <span class="by">NumPy, SciPy, OpenCV, Pillow, PyMaxflow, fontTools</span></dd></div>
+      </dl>
+    </section>
+    <section>
+      <h2 data-t="m_fonts"></h2>
+      <dl class="list">
+        <div><dt lang="en">IM Fell English SC</dt><dd><span class="by">Igino Marini</span> <a href="assets/fonts/LICENSE-IMFellEnglishSC.txt" lang="en">Open Font License</a></dd></div>
+        <div><dt lang="en">Alegreya</dt><dd><span class="by">Juan Pablo del Peral, Huerta Tipográfica</span> <a href="assets/fonts/LICENSE-Alegreya.txt" lang="en">Open Font License</a></dd></div>
+        <div><dt lang="en">Jersey 15</dt><dd><span class="by">The Soft Type Project Authors</span> <a href="assets/fonts/LICENSE-Jersey15.txt" lang="en">Open Font License</a></dd></div>
+        <div><dt lang="en">Tiny5</dt><dd><span class="by">The Tiny5 Project Authors</span> <a href="assets/fonts/LICENSE-Tiny5.txt" lang="en">Open Font License</a></dd></div>
+      </dl>
+      <p class="small"><span data-t="m_ofl"></span></p>
+    </section>
+    <p class="last" data-t="m_last"></p>
+  </article>
+</main>
+
+<footer class="foot">
+  <p class="copy">© 2026 Arne Van Gorp</p>
+  <p><span data-t="f_version">Ashes of Eternity, early version 0.13</span></p>
+  <p><a href="credits.html" data-t="credits">Credits</a></p>
+</footer>
+<script src="lang/en.js"></script>
+<script src="js/site.js"></script>
+<script src="data/world.js"></script>
+<script src="js/world.js"></script>
+<script src="data/sprites.js"></script>
+<script src="js/life.js"></script>
+<script src="js/credits.js"></script>
+</body>
+</html>

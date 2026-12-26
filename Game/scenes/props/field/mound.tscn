@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/grave.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/field/mound.png" id="2"]
+[ext_resource type="Script" path="res://scripts/actors/actor_visual.gd" id="3"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(108, 34)
+
+[node name="Grave" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Hole" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+hframes = 4
+scale = Vector2(2, 2)
+position = Vector2(0, -60)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("s1")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+script = ExtResource("3")

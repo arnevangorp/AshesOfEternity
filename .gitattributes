@@ -1,0 +1,18 @@
+# Same line endings on every computer
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Never touch these, they are not text
+*.png binary
+*.webp binary
+*.jpg binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.woff2 binary
+*.npz binary
+*.pck binary
+*.wasm binary
+*.packed binary

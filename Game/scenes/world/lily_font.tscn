@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/station.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/test_room/prop_shrine.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_glow.png" id="3"]
+
+[sub_resource type="CapsuleShape2D" id="s1"]
+radius = 9
+height = 27
+
+[sub_resource type="CanvasItemMaterial" id="s2"]
+blend_mode = 1
+
+[node name="LilyFont" type="StaticBody2D"]
+script = ExtResource("1")
+kind = "shrine"
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("s1")
+rotation = 1.5708
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -22.0)
+
+[node name="Extra" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("s2")
+texture = ExtResource("3")
+position = Vector2(0, -18)
+scale = Vector2(1.3, 1.3)
+modulate = Color(0.55, 0.85, 0.9, 0.5)

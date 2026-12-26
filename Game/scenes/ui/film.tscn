@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/film.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/intro_words.gd" id="2"]
+
+[node name="Film" type="Control"]
+script = ExtResource("1")
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Pictures" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Words" type="Control" parent="."]
+script = ExtResource("2")
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="Fade" type="ColorRect" parent="."]
+color = Color(0, 0, 0, 0)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0

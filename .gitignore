@@ -1,0 +1,34 @@
+# --- Godot: made again by the editor on every computer ---
+.godot/
+.import/
+export_credentials.cfg
+*.tmp
+
+# --- Built games: too big for GitHub (limit 100 MB for one file). Build them again, or put them in a Release ---
+Builds/*
+!Builds/README.md
+
+# --- The Godot editor itself: download it from godotengine.org ---
+Tools/Godot/
+
+# --- Packed copies ---
+*.zip
+*.7z
+*.rar
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+Tools/art_pipeline/_build/
+
+# --- Old versions that wait to be deleted ---
+_to_delete/
+
+# --- Windows, Mac and code editors ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log

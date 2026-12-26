@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/village_gate.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/village/gate.png" id="2"]
+[ext_resource type="Script" path="res://scripts/world/fire_glow.gd" id="3"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(186, 24)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(96, 24)
+
+[node name="VillageGate" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+hframes = 2
+scale = Vector2(2, 2)
+position = Vector2(0, -94)
+
+[node name="PostWest" type="CollisionShape2D" parent="."]
+position = Vector2(-139, -12)
+shape = SubResource("s1")
+
+[node name="PostEast" type="CollisionShape2D" parent="."]
+position = Vector2(139, -12)
+shape = SubResource("s1")
+
+[node name="Door" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("s2")
+
+[node name="Fire1" type="Node2D" parent="."]
+script = ExtResource("3")
+position = Vector2(-74, -116)
+
+[node name="Fire2" type="Node2D" parent="."]
+script = ExtResource("3")
+position = Vector2(74, -116)

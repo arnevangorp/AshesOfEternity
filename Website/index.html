@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashes of Eternity: a world where nobody can die</title>
+<meta name="description" content="A free pixel-art action game in your browser. Nobody has died for a thousand years, and one traveler sets out to bring mercy back to the world.">
+<meta property="og:title" content="Ashes of Eternity">
+<meta property="og:description" content="A free pixel-art action game in your browser. Nobody has died for a thousand years, and one traveler sets out to bring mercy back to the world.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/share.jpg">
+<link rel="icon" href="assets/icons/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/im-fell-english-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="t_home" class="home" data-world="home">
+<a class="skip" href="#main" data-t="skip">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/icons/favicon.png" alt="" width="28" height="28"><span>Ashes of Eternity</span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="index.html" aria-current="page" data-t="home">Home</a>
+    <a href="codex.html" data-t="codex">Codex</a>
+    <a href="play.html" data-t="play">Play</a>
+    <a href="credits.html" data-t="credits">Credits</a>
+  </nav>
+  <div class="tools">
+    <label class="lang"><span class="sr" data-t="language">Language</span><select id="lang"></select></label>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-art"><canvas id="scene" aria-hidden="true"></canvas></div>
+    <div class="hero-in">
+      <h1><img class="logo" src="assets/hero/night/title.png" alt="Ashes of Eternity" width="176" height="58"></h1>
+      <div class="hero-words panel">
+        <p class="hero-line" data-t="h_line">Nobody has died for a thousand years. It is not the gift people hoped for.</p>
+        <p class="buttons"><a class="btn" href="play.html" data-t="h_play">Play in your browser</a><a class="btn quiet" href="codex.html" data-t="h_codex">Open the codex</a></p>
+        <p class="small" data-t="h_free">Free, with nothing to install. The first island of five is ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" data-zone="forest" aria-labelledby="film-t">
+    <div class="frame panel" id="frame">
+      <h2 id="film-t" data-t="s_title">How the world lost its end</h2>
+      <div class="picture" id="film-pic"></div>
+      <p class="says" id="film-says" aria-live="polite"></p>
+      <div class="film-bar"><button class="btn quiet" id="film-back" type="button" data-t="s_back">Back</button><ol class="film-dots" id="film-dots" aria-hidden="true"></ol><button class="btn" id="film-next" type="button" data-t="s_next">Next</button></div>
+    </div>
+  </section>
+
+  <div class="band village" data-zone="village"></div>
+
+  <section class="island" data-zone="island" aria-labelledby="island-t">
+    <div class="island-map panel" id="island-map"><img src="assets/maps/island.png" alt="" width="240" height="180"></div>
+    <div class="island-side panel">
+      <h2 id="island-t" data-t="i_title">The Ironfang Dominion</h2>
+      <p data-t="i_text">The first island belongs to the ogres.</p>
+      <article class="island-card" id="island-card" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <div class="band cliff" data-zone="cliff"></div>
+
+  <section class="how" data-zone="field" aria-labelledby="how-t">
+    <div class="how-words panel">
+      <h2 id="how-t" data-t="p_title">How you play</h2>
+      <p data-t="p_1"></p><p data-t="p_2"></p><p data-t="p_3"></p><p data-t="p_4"></p>
+      <figure><img id="shot" src="assets/shots/vines.webp" alt="" width="640" height="360" loading="lazy"><figcaption class="small" data-t="p_shot"></figcaption></figure>
+    </div>
+    <div class="how-keys panel">
+      <h3 data-t="c_title">Controls</h3>
+      <dl class="keys" id="keys"></dl>
+      <p class="small" data-t="c_note"></p>
+    </div>
+  </section>
+
+  <div class="band shore" data-zone="shore"></div>
+
+  <section class="later" data-zone="sea" aria-labelledby="later-t">
+    <img class="later-map" src="assets/maps/world.webp" alt="" width="640" height="360" loading="lazy">
+    <div class="later-words panel">
+      <h2 id="later-t" data-t="n_title">Four islands are still under the clouds</h2>
+      <p data-t="n_text"></p>
+      <p class="buttons"><a class="btn" href="play.html" data-t="h_play">Play in your browser</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="copy">© 2026 Arne Van Gorp</p>
+  <p><span data-t="f_version">Ashes of Eternity, early version 0.13</span></p>
+  <p><a href="credits.html" data-t="credits">Credits</a></p>
+</footer>
+<script src="lang/en.js"></script>
+<script src="js/site.js"></script>
+<script src="data/world.js"></script>
+<script src="js/world.js"></script>
+<script src="js/life.js"></script>
+<script src="data/codex.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

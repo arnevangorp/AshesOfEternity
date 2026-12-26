@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/torch.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/test_room/prop_brazier.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_flame.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_glow.png" id="4"]
+
+[sub_resource type="CanvasItemMaterial" id="s1"]
+blend_mode = 1
+
+[sub_resource type="CircleShape2D" id="s2"]
+radius = 8.0
+
+[node name="Torch" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("s2")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -14.0)
+
+[node name="Flame" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+hframes = 6
+position = Vector2(0, -33)
+
+[node name="Glow" type="Sprite2D" parent="."]
+material = SubResource("s1")
+texture = ExtResource("4")
+position = Vector2(0, -32)
+scale = Vector2(2, 2)
+modulate = Color(0.95, 0.55, 0.28, 0.5)

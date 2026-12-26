@@ -1,0 +1,1206 @@
+{
+ "_readme": "World map, made by Tools/pixel_kit/world_map.py. Places are in map pixels. The order of islands and nodes is the order of the story. scene empty = level is not built yet. weapon = planned weapon find. Names are working titles. hidden = only shown when the five islands are done.",
+ "islands": [
+  {
+   "id": "ironfang",
+   "name": "Ironfang Dominion",
+   "label": [
+    116,
+    172
+   ],
+   "view": [
+    0,
+    0
+   ],
+   "closed": [
+    8,
+    2
+   ],
+   "clouds": [
+    [
+     5,
+     3,
+     31
+    ],
+    [
+     2,
+     88,
+     29
+    ],
+    [
+     0,
+     163,
+     28
+    ],
+    [
+     7,
+     29,
+     71
+    ],
+    [
+     4,
+     95,
+     70
+    ],
+    [
+     6,
+     165,
+     74
+    ],
+    [
+     2,
+     3,
+     109
+    ],
+    [
+     3,
+     85,
+     109
+    ],
+    [
+     4,
+     147,
+     110
+    ],
+    [
+     4,
+     22,
+     138
+    ],
+    [
+     7,
+     114,
+     138
+    ],
+    [
+     5,
+     170,
+     132
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "level_1",
+     "label": "1",
+     "level": 1,
+     "place": 1,
+     "name": "The Village",
+     "kind": "level",
+     "pos": [
+      48,
+      130
+     ],
+     "scene": "res://scenes/world/level_1.tscn",
+     "weapon": "battle_axe"
+    },
+    {
+     "id": "level_2",
+     "label": "2",
+     "level": 1,
+     "place": 2,
+     "name": "The Old Ruins",
+     "kind": "level",
+     "pos": [
+      98,
+      129
+     ],
+     "scene": "res://scenes/world/level_2.tscn",
+     "weapon": "hand_axe_b"
+    },
+    {
+     "id": "level_3",
+     "label": "3",
+     "level": 1,
+     "place": 3,
+     "name": "The Warden's Keep",
+     "kind": "level",
+     "pos": [
+      62,
+      96
+     ],
+     "scene": "res://scenes/world/level_3.tscn",
+     "weapon": "stone_maul"
+    },
+    {
+     "id": "level_4",
+     "label": "4",
+     "level": 2,
+     "place": 1,
+     "name": "The Gold Cave",
+     "kind": "level",
+     "pos": [
+      82,
+      76
+     ],
+     "scene": "res://scenes/world/level_4.tscn",
+     "weapon": "mace"
+    },
+    {
+     "id": "level_5",
+     "label": "5",
+     "level": 2,
+     "place": 2,
+     "name": "Last Hearth",
+     "kind": "level",
+     "pos": [
+      140,
+      90
+     ],
+     "scene": "res://scenes/world/level_5.tscn",
+     "weapon": "sword_earth"
+    },
+    {
+     "id": "level_6",
+     "label": "6",
+     "level": 3,
+     "place": 1,
+     "name": "Field of the Great Sword",
+     "kind": "level",
+     "pos": [
+      148,
+      128
+     ],
+     "scene": "res://scenes/world/level_6.tscn",
+     "weapon": "greatsword"
+    },
+    {
+     "id": "level_7",
+     "label": "7",
+     "level": 3,
+     "place": 2,
+     "name": "The Horned Fortress",
+     "kind": "level",
+     "pos": [
+      188,
+      110
+     ],
+     "scene": "res://scenes/world/level_7.tscn",
+     "weapon": "war_hammer"
+    },
+    {
+     "id": "level_8",
+     "label": "8",
+     "level": 4,
+     "place": 1,
+     "name": "The King's Bridge",
+     "kind": "level",
+     "pos": [
+      186,
+      80
+     ],
+     "scene": "res://scenes/world/level_8.tscn",
+     "weapon": "spear"
+    },
+    {
+     "id": "palace",
+     "label": "",
+     "level": 4,
+     "place": 2,
+     "name": "Gorath's Palace",
+     "kind": "boss",
+     "pos": [
+      183,
+      60
+     ],
+     "scene": "res://scenes/world/palace.tscn",
+     "weapon": ""
+    },
+    {
+     "id": "secret",
+     "label": "",
+     "level": 0,
+     "place": 0,
+     "name": "The Lily Grave",
+     "kind": "secret",
+     "pos": [
+      78,
+      44
+     ],
+     "scene": "res://scenes/world/secret_1.tscn",
+     "weapon": "scythe"
+    }
+   ]
+  },
+  {
+   "id": "ashen",
+   "name": "Ashen Furnace",
+   "label": [
+    516,
+    174
+   ],
+   "view": [
+    320,
+    0
+   ],
+   "closed": [
+    418,
+    2
+   ],
+   "clouds": [
+    [
+     3,
+     413,
+     26
+    ],
+    [
+     7,
+     486,
+     37
+    ],
+    [
+     2,
+     558,
+     33
+    ],
+    [
+     5,
+     428,
+     75
+    ],
+    [
+     3,
+     518,
+     73
+    ],
+    [
+     2,
+     589,
+     68
+    ],
+    [
+     6,
+     413,
+     105
+    ],
+    [
+     2,
+     485,
+     110
+    ],
+    [
+     2,
+     570,
+     108
+    ],
+    [
+     3,
+     423,
+     146
+    ],
+    [
+     1,
+     515,
+     142
+    ],
+    [
+     2,
+     583,
+     139
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "ashen_1",
+     "label": "1",
+     "level": 1,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      458,
+      130
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_2",
+     "label": "2",
+     "level": 1,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      482,
+      124
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_3",
+     "label": "3",
+     "level": 1,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      448,
+      92
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_4",
+     "label": "4",
+     "level": 2,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      526,
+      100
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_5",
+     "label": "5",
+     "level": 2,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      540,
+      136
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_6",
+     "label": "6",
+     "level": 2,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      578,
+      128
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_7",
+     "label": "7",
+     "level": 3,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      608,
+      112
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_8",
+     "label": "8",
+     "level": 3,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      598,
+      82
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_boss",
+     "label": "",
+     "level": 3,
+     "place": 3,
+     "name": "Magma Knight",
+     "kind": "boss",
+     "pos": [
+      584,
+      62
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "ashen_secret",
+     "label": "",
+     "level": 0,
+     "place": 0,
+     "name": "",
+     "kind": "secret",
+     "pos": [
+      618,
+      82
+     ],
+     "scene": "",
+     "weapon": ""
+    }
+   ]
+  },
+  {
+   "id": "hollow",
+   "name": "Hollow Crossing",
+   "label": [
+    322,
+    282
+   ],
+   "view": [
+    165,
+    98
+   ],
+   "closed": [
+    235,
+    94
+   ],
+   "clouds": [
+    [
+     2,
+     230,
+     125
+    ],
+    [
+     3,
+     281,
+     127
+    ],
+    [
+     1,
+     357,
+     129
+    ],
+    [
+     3,
+     232,
+     162
+    ],
+    [
+     2,
+     312,
+     170
+    ],
+    [
+     6,
+     347,
+     163
+    ],
+    [
+     4,
+     230,
+     212
+    ],
+    [
+     3,
+     285,
+     210
+    ],
+    [
+     4,
+     341,
+     205
+    ],
+    [
+     0,
+     258,
+     247
+    ],
+    [
+     3,
+     308,
+     247
+    ],
+    [
+     2,
+     367,
+     244
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "hollow_1",
+     "label": "1",
+     "level": 1,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      252,
+      212
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_2",
+     "label": "2",
+     "level": 1,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      274,
+      223
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_3",
+     "label": "3",
+     "level": 1,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      310,
+      227
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_4",
+     "label": "4",
+     "level": 2,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      334,
+      217
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_5",
+     "label": "5",
+     "level": 2,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      366,
+      233
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_6",
+     "label": "6",
+     "level": 2,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      394,
+      212
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_7",
+     "label": "7",
+     "level": 3,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      386,
+      184
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_8",
+     "label": "8",
+     "level": 3,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      346,
+      177
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_boss",
+     "label": "",
+     "level": 3,
+     "place": 3,
+     "name": "Azrael",
+     "kind": "boss",
+     "pos": [
+      318,
+      158
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "hollow_secret",
+     "label": "",
+     "level": 0,
+     "place": 0,
+     "name": "",
+     "kind": "secret",
+     "pos": [
+      262,
+      174
+     ],
+     "scene": "",
+     "weapon": ""
+    }
+   ]
+  },
+  {
+   "id": "gilded",
+   "name": "Gilded Expanse",
+   "label": [
+    122,
+    348
+   ],
+   "view": [
+    0,
+    175
+   ],
+   "closed": [
+    10,
+    177
+   ],
+   "clouds": [
+    [
+     4,
+     7,
+     207
+    ],
+    [
+     2,
+     75,
+     201
+    ],
+    [
+     0,
+     176,
+     212
+    ],
+    [
+     2,
+     24,
+     251
+    ],
+    [
+     4,
+     109,
+     244
+    ],
+    [
+     2,
+     186,
+     247
+    ],
+    [
+     5,
+     7,
+     287
+    ],
+    [
+     0,
+     97,
+     288
+    ],
+    [
+     7,
+     163,
+     287
+    ],
+    [
+     6,
+     17,
+     318
+    ],
+    [
+     6,
+     95,
+     322
+    ],
+    [
+     6,
+     165,
+     316
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "gilded_1",
+     "label": "1",
+     "level": 1,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      40,
+      308
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_2",
+     "label": "2",
+     "level": 1,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      82,
+      306
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_3",
+     "label": "3",
+     "level": 1,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      40,
+      268
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_4",
+     "label": "4",
+     "level": 2,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      98,
+      248
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_5",
+     "label": "5",
+     "level": 2,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      142,
+      274
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_6",
+     "label": "6",
+     "level": 2,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      150,
+      314
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_7",
+     "label": "7",
+     "level": 3,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      196,
+      304
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_8",
+     "label": "8",
+     "level": 3,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      188,
+      266
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_boss",
+     "label": "",
+     "level": 3,
+     "place": 3,
+     "name": "The Immortal King",
+     "kind": "boss",
+     "pos": [
+      172,
+      240
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "gilded_secret",
+     "label": "",
+     "level": 0,
+     "place": 0,
+     "name": "",
+     "kind": "secret",
+     "pos": [
+      54,
+      224
+     ],
+     "scene": "",
+     "weapon": ""
+    }
+   ]
+  },
+  {
+   "id": "shadows",
+   "name": "Veil of Shadows",
+   "label": [
+    528,
+    348
+   ],
+   "view": [
+    320,
+    175
+   ],
+   "closed": [
+    411,
+    181
+   ],
+   "clouds": [
+    [
+     4,
+     408,
+     209
+    ],
+    [
+     6,
+     481,
+     210
+    ],
+    [
+     2,
+     563,
+     204
+    ],
+    [
+     0,
+     431,
+     243
+    ],
+    [
+     6,
+     507,
+     244
+    ],
+    [
+     3,
+     582,
+     240
+    ],
+    [
+     7,
+     408,
+     283
+    ],
+    [
+     1,
+     494,
+     283
+    ],
+    [
+     4,
+     564,
+     289
+    ],
+    [
+     6,
+     422,
+     314
+    ],
+    [
+     3,
+     503,
+     323
+    ],
+    [
+     3,
+     582,
+     320
+    ]
+   ],
+   "nodes": [
+    {
+     "id": "shadows_1",
+     "label": "1",
+     "level": 1,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      432,
+      306
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_2",
+     "label": "2",
+     "level": 1,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      480,
+      308
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_3",
+     "label": "3",
+     "level": 1,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      438,
+      270
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_4",
+     "label": "4",
+     "level": 2,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      468,
+      260
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_5",
+     "label": "5",
+     "level": 2,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      534,
+      268
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_6",
+     "label": "6",
+     "level": 2,
+     "place": 3,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      544,
+      310
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_7",
+     "label": "7",
+     "level": 3,
+     "place": 1,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      592,
+      306
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_8",
+     "label": "8",
+     "level": 3,
+     "place": 2,
+     "name": "",
+     "kind": "level",
+     "pos": [
+      580,
+      272
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_boss",
+     "label": "",
+     "level": 3,
+     "place": 3,
+     "name": "Unknown",
+     "kind": "boss",
+     "pos": [
+      578,
+      242
+     ],
+     "scene": "",
+     "weapon": ""
+    },
+    {
+     "id": "shadows_secret",
+     "label": "",
+     "level": 0,
+     "place": 0,
+     "name": "",
+     "kind": "secret",
+     "pos": [
+      456,
+      226
+     ],
+     "scene": "",
+     "weapon": ""
+    }
+   ]
+  },
+  {
+   "id": "city",
+   "name": "City of the Dying",
+   "label": [
+    322,
+    92
+   ],
+   "view": [
+    162,
+    0
+   ],
+   "closed": [
+    284,
+    26
+   ],
+   "clouds": [],
+   "hidden": true,
+   "nodes": [
+    {
+     "id": "city",
+     "label": "",
+     "level": 0,
+     "place": 0,
+     "name": "The Last Gate",
+     "kind": "boss",
+     "pos": [
+      322,
+      80
+     ],
+     "scene": "",
+     "weapon": ""
+    }
+   ]
+  }
+ ],
+ "boats": [
+  [
+   312,
+   0
+  ],
+  [
+   300,
+   304
+  ]
+ ],
+ "sea_clouds": [
+  [
+   0,
+   -14,
+   -6
+  ],
+  [
+   1,
+   262,
+   64
+  ],
+  [
+   4,
+   592,
+   -6
+  ],
+  [
+   7,
+   -20,
+   160
+  ],
+  [
+   0,
+   620,
+   160
+  ],
+  [
+   2,
+   262,
+   298
+  ],
+  [
+   3,
+   356,
+   340
+  ],
+  [
+   4,
+   -14,
+   344
+  ],
+  [
+   5,
+   600,
+   346
+  ],
+  [
+   0,
+   380,
+   82
+  ],
+  [
+   1,
+   218,
+   2
+  ]
+ ]
+}

@@ -1,0 +1,6 @@
+[
+ {"id": "traveler", "name": "Traveler's Clothes", "folder": "player", "text": "The clothes you woke up in."},
+ {"id": "ironfang", "name": "Ironfang Armor", "folder": "player_ironfang", "text": "Left behind by an ogre hunter. Only looks."},
+ {"id": "lily", "name": "Cloak of the Lilies", "folder": "player_lily", "text": "Pale cloth, a thousand years old, without a single hole. Only looks."},
+ {"id": "king", "name": "The King's Cloak", "folder": "player_king", "text": "He wore it for six hundred years. It is warm, and far too heavy. Only looks."}
+]

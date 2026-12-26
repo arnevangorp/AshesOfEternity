@@ -1,0 +1,731 @@
+{
+ "npc_elder_woman": {
+  "name": "Elder",
+  "lines": [
+   "The chief's over by the well. Go talk to him, he's the only one of us who still makes plans. Bad ones, but still.",
+   "The ogres took our road. Their camp's across the bridge, and behind it there's that big ugly gate.",
+   "I stopped counting birthdays after the third century. The cake was getting ridiculous.",
+   "My husband's in the back room. Every evening he asks me to let him go. Two hundred years, every evening. And I say: tomorrow, love. Tomorrow."
+  ],
+  "thanks": [
+   "Thank you, child. Tonight I'm sleeping with the window open. Let the owls come in, I don't care.",
+   "Bless you. If there's still somebody up there who does that sort of thing."
+  ],
+  "call": "Oh! It's you!",
+  "king": [
+   "You beat the King? You? Come here, let me look at you. ... You're too thin. Heroes are always too thin.",
+   "I told my husband about it. He sat up in bed, first time since spring. He said: well, about time somebody did something."
+  ]
+ },
+ "npc_wounded_man": {
+  "name": "Wounded Man",
+  "lines": [
+   "Door, please! There's a draft. ... They make us cut their wood, that's how I got this arm. It never healed. Nothing heals here, it just carries on.",
+   "Watch their shoulders. When they duck, they jump. Step aside, let them land on their face, then hit them. Works every time. Well. Once out of three.",
+   "Take whatever's in the drawers. I can't even open them, one hand and all.",
+   "The nights are long. I lie here and listen to my own breath, in and out, in and out. You'd think it would get bored."
+  ],
+  "thanks": [
+   "No more cutting wood for those brutes! My arm says thanks too. It would wave, but, you know.",
+   "Leave the door open this time. I want to hear the kids shout."
+  ],
+  "call": "Hey, hero!",
+  "king": [
+   "Is it true? You put Gorath on the floor? Shake my hand! ... The other one. Ow. Never mind, worth it.",
+   "The whole village wants to buy you a drink. We don't have any drink. But the thought's there, and it's a big thought."
+  ]
+ },
+ "npc_young_woman": {
+  "name": "Young Woman",
+  "lines": [
+   "Come in, come in, it's open. Nobody locks a door around here any more. What are they going to take, the dust?",
+   "There's a little path across the river, going east, to some old ruins. The lily font there is lovely. Put your feet in it. I won't tell.",
+   "I've got a little brother. He's been ill since before I was grown up. Never better, never worse. He only asks me when it'll be over, and I never know what to say. So I make a funny face."
+  ],
+  "thanks": [
+   "You did that alone? All of them? I'm going to plant something tomorrow. A tree. Something that takes its time.",
+   "There's a bed for you here whenever you want it. It's a terrible bed, but it's yours."
+  ],
+  "call": "You did it!",
+  "king": [
+   "I heard about the King! I ran three times around the well, and I'm not even sorry. Congratulations!",
+   "I told my brother you beat a king as big as a house. He laughed. He actually laughed. I don't care what else you do in your life, thank you for that."
+  ]
+ },
+ "npc_old_man": {
+  "name": "Old Man",
+  "lines": [
+   "Go on, knock them down. They'll kneel and they'll groan and tomorrow they'll still be there. Like my knees.",
+   "There's a cave behind the woods in the west. My old axe is in there, in a chest. I can't lift it any more. Took me an hour just to say goodbye to it.",
+   "What do I do all day? I wait. I'm very good at it. I could give lessons, but nobody's in a hurry.",
+   "When I was a boy, people cried at funerals. Then there was soup. I miss it. Not only the soup."
+  ],
+  "thanks": [
+   "You used my axe? Did it squeak? It always squeaked. Thank you, really.",
+   "Three hundred years I've waited for a good day. I'd nearly forgotten what I was waiting for. This one'll do nicely."
+  ],
+  "call": "Well, well!",
+  "king": [
+   "So the old bull went down! With MY axe, I hope. ... Don't tell me. I'm telling everybody it was my axe.",
+   "Gorath, on his knees. I met him once, you know. He stepped on my hat. Apologised for a quarter of an hour. Good man, for an ogre."
+  ]
+ },
+ "npc_chief": {
+  "name": "Village Chief",
+  "lines": [
+   "Welcome to what's left of us."
+  ],
+  "call": "There's our hero!",
+  "king": [
+   "Traveler! Is it true? The King himself? I had a whole speech ready, and now ... now I can't find the paper. Well done. That's the speech. Well done.",
+   "I've put it to a vote and it was unanimous: we're naming the well after you. I hope you're all right with being a well.",
+   "Go home sometime, will you? Wherever that is. And if you haven't got one, there's space between the goat and the mill."
+  ]
+ },
+ "npc_runaway": {
+  "name": "Runaway",
+  "lines": [
+   "Stay low!"
+  ],
+  "call": "Look who it is!",
+  "king": [
+   "I heard it from the carpenter, who heard it from the miller, so I didn't believe a word. But it's TRUE? You beat Gorath?",
+   "I ran away from those ogres with one shoe. You walked straight up to their King. We're very different people, you and I. Congratulations!"
+  ]
+ },
+ "npc_carpenter": {
+  "name": "Carpenter",
+  "freed": "My hands! Oh, that tingles. That's awful. Thank you!",
+  "lines": [
+   "They wanted a cage from me. I built it so badly that it fell on the one who ordered it. Best work I ever did.",
+   "I used to make coffins, you know. Lovely ones. Then the customers stopped. I've still got mine at home. I keep potatoes in it now."
+  ],
+  "thanks": [
+   "I owe you a house. A small one. With a door that closes properly, I promise."
+  ],
+  "call": "My friend!",
+  "king": [
+   "You beat the King! I'm building you a chair for that. A big one. Bigger than his. No? A stool, then.",
+   "My wife says I should stop asking you how you did it. So: how did you do it?"
+  ]
+ },
+ "npc_grandmother": {
+  "name": "Grandmother",
+  "freed": "Oh, thank you, dear. I was just in the middle of telling the big one what I think of his mother.",
+  "lines": [
+   "My father hunted ogres around here. He left his armor where nobody looks: right behind the thing everybody looks at. He thought that was very clever.",
+   "Don't get old in a world like this one, dear. You never get to stop. It's all stairs."
+  ],
+  "thanks": [
+   "My father would have liked you. His armor's still here somewhere, behind the great pillar. He never could throw anything away."
+  ],
+  "call": "Dear! Over here!",
+  "king": [
+   "You brought down Gorath! I knew it. I said so to the wall this morning, and the wall didn't argue.",
+   "Now, dear, a king is all very well. But have you eaten anything today? Look at me when I'm talking to you."
+  ]
+ },
+ "npc_miller": {
+  "name": "Miller",
+  "freed": "Free! Ha! Now where did they put my stick? ... I'm holding it. Say nothing. We never speak of this.",
+  "lines": [
+   "The mill's standing still without me. Tell the chief I'm on my way. I walk slowly, so tell him slowly.",
+   "Same bread, every day, for six hundred years. Yesterday I put in a raisin, just to feel something."
+  ],
+  "thanks": [
+   "I'll bake you a bread! It takes a day. Two, if I sit down in between. I'm going to sit down in between."
+  ],
+  "call": "Ha! You!",
+  "king": [
+   "The King's beaten? I've baked you a bread for it! It's shaped like him. Well, it was meant to be shaped like him. It's round.",
+   "They say he cried when he went down. I'd have cried too. Have you SEEN those stairs?"
+  ]
+ },
+ "npc_smith": {
+  "name": "Smith",
+  "lines": [
+   "Not so loud."
+  ],
+  "call": "Ah, there you are!",
+  "king": [
+   "You beat him? In THAT armour? I made that armour! Don't tell me where it broke. ... Fine, tell me. Was it the left shoulder? I KNEW it.",
+   "My daughter wants to be you when she grows up. I told her: first you sweep the floor. She said heroes don't sweep. Do me a favour and tell her you sweep."
+  ]
+ },
+ "npc_smith_girl": {
+  "name": "Smith's Daughter",
+  "locked": "The jailer's got the key. The big one, upstairs, on his belt. You'll hear him before you see him. You'll smell him before that.",
+  "freed": "You've got the key! Is my father still out there? Is he crying? He's crying, isn't he. Oh, for ...",
+  "lines": [
+   "There are four hundred and twelve stones in that cell. I gave them names. Number seventy is a snob.",
+   "The man in the cell next to mine stopped talking long before I came. He wasn't asleep. He was just ... done. And nobody came to get him."
+  ],
+  "thanks": [
+   "Father says the big one upstairs talks. I know. I heard him at night, practising. He sounded lonely."
+  ],
+  "call": "You're back!",
+  "king": [
+   "You beat GORATH! Tell me everything! Did he roar? Do the roar. Please do the roar.",
+   "I've decided I'm next. Not now. After lunch. But then it's my turn to beat a king."
+  ]
+ },
+ "npc_boatman": {
+  "name": "Boatman",
+  "locked": "No use pulling. I pulled for a year. All I got was big arms. You need the key.",
+  "freed": "Open? Really? Hold on. My legs have to remember which one goes first.",
+  "lines": [
+   "I had a boat once. If it still floats, you can have it when you need it. If it doesn't, you can still have it.",
+   "I rowed out as far as I could once, to see where the sea stops. It doesn't. I'd forgotten to bring lunch, too."
+  ],
+  "thanks": [
+   "There's a boat on the shore, under the leaves. One day you'll want to get off this island. Then ask for me. I'm the one with the boat."
+  ],
+  "call": "Well, I'll be ...",
+  "king": [
+   "So you did it. The King. I bet two fish on you, you know. Everybody else bet on him. I'm a rich man, in fish.",
+   "The sea's open now. I'll take you across when you're ready. I only charge conversation, and I do most of it myself."
+  ]
+ },
+ "npc_weaver": {
+  "name": "Weaver",
+  "locked": "Not without the key, dear. And not while they're gawking at us.",
+  "freed": "Thank you. I'm not looking back at this place. Not once. ... All right, once. Ugh. No.",
+  "lines": [
+   "Those banners of theirs? I made them. They come off the wall if you sneeze near them. I made sure of that.",
+   "I wove a shroud for my mother. She wears it as a shawl now. She says it's warm. She says it was a sweet thought, and would I like it back."
+  ],
+  "thanks": [
+   "When this is all over I'll knit you something. Not red. If I see one more red thread I'll scream."
+  ],
+  "call": "Oh, it's you, dear!",
+  "king": [
+   "You beat him! Four hundred red banners, and not one of them helped him. I'm so proud of my bad stitching.",
+   "I started on a scarf for you. It says HERO. I ran out of wool, so right now it says HER. Give me a week."
+  ]
+ },
+ "warden": {
+  "name": "Vargun",
+  "title": "Vargun",
+  "sub": "Warden of the Ironfang",
+  "music": "music_vargun",
+  "meet": [
+   "So it's you. First the village. Then the ruins. And now somebody's let all my prisoners out. I just had those cells cleaned.",
+   "I watched you come up. My best men are on their knees, and you did it alone. That's not luck. I know luck. Luck trips over things.",
+   "Two hundred years I've had this place. You know how many people walked up those stairs on their own? You. That's the list.",
+   "There's only the King above me. So come on, little one, show me I'm right about you. I won't hold back. That would be rude."
+  ],
+  "again": [
+   "Back on your feet already? Ha! Good. I'd have been disappointed."
+  ],
+  "beaten": [
+   "Hah! On my knees. So that's what the floor looks like. We should sweep more.",
+   "Everything from the village up to this ring, you did with your own two hands. I'll say that to anybody who asks. Nobody takes that from you.",
+   "This sword never liked me. Two hundred years, and it never once did what I wanted. Stick it in the ground and the earth answers. For you, I mean. For me it just got stuck.",
+   "Take it. The way out's open. And when you see the King, tell him Vargun lost and wasn't ashamed of it."
+  ],
+  "after": [
+   "Off you go. I'm going to sit here and look at the sky. Two hundred years under it, and I never looked up.",
+   "I used to envy the ones I beat, you know. They at least got to lie down.",
+   "The King doesn't talk first. He's shy. Don't tell him I said that."
+  ],
+  "take": "Vargun left you his sword. Take it out of the ground.",
+  "go": "The gate in the east is open. Go through.",
+  "barred": "The gate stays shut as long as the Warden stands",
+  "king": [
+   "You beat HIM? Haha! Then I only lost to the one who beat the King. That makes me second best. I can live with that. I have to, don't I.",
+   "How did he take it? ... Yes. That sounds like him. He used to be funny, you know. Before all this. Terrible singer, though.",
+   "I had the men line up for you, kneeling. Then I remembered they were already kneeling. Saves time."
+  ]
+ },
+ "npc_boatman_camp": {
+  "name": "Boatman",
+  "body": "npc_boatman",
+  "lines": [
+   "Head down!"
+  ],
+  "call": "Psst! Champion!",
+  "king": [
+   "You can stand up straight here now. I can't, that's my back, not the ogres. Congratulations on the King!",
+   "I'll row you anywhere you like. For the one who beat Gorath it's free. For everybody else it's also free, but I complain more."
+  ]
+ },
+ "npc_weaver_cave": {
+  "name": "Weaver",
+  "body": "npc_weaver",
+  "lines": [
+   "Slow feet, dear."
+  ],
+  "call": "Dear! You're alive!",
+  "king": [
+   "You beat the King, dear! And here I was worried whether you'd dressed warmly.",
+   "My brother's telling everyone he knew you before you were famous. He met you for four minutes. In the dark."
+  ]
+ },
+ "npc_miner_a": {
+  "name": "Miner",
+  "freed": "Untied! Finally, I've had an itchy nose since Tuesday. ... I don't know which Tuesday. Tell my sister I still owe her a roof.",
+  "lines": [
+   "That golden door was here before the cave was. We just dug around it. Nobody asked. You don't ask, with a door like that.",
+   "My father dug here. His father still does, three tunnels down. Nobody ever retires in this family. We tried it with a cake once. He ate it and went back down."
+  ],
+  "thanks": [
+   "That barrier outside? One log holds up all the others. Pull that one and the whole thing falls over. Don't tell anybody I built it."
+  ],
+  "call": "It's the hero!",
+  "king": [
+   "You beat the King! So who do we dig for now? ... Nobody? Then what am I holding this shovel for? Oh. Oh, that's wonderful.",
+   "I'm building my sister her roof now. I started this morning. I've finished the part where you look at it and sigh."
+  ]
+ },
+ "npc_miner_b": {
+  "name": "Old Miner",
+  "freed": "Eh? Free? Now? I'm nearly through this wall! A thousand years, and you come NOW?",
+  "lines": [
+   "Gold's heavy and you can't eat it. I've tried. That's the whole wisdom of my life, you're welcome.",
+   "My knees gave up six hundred years ago. Nobody told the rest of me."
+  ],
+  "thanks": [
+   "I'm going to sit down now. Just for an hour. Ohhh. Oh, that's good. Don't talk to me."
+  ],
+  "call": "Eh? You again!",
+  "king": [
+   "What? The King? What about him? ... BEATEN? By you? Speak up! ... Well, congratulations! No need to shout.",
+   "I got through that wall, by the way. There was another wall behind it. Story of my life. But YOU, you beat a king, so one of us had a good week."
+  ]
+ },
+ "npc_miner_c": {
+  "name": "Miner's Daughter",
+  "freed": "Thank you! Did you see the little flames? They only came on when you walked in. They like you!",
+  "lines": [
+   "The flames all go to the golden door. I put my ear on it once. It isn't empty in there. I moved my bed after that.",
+   "Father says that people used to get tired, and then somebody kind came for them. He tells it like a fairy tale. He always has to blow his nose after."
+  ],
+  "thanks": [
+   "Those lilies weren't here yesterday. Lilies don't grow in caves. I checked. I asked grandfather, and he checked too."
+  ],
+  "call": "It's really you!",
+  "king": [
+   "You beat King Gorath! I'm telling everybody I know you. I also told them you can fly. Can you please not walk past them?",
+   "Grandfather danced! It was one step, and then he had to sit. But it counts!"
+  ]
+ },
+ "lily_knight": {
+  "name": "The Sleeping Knight",
+  "title": "The Sleeping Knight",
+  "sub": "Keeper of the Lilies",
+  "music": "music_knight",
+  "meet": [
+   "You opened the door. So the flames called, and you actually came. I'd started to think they were calling the wrong address.",
+   "I stood here on the day Death fell. Everybody ran. Somebody had to stay with the lilies. So, I stayed.",
+   "There's an old prophecy. Every thousand years, a new form of Death comes into the world.",
+   "The old one was struck down a thousand years ago. Go on, count. And then ask yourself why the flames called you.",
+   "Maybe it's you. Maybe you just can't walk past an open door. There's one way to find out."
+  ],
+  "again": [
+   "You came back. They always did say it would come back."
+  ],
+  "beaten": [
+   "Yes. That's how it felt, the last time. Cold, and so gentle.",
+   "It doesn't hurt. Don't look so frightened. The old one was kind, you know. People always leave that out.",
+   "This scythe was never mine. I was holding it for somebody. A thousand years is a long time to hold something for somebody. My arm's asleep.",
+   "Take it. And when you find out what you are, come and tell me. I'd like to know. I'll be here."
+  ],
+  "after": [
+   "Every thousand years. I'd stopped counting, and then somebody knocked. I nearly fell off my own statue.",
+   "The lilies turned to look at you when you came in. They never do that for me, and I water them.",
+   "They'll ask you for it, on your way. The old ones, the ill, the tired ones. Don't be angry with them. They only want to go home."
+  ],
+  "take": "The knight left you the scythe. Take it.",
+  "go": "The cave behind the lilies leads back to the camp.",
+  "barred": "The knight stands in the way",
+  "king": [
+   "The King is on his knees, and the lilies opened this morning, all at once. They're gossips, you know.",
+   "You smell of smoke and iron, and somebody has cried on your sleeve. So you were kind to him. Good. The last one was kind too.",
+   "People will tell you it was your sword arm. It wasn't. Anyone can hit a king. You listened to one."
+  ]
+ },
+ "npc_sergeant": {
+  "name": "Sergeant of the Lily",
+  "body": "npc_fallen_a",
+  "lines": [
+   "Mind my legs."
+  ],
+  "call": "At ease! It's you!",
+  "king": [
+   "Soldiers! Eyes front! ... They can't, half of them are facing the wrong way. Well, from all of us: you beat the King. We're proud of you.",
+   "I'd salute you, but if I lift this arm I fall over. So imagine a salute. A really good one."
+  ]
+ },
+ "npc_buried_a": {
+  "name": "Buried Soldier",
+  "body": "npc_soldier_a",
+  "freed": "Air. Oh, air. ... Is it all still going on up here? I was sort of hoping somebody had sorted it out by now.",
+  "lines": [
+   "I thought about my mother's kitchen the whole time. After some years I couldn't find the door any more. I could still smell the onions."
+  ],
+  "thanks": [
+   "I'm just going to sit in the light for a bit, if that's all right. I don't want to be anybody today."
+  ],
+  "king": [
+   "You dug me out AND you beat the King? In the same week? I had a nap, and I'm exhausted.",
+   "I took a walk this morning. Ten steps. Then I turned around and looked at them. Ten! Because of you, you mad person."
+  ]
+ },
+ "npc_buried_b": {
+  "name": "Old Soldier",
+  "body": "npc_soldier_b",
+  "freed": "You dug me out. I ought to say thank you. Forgive me. I'd almost managed to think of nothing at all.",
+  "lines": [
+   "Don't feel bad. You meant it kindly. People always mean it kindly. It's the worst thing about people."
+  ],
+  "thanks": [
+   "Somebody yelled, help me with this gate! So I helped. My back's killing me. It isn't, of course. It never is."
+  ],
+  "king": [
+   "They say you beat Gorath. I said: who's Gorath? I've been underground, you know. But then they explained it, and I clapped.",
+   "I take it back, what I said when you dug me out. It's a decent sunset tonight. I'd have missed it."
+  ]
+ },
+ "npc_buried_c": {
+  "name": "Young Soldier",
+  "body": "npc_soldier_c",
+  "freed": "How long was I ... no. Don't tell me. Please don't tell me. ... Was it long?",
+  "lines": [
+   "I scratched a line for every day. Then I ran out of wall and scratched over the lines. I'm really good at drawing birds in the dark now."
+  ],
+  "thanks": [
+   "The sky's so LOUD. Was it always this loud?"
+  ],
+  "king": [
+   "You beat the King? I drew it! Look, that's you, that's him. That's a bird. I always put in a bird.",
+   "I sleep outside now. The others think I'm mad. I tell them: you try a year under a hill, and then talk to me about roofs."
+  ]
+ },
+ "npc_buried_d": {
+  "name": "Soldier in the Cloth",
+  "body": "npc_soldier_d",
+  "freed": "They were so gentle with me. That's what I can't get over. One of them hummed the whole way. He can't hold a tune, poor thing.",
+  "lines": [
+   "They aren't cruel, those two. They said: maybe you're lucky, maybe it works this time. They really wished it for me."
+  ],
+  "thanks": [
+   "I lay in that cloth and thought: so this is what it was like, back then. It was almost nice. A bit itchy."
+  ],
+  "king": [
+   "The two who carried me heard about the King. One of them asked me if I was all right. An ogre, asking ME. I gave him half my bread.",
+   "Congratulations, truly. I'd throw a party, but look around. Nobody here can get up. It would be the calmest party in the world."
+  ]
+ },
+ "npc_buried_e": {
+  "name": "Quiet Soldier",
+  "body": "npc_soldier_e",
+  "freed": "I asked them to do it. I thought if it was dark enough and quiet enough, it would feel like the real thing. It doesn't. It's just dark.",
+  "lines": [
+   "You're looking for a way to end it. I can hear it in how you walk. Go and find it. Not for you. For all of us."
+  ],
+  "thanks": [
+   "If you ever meet the one who used to come for us, tell him my name's Edric. With a c. I bet he spelled it wrong and that's what took so long."
+  ],
+  "king": [
+   "You beat a king who couldn't end, and you gave him an afternoon of peace. That's more than anybody gave me. Well done. Edric says well done. With a c.",
+   "I've been talking to the others. We've decided to wait for you. We're not going anywhere, so it wasn't a long meeting."
+  ]
+ },
+ "npc_fallen_b": {
+  "name": "Soldier",
+  "lines": [
+   "The fellow next to me told jokes for the first hundred years. Then he told them all again. Then he stopped. I'd give anything for a bad one now.",
+   "I was nineteen. I'm still nineteen. You've no idea how tired a boy of nineteen can get."
+  ],
+  "call": "Hey! Over here!",
+  "king": [
+   "You beat the King! Did you hear? ... Of course you heard, you were there. Sorry. I haven't talked to anybody exciting in a while.",
+   "The fellow next to me told a joke again, when he heard about you! It was awful. A horse walks into a church ... I cried laughing."
+  ]
+ },
+ "npc_fallen_c": {
+  "name": "Soldier",
+  "lines": [
+   "My brother's lying over there. We ran out of things to say four hundred years ago. Every morning I look over, to see if he's looking.",
+   "Don't help me up. I've been up. It's the same, but with wind."
+  ],
+  "call": "You again!",
+  "king": [
+   "My brother shouted over to me this morning. First time in four hundred years. He shouted: THEY BEAT THE KING! I shouted: I KNOW! It was lovely.",
+   "All right, help me up. ... Whoa. No. Down again. But I wanted to have stood up once for the one who beat Gorath."
+  ]
+ },
+ "npc_fallen_d": {
+  "name": "Soldier under a Blanket",
+  "lines": [
+   "Leave the blanket, will you? I don't want to see the sky. It never does anything new.",
+   "Is that you? ... No. He'd have been quieter. Never mind. Off you go, off you go."
+  ],
+  "call": "Who's there?",
+  "king": [
+   "I heard. Under a blanket you hear everything. The King, on his knees! I peeked out for that. One eye.",
+   "The sky did something new today, by the way. There was a cloud shaped like a boot. I thought: well, there you go. Good on you."
+  ]
+ },
+ "npc_fallen_e": {
+  "name": "Archer",
+  "lines": [
+   "First I prayed for morning. Then I prayed for the end. Now I count birds. Eleven today. One of them twice, I think. He's sneaky.",
+   "They say we lost. I don't know. Look around. Who'd you say won?"
+  ],
+  "call": "Twelve! I mean, you!",
+  "king": [
+   "You beat Gorath? Then I've finally seen somebody win something. It looks good on you.",
+   "Fourteen birds since the King went down. FOURTEEN. I'm not saying it's because of you. But I'm telling everybody it is."
+  ]
+ },
+ "npc_fallen_f": {
+  "name": "Soldier",
+  "lines": [
+   "I hear them knocking under the ground. So I knock back, on my shield. Knock knock. It's a stupid thing to do. But they knock again, every time."
+  ],
+  "king": [
+   "Nobody's knocking any more, it's so quiet down there. So I knocked on my shield for YOU, when I heard about the King. Did you hear it? Three times. That's a lot, for me.",
+   "We had a vote, us lying here, who's the bravest person we ever met. You won. My brother came second. He voted for himself."
+  ]
+ },
+ "npc_captain": {
+  "name": "Old Captain",
+  "body": "npc_soldier_b",
+  "lines": [
+   "Stay low."
+  ],
+  "call": "Captain's eyes don't lie!",
+  "king": [
+   "Ha! He was glad to see you after all, wasn't he? Nobody beats a king who doesn't want to be beaten a little. Well done, friend.",
+   "I've been an old captain for eight hundred years, and I've never once said this to anybody: I'd follow you. Slowly. With breaks."
+  ]
+ },
+ "npc_cell_a": {
+  "name": "Old Prisoner",
+  "body": "npc_miner_b",
+  "locked": "No hurry, no hurry. I've had six hundred years of no hurry. I'm the best there is at it.",
+  "freed": "Oh. Open. Well. I'll just stay a minute, if you don't mind. I wouldn't know which way to walk.",
+  "lines": [
+   "Everybody I'd go home to is still alive. You'd think that would make it easier."
+  ],
+  "thanks": [
+   "You look tired too, traveler. Sit down a minute. There's a free cell, ha ha. ... No? Too soon. Fair."
+  ],
+  "king": [
+   "You beat the King. I sat in his cells for six hundred years, and do you know what my first thought was? I hope somebody makes him a cup of tea.",
+   "I went for a walk today! Around the fountain. Tomorrow I'll go around it the other way. One has to keep it exciting."
+  ]
+ },
+ "npc_cell_b": {
+  "name": "Winch Maker",
+  "body": "npc_carpenter",
+  "locked": "I built the winch for the bars on those stairs. So they locked me up, so nobody else could have one. It's sort of a compliment.",
+  "freed": "The winch! Left chain first, then the right, then you kick it. ... I built it to keep people out. I'm sorry about that. I'll be sorry for a while.",
+  "lines": [
+   "He sits up there day and night, that one with the crown. I hear him chatting to the empty chair next to him. The chair's a good listener, apparently."
+  ],
+  "thanks": [
+   "The bars are down. Up you go. And if you find out how to finish all this, then do. I mean ALL of it."
+  ],
+  "king": [
+   "You went up MY stairs, past MY winch, and beat the King! I'm not saying it was teamwork. But it was teamwork.",
+   "From now on I only build things that open. I've started with a door. It opens. It doesn't close yet. I'm so happy with it."
+  ]
+ },
+ "npc_cell_c": {
+  "name": "Mother",
+  "body": "npc_young_woman",
+  "locked": "My girl was six when they took me. She'll be six hundred now. Do you think she still likes honey?",
+  "freed": "Do I still look like somebody's mum? Be honest. ... No, wait. Don't be honest.",
+  "lines": [
+   "I had her face in my head for three hundred years. One morning I woke up and it was gone. I turned the whole cell upside down looking for it."
+  ],
+  "thanks": [
+   "I'm going to go and find her. What if she's older than me? What if she's BOSSIER than me?"
+  ],
+  "king": [
+   "You beat him! I heard it on the road, a girl told me, and I thought: she has my nose. And then she said: mum? ... So. Yes. Thank you. Thank you.",
+   "She still likes honey. Six hundred years old, and honey all over her face. Congratulations on your king, love. This is mine."
+  ]
+ },
+ "npc_cell_d": {
+  "name": "Quiet Man",
+  "body": "npc_wounded_man",
+  "locked": "Go away. Please. In here I know exactly how big the world is.",
+  "freed": "You opened it. Oh, great. Now I have to want something again.",
+  "lines": [
+   "Every day's the same. I stopped counting them, to see if they'd stop too. They didn't even notice."
+  ],
+  "thanks": [
+   "Thank you. I think. Ask me again in a hundred years."
+  ],
+  "king": [
+   "You beat the King, hm. ... No, no, I'm happy for you. This is my happy face. I know. I'm working on it.",
+   "All right, I'll say it. It's nice out here. There. If you tell anybody, I'll deny it."
+  ]
+ },
+ "throne_keeper": {
+  "name": "Morr",
+  "title": "Morr",
+  "sub": "Who Keeps the Chair Warm",
+  "music": "music_morr",
+  "meet": [
+   "Kneel before the ... oh, never mind. Stay on your feet. I'm so tired of that bit.",
+   "I'm not the King. The King went up to his palace a hundred years ago. He said: sit here, I'll be right back. So I'm sitting here.",
+   "The crown's too big for me. I stuffed a sock in it. The men know. They're very nice about it.",
+   "Do you know what I wish for, at night? Not that he comes back. I wish that I could fall asleep in this chair, properly, for good. And every morning I open my eyes, and it's the chair again.",
+   "I can't let you pass. I'm sorry. It's the only thing anybody ever asked me to do. So come on. Let's both do as we're told."
+  ],
+  "again": [
+   "You again! Good. The evenings are so long up here."
+  ],
+  "beaten": [
+   "There. It's off my head. Do you know how light that is? My ears are cold!",
+   "I called them, and nobody came. You heard it too. A hundred years, and nobody came. I think some of them were asleep.",
+   "Don't look so sorry. I'm still breathing. That's the trouble with all of us.",
+   "Take the halberd. It's for whoever guards the stairs, and I'm done with stairs. The door behind the chair goes up to him.",
+   "They whisper about you, down in the yard. If it's true, what they say you are ... then come back for me, when you know how. Please? I'll be right here. I'm really good at sitting."
+  ],
+  "after": [
+   "Go on up. He won't be glad to see you. Don't take it personally, he isn't glad to see breakfast.",
+   "I think I'll leave the crown on the floor. It looks better there. More honest.",
+   "It's nice and quiet. I like you. You don't ask me how I am."
+  ],
+  "take": "Morr left you the halberd. Take it.",
+  "go": "The door behind the throne is open. Go through.",
+  "barred": "The door stays shut as long as somebody sits on the throne",
+  "king": [
+   "You beat him? So he's ... he's not coming back for the chair. Then I can get up. ... I can get UP! ... In a minute. My legs are asleep. They've been asleep for ninety years.",
+   "Is he all right? Did he say anything about me? ... No, don't tell me. ... Did he?",
+   "I've been thinking about what to do with my life. I'd like to try gardening. There's nobody to guard in a garden. Carrots don't want to go anywhere."
+  ]
+ },
+ "npc_fallen_d2": {
+  "name": "Soldier",
+  "body": "npc_fallen_f",
+  "lines": [
+   "That one over there's my brother. He thinks I don't notice him looking at me every morning. I look too, when he's asleep. Don't tell him."
+  ],
+  "king": [
+   "I shouted at my brother! I shouted that you beat the King! And he shouted back that he KNEW! Four hundred years, and he still has to have the last word.",
+   "He asked me if I remember mum's plum cake. We've been talking about plum cake for two days. You did that, you know."
+  ]
+ },
+ "npc_maid": {
+  "name": "Bread Woman",
+  "body": "npc_grandmother",
+  "lines": [
+   "I bring the bread. Every morning, over this bridge, three hundred years. They don't even need it. But if I stay at home I hear the clock, and I hate that clock.",
+   "He used to come to that window up there and wave. One year he stopped. I still look up. My neck does it by itself.",
+   "They hung up all these lamps so nobody gets lost. Sweet of them. The ones who are lost don't walk on roads, though.",
+   "If you go in, be a bit quiet, will you? They aren't asleep. They're only closing their eyes and hoping."
+  ],
+  "call": "There you are, love!",
+  "king": [
+   "He waved! This morning, from the window! Three hundred years, and he WAVED! What did you do to him? Whatever it was, congratulations!",
+   "I brought you a bread. Special one. It has a face on it. It's meant to be you. The nose slipped a little."
+  ]
+ },
+ "npc_steward": {
+  "name": "Old Servant",
+  "body": "npc_old_man",
+  "lines": [
+   "Push the gate. It isn't locked. It just wants to be asked nicely."
+  ],
+  "call": "Ah! Sir! Or madam! Hero!",
+  "king": [
+   "He ate! He ate his dinner! All of it! And then he asked if there was more! Four hundred years I've carried that plate, and he asked for MORE! ... Excuse me. I have something in my eye. Both of them.",
+   "So that was you, making all that noise upstairs. I'll have you know I just mopped that floor. ... Thank you. Truly.",
+   "I took an evening off yesterday. I sat on a step and did nothing at all. I was dreadful at it. I'm trying again tonight."
+  ]
+ },
+ "npc_cell_e": {
+  "name": "Counting Man",
+  "body": "npc_miner_c",
+  "locked": "Two hundred and nineteen thousand and forty-ONE. Don't talk to me, I'll lose count. ... I've lost count. Wonderful. One. Two.",
+  "freed": "What do I do with the number now? I've been carrying it all this time. Can I put it down here? It's a big one.",
+  "lines": [
+   "It's so quiet in my head without the counting. I'm not sure I like it. How many windows does this place have? No. Stop it."
+  ],
+  "thanks": [
+   "Eleven steps from my cell to the door. ELEVEN. I thought it would be at least a thousand."
+  ],
+  "call": "Two hundred and ... YOU!",
+  "king": [
+   "You beat him! That's one. One King, beaten. That's the best number I've ever counted to.",
+   "I tried not to count today. I got to four before I noticed. That's three better than yesterday!"
+  ]
+ },
+ "npc_cell_f": {
+  "name": "Singer",
+  "body": "npc_weaver",
+  "locked": "I sang for the King when they laid his queen in the lilies. She didn't die either. She just stopped answering. He locked me up so that nobody would ever hear that song again.",
+  "freed": "I still know it, every word. I won't sing it for you. You look like you'd understand it, and then we'd both be sitting here.",
+  "lines": [
+   "He cried, you know. All that iron, and he cried like a boy who's been sent to bed. I pretended to tune my harp. I don't even own a harp."
+  ],
+  "thanks": [
+   "If he asks for the song at the end, tell him I still have it."
+  ],
+  "call": "Bravo! Bravo!",
+  "king": [
+   "He asked for the song. I sang it, all of it, through the window. He sang along. He's TERRIBLE. It was the best evening of my life.",
+   "I'm writing one about you! It's hard, nothing rhymes with traveler. Unraveler? Gravel-er? ... I'll think of something."
+  ]
+ },
+ "npc_cell_g": {
+  "name": "Somebody",
+  "body": "npc_fallen_c",
+  "locked": "I don't know my name any more. It's all right. Nobody's needed it in a while.",
+  "freed": "Outside! I remember that word. I thought it was smaller.",
+  "lines": [
+   "If you find a name lying around somewhere, hang on to it, would you? It might be mine. I think it had an R in it."
+  ],
+  "thanks": [
+   "Everybody's so kind today. It's making me a little nervous."
+  ],
+  "call": "It's ... somebody!",
+  "king": [
+   "You beat the King! And guess what! The old servant remembered my name! It's Robert! There WAS an R in it! There were two!",
+   "Robert. Rrrobert. I say it to everybody. Hello, I'm Robert. ... And you, you're the one who beat the King. Nice to meet you. I'm Robert."
+  ]
+ },
+ "king": {
+  "name": "Gorath",
+  "title": "Gorath",
+  "sub": "the Unyielding",
+  "sub_burning": "who cannot end",
+  "music": "music_gorath",
+  "meet": [
+   "I heard you at the first gate. I thought: he'll turn around. They always turn around. Then the bars went down, and I thought: oh no. Now I have to get up.",
+   "They gave me the cup first, you know. The King has to live, they said. So I drank. And then my people drank, because their King had. One sip. I've had six hundred years to think about that sip.",
+   "I shut the door so nobody would have to see what I was waiting for. There's a chair, there's a window, and there's a morning. And then there's another one. Every time I think: surely that was the last one.",
+   "They say you carry the end of things with you, traveler. If that's true, then please. And if it isn't, I'll be very angry with you. You made me hope, and I'm too old for it.",
+   "I can't just kneel for you. I've tried. This body gets back up, it doesn't ask me. So you'll have to be stronger than it is. I'm sorry. It's a lot to ask."
+  ],
+  "again": [
+   "You came back! Good. I didn't have any other plans."
+  ],
+  "beaten": [
+   "There. ... No. I still hear it. Thump, thump. Do you hear it too? Stubborn old thing.",
+   "I felt it, you know, just for a moment, down there on my knee. It was dark and it was quiet, and nobody needed anything from me. I'd forgotten there was something that beautiful.",
+   "You can't do it yet, can you. I see it in your face. Oh, don't cry. You're the first one in six hundred years who was sorry about it. That counts.",
+   "Here, take my cloak. I'm not going to stand at that window any more, so I won't be cold. The gate behind the pillars goes down to the water. I had it built back when I still thought a person could leave.",
+   "Go to the other islands. Find out what you are. And when you know how ... come here first. Promise me. I'll leave the door open this time."
+  ],
+  "after": [
+   "I'm not going anywhere. Where would I go? I don't fit through most doors.",
+   "Put out one of the lamps when you leave, would you? Just one. I'd like to see what that looks like.",
+   "She laughed at this crown, my queen. She said it made my head look small. She was right. I wish I'd told her."
+  ],
+  "take": "",
+  "go": "The gate to the sea is open.",
+  "barred": "The gate to the sea is shut",
+  "king": [
+   "You came back. And you didn't even want anything. ... Sit down. Not on the chair. The chair's horrible.",
+   "I waved at the bread woman today. She dropped the bread. I laughed so hard that a guard came running. He thought it was an emergency.",
+   "I still hear it, thump, thump. But it's less loud when somebody's here. Stay a minute, if you've got one. I've got plenty."
+  ]
+ }
+}

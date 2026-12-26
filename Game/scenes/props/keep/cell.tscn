@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=4]
+
+[ext_resource type="Script" path="res://scripts/actors/cell_prisoner.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/keep/cell_back.png" id="2"]
+[ext_resource type="Script" path="res://scripts/actors/actor_visual.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/keep/cell_bars.png" id="4"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(100, 10)
+
+[node name="Cell" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Back" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+scale = Vector2(2, 2)
+position = Vector2(0, -66)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("s1")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+script = ExtResource("3")
+position = Vector2(-4, -10)
+
+[node name="Bars" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+hframes = 2
+scale = Vector2(2, 2)
+position = Vector2(0, -66)

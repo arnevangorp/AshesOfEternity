@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/village/stool.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(25, 12)
+
+[node name="Stool" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+shadow = "soft"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -13)
+scale = Vector2(2, 2)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("s1")
