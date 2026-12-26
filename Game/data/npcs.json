@@ -77,9 +77,8 @@
   ],
   "call": "There's our hero!",
   "king": [
-   "Traveler! Is it true? The King himself? I had a whole speech ready, and now ... now I can't find the paper. Well done. That's the speech. Well done.",
    "I've put it to a vote and it was unanimous: we're naming the well after you. I hope you're all right with being a well.",
-   "Go home sometime, will you? Wherever that is. And if you haven't got one, there's space between the goat and the mill."
+   "You've got a home now, you know. It leaks. But it's yours, and it's two steps from the well. I'd say that makes you one of us."
   ]
  },
  "npc_runaway": {
@@ -726,6 +725,310 @@
    "You came back. And you didn't even want anything. ... Sit down. Not on the chair. The chair's horrible.",
    "I waved at the bread woman today. She dropped the bread. I laughed so hard that a guard came running. He thought it was an emergency.",
    "I still hear it, thump, thump. But it's less loud when somebody's here. Stay a minute, if you've got one. I've got plenty."
+  ]
+ },
+ "npc_bram": {
+  "name": "Bram",
+  "lines": [
+   "I cook for the ogres. They eat anything. That is what hurts.",
+   "Yesterday I gave them soup with a shoe in it. They asked for the recipe. It was MY shoe.",
+   "If you go over there, wait until after dinner. They're slow after dinner. I put a lot of potatoes in. I do what I can.",
+   "I've cooked every day for eight hundred years. I've been hungry for all of them. Nobody ever asks the cook."
+  ],
+  "thanks": [
+   "They're down? All of them? Then who's going to eat forty litres of soup? ... Sit. Sit down. Here's a spoon.",
+   "I cooked for people today. PEOPLE. One of them said it needed salt. I nearly cried."
+  ],
+  "call": "Hero! Hungry?",
+  "king": [
+   "You beat the King? I once cooked for the King! He ate the table. Good evening, all in all.",
+   "I'm naming a dish after you. It's still soup. But now it's a very proud soup."
+  ]
+ },
+ "npc_wenna": {
+  "name": "Wenna",
+  "lines": [
+   "Same bees for a thousand years. I know all their names. That one's Margaret. Don't look at Margaret.",
+   "People tell me their troubles, and I tell the bees. That's how it's done. The bees are very depressed.",
+   "An ogre put his whole arm in a hive once. He didn't even take any honey. He just wanted to know what it felt like. Poor thing.",
+   "Flowers still wilt, have you noticed? Flowers are allowed to. I sit next to them when they do. Somebody should."
+  ],
+  "thanks": [
+   "It's quiet over there, and it's loud over here. That's the right way round. The bees say thank you. Margaret doesn't, but that's Margaret.",
+   "Here, smell. That's the first honey in years that doesn't taste of smoke."
+  ],
+  "call": "The bees said you'd come!",
+  "king": [
+   "I told the bees you beat the King. You always have to tell the bees the big things. They danced it to each other. You're a left turn and two wiggles.",
+   "You look tired. Sit down in the grass for a bit. Nothing here will sting you. I've had a word."
+  ]
+ },
+ "npc_pip": {
+  "name": "Pip",
+  "lines": [
+   "Halt! Who goes there! ... You're supposed to say 'a friend'. Nobody ever says it.",
+   "I'm going to be a knight. I have been seven for nine hundred years. When I'm eight, I'm going.",
+   "This is my helmet. Mum wants it back when she makes pancakes. A real knight shares.",
+   "My little sister was four when it stopped. She still can't say 'rabbit'. She says 'wabbit'. It was funny, the first hundred years."
+  ],
+  "thanks": [
+   "I saw it! I saw all of it! Well, I had my eyes shut. But I HEARD all of it!",
+   "Can I hold the sword? Just for a second? ... It's all right. When I'm eight."
+  ],
+  "call": "It's YOU! It's really you!",
+  "king": [
+   "You beat a KING? With a crown and everything? Did it fall off? Did you put it on? I would have put it on.",
+   "I asked Mum if I may go with you. She said when I'm eight. ... Can you do something about that? Is that something you do?"
+  ]
+ },
+ "npc_corvin": {
+  "name": "Corvin",
+  "lines": [
+   "I'm the gravedigger. No work for a thousand years. I keep the shovel clean, just in case.",
+   "That one's open, yes. I dug it for myself. On Sundays I lie down in it for an hour. It's a very good hole. I'm proud of it.",
+   "People used to cross the road when they saw me. Now they come and ask if I've heard anything. As if he'd write to me first.",
+   "They all said they hated funerals. You should see them now. They'd give an arm for one. Somebody did, actually. It didn't count."
+  ],
+  "thanks": [
+   "You put them on their knees and they got up again. That's how it goes now. Still. Nicely done.",
+   "Nobody chased me today. I cut the grass around the stones. It looked almost peaceful. Almost's not bad."
+  ],
+  "call": "Ah. There you are.",
+  "king": [
+   "The King too, then. He sent me a letter once, you know. He asked how deep. I wrote back: six feet. He's eleven feet tall. I still think about that.",
+   "If you ever find the one who's supposed to do this job with me, tell him I kept his place free. And that he owes me a thousand years."
+  ]
+ },
+ "npc_nonna": {
+  "name": "Nonna Grey",
+  "lines": [
+   "I'm knitting a scarf. I will stop when it is long enough.",
+   "It was for my husband. He was always cold. Now it goes once around the house. He's still cold. But he says it's a nice scarf.",
+   "Lift your foot, dear. You're standing on the year four hundred and twelve.",
+   "If I stop, I start to think. So I don't stop. Hand me that wool, will you? ... No, the red one. They're all the red one."
+  ],
+  "thanks": [
+   "No more ogres on my scarf! One of them walked over it for eighty metres. He apologised for every single one.",
+   "You've got no scarf. Out there, without a scarf! Come back in a century. Yours is next."
+  ],
+  "call": "Come here, you'll catch a cold!",
+  "king": [
+   "They tell me you fought a king. Did you eat first? ... I thought so.",
+   "Beating a king is fine, dear. But who did his mother have to talk to afterwards? I'll knit her something."
+  ]
+ },
+ "npc_emil": {
+  "name": "Emil",
+  "lines": [
+   "Post! Nothing for you. Nothing for anybody, really. But I like saying it.",
+   "Half of these are for people behind the big gate. I've rung the bell there every morning for sixty years. An ogre signs for them.",
+   "I walk my round and then I walk it again. If I stand still, I might open one. And you don't open other people's letters. That's all I've got left, that rule.",
+   "Somebody writes to Death every week. Beautiful handwriting. I never know where to bring it, so I keep them warm."
+  ],
+  "thanks": [
+   "The road's free! I can deliver again! I've got one here from two hundred years ago. It's an invitation to a party. Do you think they're still waiting?",
+   "I carried a letter all the way across the bridge today. Nobody hit me. It was the best walk of my life."
+  ],
+  "call": "Post! I mean: hello!",
+  "king": [
+   "The whole island is writing to you! Look at this bag! ... Most of it is one woman. She says you're too thin.",
+   "I had a letter for King Gorath, for years. I never dared. Now you've been to see him. ... It's a bill. Forget it."
+  ]
+ },
+ "npc_fennick": {
+  "name": "Fennick",
+  "lines": [
+   "I ran out of jokes in the second century. Nobody noticed.",
+   "What's green and never dies? ... Everybody. Everybody never dies. I don't have an ending for that one. That's the problem, you see. It has no ending.",
+   "I juggle two balls. I used to do three. Then I put one down for a moment, and there was simply no reason to pick it up again.",
+   "The King had me fetched once, to make him laugh. I fell down his stairs. All of them. He laughed for a week. I'm still falling a bit."
+  ],
+  "thanks": [
+   "They were on their KNEES! All in a row! You've got timing. You can't learn that. I've tried.",
+   "Somebody laughed today. Not at me, just like that. I'd forgotten that it goes up at the end."
+  ],
+  "call": "Ladies and gentlemen: them!",
+  "king": [
+   "So the King goes down, and he goes: 'Ow.' And I wasn't THERE! A thousand years in this job, and I missed the best one!",
+   "I've found a third ball. I don't know why I'm telling you. I just thought you should know."
+  ]
+ },
+ "npc_quill": {
+  "name": "Master Quill",
+  "lines": [
+   "Name? ... Traveler. No house, no field, one sword. With interest, you owe nine hundred and twelve years.",
+   "I collect the taxes. For whom? The office closed long ago. But if nobody counts, then what was it all for?",
+   "I had a man who hid from me in his own cellar for a century. I sat upstairs and waited. We became friends, in a way. Through the floor.",
+   "There used to be a column for births and one for deaths. I still draw both of them every morning. With a ruler."
+  ],
+  "thanks": [
+   "Ogres: minus seventeen. Village: free. I had to open a new page for it. I've never had to write something good before. I had to ask how you spell it.",
+   "I have cancelled your debt. Don't tell anybody. I have a reputation. It's all I have."
+  ],
+  "call": "One moment! You're in my book!",
+  "king": [
+   "One king, beaten. Is that income or an expense? I've been at it since this morning. I believe it's income.",
+   "Officially, I have no opinion. Unofficially ... well done. Unofficially, I jumped."
+  ]
+ },
+ "npc_vane": {
+  "name": "Doctor Vane",
+  "lines": [
+   "I have not lost one patient. I have not cured one either.",
+   "Cough. Hm. Does it hurt when I do this? ... No? It should. Write that down. ... I've got no one to write that down.",
+   "A man came in with an axe in his head. We chatted. He asked if it was serious. I said: not any more. Nothing is. He cried so hard that the axe moved.",
+   "I learned this trade to help people get better, or to hold their hand while they didn't. Now there's just the hand."
+  ],
+  "thanks": [
+   "Eleven bruises and one broken ladle. That's the quietest day in my book since I started writing it.",
+   "Take care of yourself out there. I say it to everybody. With you I'd actually like it to work."
+  ],
+  "call": "You! Hold still. Any holes?",
+  "king": [
+   "You fought THAT, and you walk in here on two legs? Medically speaking, that's very rude.",
+   "The one who comes after me, the one with the scythe: I never liked him. We were never on the same side. I'd kiss his hand now. If you see him, don't tell him that."
+  ]
+ },
+ "npc_osmund": {
+  "name": "Osmund",
+  "lines": [
+   "I watched the stars until my eyes were finished. Now I listen. The stars still die. I can hear it.",
+   "It sounds like somebody putting down a cup in another room. Very soft. And then it's a little darker. You'd have to know where to listen.",
+   "Lucky things. They burn, they get tired, they stop. Nobody up there ever told them they weren't allowed.",
+   "I climb on the roof every night. The whole village holds its breath. I can hear that too. It's very sweet of them."
+  ],
+  "thanks": [
+   "Something is missing in the noise. The heavy boots! So that was you. I'd wondered what that star was so excited about.",
+   "Come up on the roof tonight. You look, and I'll tell you what you see."
+  ],
+  "call": "I know those footsteps!",
+  "king": [
+   "There was a bang behind the mountain, and then somebody very big said 'oh'. That was the King, wasn't it? I've got good ears.",
+   "There's one star that hasn't moved since this all began. It's waiting. I think it's leaning forward a little since you came."
+  ]
+ },
+ "npc_twins": {
+  "name": "Ada and Ode",
+  "lines": [
+   "She talks. I say what she means. / He never says what I mean.",
+   "We've got one scarf. / We had two. / You lost yours. / In the year ninety. She won't let it go.",
+   "We were going to grow up and live far away from each other. / Very far. / Now we're eleven. / For good.",
+   "We played hide and seek with an ogre. / He's still counting. / He can't get past six. / We feel bad about it."
+  ],
+  "thanks": [
+   "You did that all alone? / There's only one of you! / That's so sad. / Do you want to share the scarf for a minute?",
+   "The ogre's got to nine! / I told him the number seven. / Somebody had to."
+  ],
+  "call": "There! / I saw them first!",
+  "king": [
+   "You beat the King! / She said you would. / I said you wouldn't. / So now he has to carry me. For a year.",
+   "Is it lonely, being a hero? / She means: do you want to come and eat with us? / That's not what I ... / ... yes. That's what I mean."
+  ]
+ },
+ "npc_maribel": {
+  "name": "Sister Maribel",
+  "lines": [
+   "I pray for an ending. Quietly. Some people here do not like that.",
+   "The chapel's always open. The bell has no rope any more. The real one hangs in the mill. This one just looks at you.",
+   "I bring a fresh lily every day. The old ones I press in a book. I'm on book three hundred. I had to build a second house for the books. Well, I'm praying for one.",
+   "People think I'm asking for something terrible. I sat with my mother when it was still allowed. She said: is that all? And she smiled. That's what I ask for."
+  ],
+  "thanks": [
+   "I asked for help for three hundred years. I must say, I'd pictured somebody with wings. But you're lovely.",
+   "We sang today. All five of us, one of us in tune. The ogres on the bridge hummed along."
+  ],
+  "call": "Bless you! You came back!",
+  "king": [
+   "You've made a king kneel. Did you know he used to pray, too? He sent me a stone from his palace for the altar. I never told anyone. I couldn't lift it.",
+   "I light a candle for you every evening. It burns down, and then it's gone. That's the nicest part of it."
+  ]
+ },
+ "npc_hesta": {
+  "name": "Hesta",
+  "lines": [
+   "If it is hot, it works. If it is not hot, hit it. That's all I know. It got me through nine centuries.",
+   "I make nails and hinges. The good smith got dragged off through the gate, with his girl. I keep his hammer oiled.",
+   "I made that bell once, the one on the chapel. It was meant for my wedding. Then it was meant for my funeral. Now it's meant for pigeons.",
+   "I hit things for a living. You hit things for a living. But mine stay hit."
+  ],
+  "thanks": [
+   "Give me that blade. Look at those dents! What did you do, chop ogres? ... Oh. Right. Yes. Well, that's what it's for.",
+   "I let the fire burn small today and sat next to it. First time I ever just looked at it. It's pretty, fire. Who knew."
+  ],
+  "call": "Hey! Is that sword still straight?",
+  "king": [
+   "You beat Gorath! With a weapon with THAT handle? I'd be ashamed to sell it to a scarecrow! ... Come here. Let me hug you. Mind the hammer.",
+   "They're melting down his gate. I asked for a piece. I'm making a rattle out of it, for the baby next door. She's been teething for nine hundred years.",
+   "The good smith's back, and his girl too. He shook my hand and said his own are finished, and the hammer's mine now. I oiled it for him all those years. I think I'll keep doing that."
+  ]
+ },
+ "npc_dov": {
+  "name": "Dov",
+  "lines": [
+   "Careful. These are the only things here that still break.",
+   "People come and buy a bottle, and then they drop it. On purpose. They just stand there and look at it. I don't say anything. I sweep.",
+   "Every one of these has a breath of mine in it. If you break it, it gets out. I like to think it goes somewhere nice.",
+   "I tried to make something that lasts for ever, when I was young. Now I make it thinner every year."
+  ],
+  "thanks": [
+   "Not one broken today! I hung them all outside, just because I could. Listen to them. That's what wind is for.",
+   "Take one. No, take one! ... You're holding it like a sword. Take a potion instead. You're good with those."
+  ],
+  "call": "Careful, careful! ... Oh, it's you!",
+  "king": [
+   "When the King fell, three of my bottles cracked. All the way over here! I'm keeping them. I've put a little sign on them.",
+   "I'm blowing a big one for you. With nothing in it. Those are the hardest."
+  ]
+ },
+ "npc_nyx": {
+  "name": "Nyx",
+  "lines": [
+   "I sell moths. They only come to things that are nearly over. They like you.",
+   "No, I don't catch them. I hold the cage open and they think about it. It's the only honest trade there is.",
+   "They used to live for one week. Now they've got no idea what to do with themselves. I read to them.",
+   "Everybody wants the flame. I ask you: what does a moth do when the flame's got no end? It gets tired. That's what it does."
+  ],
+  "thanks": [
+   "They've all flown over to the bridge, to sit on the ogres' helmets. It looks so silly. Go and see it before they notice.",
+   "You brought the dark back. The good dark, I mean, when nobody's shouting. They missed it."
+  ],
+  "call": "They told me you were near.",
+  "king": [
+   "There's one that followed you all the way to that palace and back again. She's very old. She says it was worth it.",
+   "They land on you and they stay. Do you know what that means? ... No. I'd better not. You've had a long day."
+  ]
+ },
+ "npc_innkeeper": {
+  "name": "Innkeeper",
+  "lines": [
+   "Welcome to The Last Cup. It's just a name. There's always another cup. That's the sad part.",
+   "That table over there ordered in the third century. They still can't decide who's paying.",
+   "Upstairs is full. They're not ill. They just don't get up any more. I bring them soup and tell them what the weather's doing.",
+   "My father used to shout 'last orders!' every night. I've never dared to. It feels like a promise."
+  ],
+  "thanks": [
+   "Did you hear them sing? They've been coming here for six hundred years, and I didn't know that they COULD sing. They can't. It was wonderful.",
+   "No, put your money away. ... You have money? Nobody has money. Now I'm curious."
+  ],
+  "call": "First one's on the house!",
+  "king": [
+   "Everybody! EVERYBODY! That's the one! That's the one who beat Gorath! ... Nobody's looking up. They're asleep. But inside they're cheering, I'm sure.",
+   "I've hung your cup on the wall. The one you drank from. You didn't drink? Then I've hung up somebody else's cup. It's the thought."
+  ]
+ },
+ "npc_marla": {
+  "name": "Marla",
+  "lines": [
+   "Everything's the same and everything's different. Somebody moved the bakery."
+  ],
+  "thanks": [
+   "I woke up, and the first thing I saw was your face. No offence, but I'd hoped for his."
+  ],
+  "call": "Hello, you!",
+  "king": [
+   "I walked into my own kitchen this morning. Six hundred years, and he never moved my cup.",
+   "People here don't dare to ask me what it was like. It was nothing. That's all. Honestly? It was the best sleep I've ever had.",
+   "He holds my hand when he thinks I'm asleep. I'm never asleep. I've slept enough."
   ]
  }
 }

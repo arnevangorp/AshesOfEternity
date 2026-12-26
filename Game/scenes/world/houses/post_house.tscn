@@ -1,0 +1,120 @@
+[gd_scene load_steps=15 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/house_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/village/room_1.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/hearth.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/letters.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/sacks.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/desk.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/stool.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/shelf_a.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/crate.tscn" id="10"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(536, 142)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(64, 380)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(240, 62)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(80, 38)
+
+[node name="House" type="Node2D"]
+script = ExtResource("1")
+exit_point = Vector2(320, 302)
+y_sort_enabled = true
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 39)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(84, 198)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(556, 198)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(172, 357)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(468, 357)
+shape = SubResource("s3")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 369)
+shape = SubResource("s4")
+
+[node name="Hearth" parent="." instance=ExtResource("3")]
+position = Vector2(320, 120)
+
+[node name="Letters" parent="." instance=ExtResource("4")]
+position = Vector2(188, 196)
+
+[node name="LettersLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(188, 200)
+find_id = "post_house_letters"
+label = "Look at the letters"
+text = "They all say the same on the back: \"Return to sender.\" The sender would like that very much."
+gift = ""
+reach = 36.0
+
+[node name="Letters_2" parent="." instance=ExtResource("4")]
+position = Vector2(244, 232)
+
+[node name="Letters_3" parent="." instance=ExtResource("4")]
+position = Vector2(184, 264)
+
+[node name="Sacks" parent="." instance=ExtResource("6")]
+position = Vector2(464, 168)
+
+[node name="SacksLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(464, 172)
+find_id = "post_house_sacks"
+label = "Look in the sacks"
+text = "Nine hundred years of birthday cards."
+gift = ""
+reach = 36.0
+
+[node name="Sacks_2" parent="." instance=ExtResource("6")]
+position = Vector2(480, 224)
+
+[node name="Desk" parent="." instance=ExtResource("7")]
+position = Vector2(348, 252)
+
+[node name="Stool" parent="." instance=ExtResource("8")]
+position = Vector2(348, 292)
+
+[node name="ShelfA" parent="." instance=ExtResource("9")]
+position = Vector2(168, 136)
+
+[node name="Crate" parent="." instance=ExtResource("10")]
+position = Vector2(500, 316)
+
+[node name="CrateLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(500, 320)
+find_id = "post_house_crate"
+label = "Look in the crate"
+text = "A parcel: \"For whoever comes through.\" Inside: a healing potion."
+gift = "health"
+reach = 36.0

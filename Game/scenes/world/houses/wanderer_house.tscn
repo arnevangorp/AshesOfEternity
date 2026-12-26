@@ -1,0 +1,137 @@
+[gd_scene load_steps=19 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/house_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/village/room_1.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/hearth.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/bed_1.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/shelf_b.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/desk.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/stool.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/table_plain.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/crate.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/drawers.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/props/village/pot.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/world/wardrobe.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/world/sleep_bed.gd" id="14"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(536, 142)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(64, 380)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(240, 62)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(80, 38)
+
+[node name="House" type="Node2D"]
+script = ExtResource("1")
+exit_point = Vector2(320, 302)
+y_sort_enabled = true
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 39)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(84, 198)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(556, 198)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(172, 357)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(468, 357)
+shape = SubResource("s3")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 369)
+shape = SubResource("s4")
+
+[node name="Hearth" parent="." instance=ExtResource("3")]
+position = Vector2(320, 120)
+
+[node name="Bed1" parent="." instance=ExtResource("4")]
+position = Vector2(156, 228)
+
+[node name="ShelfB" parent="." instance=ExtResource("5")]
+position = Vector2(236, 136)
+
+[node name="ShelfBLook" type="Node2D" parent="."]
+script = ExtResource("6")
+position = Vector2(236, 140)
+find_id = "wanderer_house_shelf_b"
+label = "A shelf with books"
+text = "Maps of all five islands, drawn by hand. On the last page there is only a door."
+gift = ""
+reach = 36.0
+
+[node name="Desk" parent="." instance=ExtResource("7")]
+position = Vector2(440, 236)
+
+[node name="DeskLook" type="Node2D" parent="."]
+script = ExtResource("6")
+position = Vector2(440, 240)
+find_id = "wanderer_house_desk"
+label = "Look at the desk"
+text = "A letter without a name: \"If you read this, you made it further than I did. Sleep first. Then go on.\""
+gift = ""
+reach = 36.0
+
+[node name="Stool" parent="." instance=ExtResource("8")]
+position = Vector2(440, 276)
+
+[node name="TablePlain" parent="." instance=ExtResource("9")]
+position = Vector2(304, 256)
+
+[node name="Crate" parent="." instance=ExtResource("10")]
+position = Vector2(500, 316)
+
+[node name="CrateLook" type="Node2D" parent="."]
+script = ExtResource("6")
+position = Vector2(500, 320)
+find_id = "wanderer_house_crate"
+label = "Look in the crate"
+text = "Wooden toys. He made them for the children of the village. Two are not finished."
+gift = ""
+reach = 36.0
+
+[node name="Drawers" parent="." instance=ExtResource("11")]
+position = Vector2(156, 300)
+
+[node name="DrawersLook" type="Node2D" parent="."]
+script = ExtResource("6")
+position = Vector2(156, 304)
+find_id = "wanderer_house_drawers"
+label = "Look in the drawers"
+text = "Bandages, string, a healing potion. Somebody who came home often, and never whole."
+gift = "health"
+reach = 36.0
+
+[node name="Pot" parent="." instance=ExtResource("12")]
+position = Vector2(136, 136)
+
+[node name="Wardrobe" parent="." instance=ExtResource("13")]
+position = Vector2(456, 134)
+
+[node name="Sleep" type="Node2D" parent="."]
+script = ExtResource("14")
+position = Vector2(172, 200)

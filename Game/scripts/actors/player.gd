@@ -16,6 +16,7 @@ const MAX_POTIONS := 5
 const HEAL_AMOUNT := 40.0
 const MANA_AMOUNT := 50.0
 const ATTACK_TIMES := [0.10, 0.06, 0.09, 0.11]   # seconds per attack frame at speed 1
+const SHOOT_TIMES := [0.08, 0.20, 0.07, 0.15]      # reach, pull, let go, lower
 const CAST_TIMES := [0.10, 0.12, 0.10]
 const INVULNERABLE_TIME := 0.8
 ## A press made just before the player is free to act still counts.
@@ -27,13 +28,33 @@ const BLADE := {
 	"down": [206.0, 150.0, 74.0, 28.0],
 	"up": [8.0, -52.0, -112.0, -166.0],
 }
+## The blow with both hands: the same cut, but it ends low in front of him instead of in the ground, and the sword sweeps instead of jumping.
+const BLADE_TWO := {
+	"right": [-128.0, -55.0, 6.0, 24.0],
+	"down": [206.0, 150.0, 76.0, 42.0],
+	"up": [8.0, -52.0, -112.0, -148.0],
+}
+const SWEEP := 1500.0          # degrees per second in a blow with both hands
+const LIFT := 460.0            # and back up to the stance, it is heavy
 ## How a weapon is carried when nobody is hit: light ones ready in front, heavy ones over the shoulder ("stance" in weapons.json).
 const STANCE := {
 	"ready": {"right": -56.0, "down": -122.0, "up": -58.0},
 	"pair": {"right": -16.0, "down": -122.0, "up": -58.0},
 	"shoulder": {"right": -130.0, "down": -106.0, "up": -74.0},
 	"haft": {"right": -148.0, "down": -106.0, "up": -74.0},
+	"bow": {"right": -72.0, "down": -58.0, "up": -122.0},
 }
+## Weapons in both hands, and every weapon while sprinting sideways: where the upper hand is (from the shoulder, from the front and the back from
+## between the shoulders) and where the blade points. Lists: one row for each picture of the movement.
+const HOLD := {
+	"right": {"idle": [Vector2(10, 11), -64.0], "walk": [Vector2(11, 10), -58.0], "run": [Vector2(13, 7), -40.0], "hurt": [Vector2(8, 8), -76.0],
+		"attack": [Vector2(-3, -9), Vector2(9, -7), Vector2(15, 3), Vector2(14, 8)], "cast": [Vector2(7, -5), Vector2(12, 7), Vector2(12, 6)]},
+	"down": {"idle": [Vector2(-1, 12), -130.0], "walk": [Vector2(-1, 12), -128.0], "run": [Vector2(-1, 10), -122.0], "hurt": [Vector2(-2, 10), -140.0],
+		"attack": [Vector2(-8, 4), Vector2(-9, 9), Vector2(-1, 14), Vector2(5, 13)], "cast": [Vector2(0, 2), Vector2(0, 11), Vector2(0, 11)]},
+	"up": {"idle": [Vector2(2, 10), -52.0], "walk": [Vector2(2, 10), -53.0], "run": [Vector2(2, 9), -58.0], "hurt": [Vector2(3, 9), -42.0],
+		"attack": [Vector2(9, 5), Vector2(8, -3), Vector2(-1, -5), Vector2(-7, 2)], "cast": [Vector2(0, -4), Vector2(0, 0), Vector2(0, 0)]},
+}
+const ARM := 8.0               # length of the upper arm, and of the lower one
 ## Degrees per second from the end of a blow back to the stance.
 const BLADE_RETURN := 1100.0
 ## Side view with two weapons: shoulder of the far arm, its length, and how far it is lifted (degrees, 0 = down) on each attack frame.
@@ -77,6 +98,16 @@ var _far_deg := 0.0
 var _fist := Node2D.new()        # the hand around the grip, over a weapon that is held in front of the body
 var _fist_at := Vector2.ZERO
 var _flash := 0.0
+var _with_arms: SpriteFrames
+var _no_arms: SpriteFrames         # the same movements without arms: they are drawn to the handle
+var _shoulders: Dictionary = {}
+var _arm: Image
+var _free := false
+var _grip := Vector2.ZERO          # upper hand, where it is now
+var _back_arms: Array = []         # [from, to, elbow side, shade] behind the body
+var _front_arms: Array = []
+var _extra := Node2D.new()        # belongs to the weapon: the string of a bow, the ring around the Star Eater
+var _clock := 0.0
 var _queued := ""
 var _sprinting := false
 var _dust_time := 0.0
@@ -95,6 +126,8 @@ func _ready() -> void:
 	gauntlet.texture = load("res://assets/weapons/fire_gauntlet_hand.png")
 	_far_arm.draw.connect(_draw_far_arm)
 	add_child(_far_arm)
+	_extra.draw.connect(_draw_extra)
+	weapon.add_child(_extra)
 	_fist.draw.connect(_draw_fist)
 	add_child(_fist)
 	set_weapon(weapon_index)
@@ -115,7 +148,15 @@ func set_outfit(id: String) -> void:
 	outfit = id
 	var now := visual.animation
 	var at := visual.frame
-	visual.setup("res://assets/characters/%s" % Game.outfit(id).folder, "player")
+	var folder := "res://assets/characters/%s/" % Game.outfit(id).folder
+	visual.setup(folder.trim_suffix("/"), "player")
+	(visual.material as ShaderMaterial).set_shader_parameter("stars", float(id == "cosmic"))
+	_with_arms = visual.sprite_frames
+	_no_arms = load(folder + "free_frames.tres")
+	_arm = (load(folder + "arm.png") as Texture2D).get_image()
+	_free = false
+	if _shoulders.is_empty():
+		_shoulders = Game.read_json("res://assets/characters/player/shoulders.json")
 	if visual.sprite_frames.has_animation(now):
 		visual.play(now)
 		visual.frame = at
@@ -123,7 +164,7 @@ func set_outfit(id: String) -> void:
 
 func _dress(sprite: Sprite2D, id: String) -> void:
 	var info: Dictionary = Game.weapon_sprites[id]
-	sprite.texture = load("res://assets/weapons/%s.png" % id)
+	sprite.texture = load("res://assets/weapons/%s.png" % info.get("in_hand", id))
 	sprite.centered = false
 	sprite.offset = -Vector2(info.grip[0], info.grip[1])
 	sprite.set_meta("grip", float(info.grip[0]))
@@ -278,8 +319,11 @@ func _start_attack() -> void:
 	state = State.ATTACK
 	_step = 0
 	_speed_scale = weapon_data().speed
-	_time = ATTACK_TIMES[0] / _speed_scale
-	_hold("attack", 0)
+	_time = _attack_times()[0] / _speed_scale
+	if weapon_data().has("shoot"):
+		_hold("cast", 1)
+	else:
+		_hold("attack", 0)
 
 
 func _attack_state(delta: float) -> void:
@@ -287,11 +331,16 @@ func _attack_state(delta: float) -> void:
 	if _time > 0.0:
 		return
 	_step += 1
-	if _step >= ATTACK_TIMES.size():
+	if _step >= _attack_times().size():
 		state = State.MOVE
 		_play("idle")
 		return
-	_time += ATTACK_TIMES[_step] / _speed_scale
+	_time += _attack_times()[_step] / _speed_scale
+	if weapon_data().has("shoot"):
+		_hold("cast", 1)
+		if _step == 2:
+			_shoot()
+		return
 	_hold("attack", _step)
 	if _step == 1:
 		Audio.play("swing" if _speed_scale > 0.8 else "charge", 0.1)
@@ -302,6 +351,31 @@ func _attack_state(delta: float) -> void:
 			Burst.spawn(get_parent(), position + facing_vector() * 34.0, Color("b8b0c4"), 14, 90.0)
 			Audio.play("slam")
 			shake(3.0)
+
+
+func _attack_times() -> Array:
+	return SHOOT_TIMES if weapon_data().has("shoot") else ATTACK_TIMES
+
+
+## An arrow where you look. Without a mouse it finds the enemy who is about in that direction.
+func _shoot() -> void:
+	var w := weapon_data()
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		var best := 0.5
+		var dir := aim
+		for t: Node2D in get_tree().get_nodes_in_group("hittable"):
+			var to := t.global_position - global_position
+			var off := absf(aim.angle_to(to))
+			if to.length() < 420.0 and off < best:
+				best = off
+				dir = to.normalized()
+		aim = dir
+		_face(aim)
+	Audio.play("shoot", 0.12)
+	var p: Projectile = preload("res://scenes/actors/projectile.tscn").instantiate()
+	p.setup(w.shoot, aim, float(w.shoot_speed), float(w.damage), true)
+	p.position = position + aim * 14.0
+	get_parent().add_child(p)
 
 
 func _slash() -> void:
@@ -369,6 +443,9 @@ func _cast_state(delta: float) -> void:
 		Audio.play("slam")
 		shake(5.0)
 		Vines.splash(get_parent(), position + aim * 34.0, aim, w.vine_reach, w.vine_damage, true)
+	elif _step == 1 and ability_id() == "black_hole":
+		shake(3.0)
+		BlackHole.throw(get_parent(), position + aim * 18.0, aim, weapon_data())
 	elif _step == 1 and ability_id() == "spikes":
 		Audio.play("slam")
 		shake(3.0)
@@ -457,6 +534,34 @@ func shake(strength: float) -> void:
 
 # --- drawing ----------------------------------------------------------------
 
+## Greatswords are always in both hands. The heavy ones with a long shaft too, as soon as he sprints.
+func _two_hands() -> bool:
+	return int(weapon_data().get("hands", 1)) == 2 or (_sprinting and state == State.MOVE and weapon_data().get("stance", "") == "haft")
+
+
+## The arms hold on to the weapon instead of swinging along with the body.
+func _arms_on_weapon() -> bool:
+	if state == State.DOWN or not weapon.visible:
+		return false
+	return _two_hands() or (_sprinting and state == State.MOVE and facing in ["left", "right"])
+
+
+func _change_sheet(free: bool) -> void:
+	if free == _free:
+		return
+	_free = free
+	var now := visual.animation
+	var at := visual.frame
+	var part := visual.frame_progress
+	var runs := visual.is_playing()
+	visual.sprite_frames = _no_arms if free else _with_arms
+	if runs:
+		visual.play(now)
+	else:
+		visual.animation = now
+	visual.set_frame_and_progress(at, part)
+
+
 func _update_visual(delta: float) -> void:
 	_shake = maxf(0.0, _shake - delta * 18.0)
 	camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
@@ -465,32 +570,55 @@ func _update_visual(delta: float) -> void:
 	var side := facing in ["left", "right"]
 	var mirror := facing == "left"
 	var hand := visual.hand("N" if side else ("L" if facing == "down" else "R"))
-	weapon.visible = state != State.DOWN and (state != State.CAST or ability_id() in ["spikes", "vines", "souls"]) and not hand.is_empty()
+	weapon.visible = state != State.DOWN and (state != State.CAST or ability_id() in ["spikes", "vines", "souls", "black_hole"]) and not hand.is_empty()
+	_change_sheet(_arms_on_weapon())
+	_back_arms.clear()
+	_front_arms.clear()
 	if weapon.visible:
 		var key := "right" if side else facing
 		var stance: String = weapon_data().get("stance", "ready")
 		var rest: float = STANCE[stance][key]
-		if _sprinting and state == State.MOVE and side:
-			rest = -140.0 if stance in ["shoulder", "haft"] else 158.0      # light weapons trail behind, heavy ones stay on the shoulder
+		if _free:
+			var row: Array = HOLD[key].get({State.MOVE: "run" if _sprinting else "walk" if velocity.length() > 20.0 else "idle"}.get(state, "hurt"), HOLD[key].idle)
+			rest = row[1]
+			if _sprinting and state == State.MOVE and stance == "bow":
+				rest = -72.0
+			elif _sprinting and state == State.MOVE:
+				rest += [0.0, 2.0, 3.0, 1.0, 0.0, 2.0, 3.0, 1.0][visual.frame % 8]
 		if state == State.ATTACK:
-			_blade = BLADE[key][_step]
+			if _free:
+				_blade = rad_to_deg(rotate_toward(deg_to_rad(_blade), deg_to_rad(BLADE_TWO[key][_step]), deg_to_rad(SWEEP) * delta))
+			else:
+				_blade = BLADE[key][_step]
+		elif state == State.CAST and ability_id() == "black_hole":      # the point says where it flies
+			_blade = {"right": 6.0, "down": 82.0, "up": -82.0}[key] if _step > 0 else rest
 		elif state == State.CAST:      # stone sword is driven into the ground
 			_blade = 90.0 if _step > 0 else -90.0
 		elif _blade_side != key or state == State.HURT:
 			_blade = rest
 		else:
-			_blade = rad_to_deg(rotate_toward(deg_to_rad(_blade), deg_to_rad(rest), deg_to_rad(BLADE_RETURN) * delta))
+			_blade = rad_to_deg(rotate_toward(deg_to_rad(_blade), deg_to_rad(rest), deg_to_rad(LIFT if _free and _two_hands() else BLADE_RETURN) * delta))
 		_blade_side = key
 		var deg := _blade
 		if mirror:
 			deg = 180.0 - deg
 		weapon.position = hand.pos
 		weapon.rotation = deg_to_rad(deg + 90.0)
+		if _free:
+			_take_hold(key, mirror, delta)
+		if state == State.ATTACK and weapon_data().has("shoot"):
+			weapon.rotation = aim.angle() + (PI if mirror else 0.0)
+			_blade = rest
+		_extra.queue_redraw()
 		weapon.flip_h = mirror
 		weapon.offset.x = -(weapon.texture.get_width() - float(Game.weapon_sprites[weapon_data().id].grip[0])) if mirror else -float(Game.weapon_sprites[weapon_data().id].grip[0])
 	var off := visual.hand("N" if side else ("R" if facing == "down" else "L"))
 	off_hand.visible = weapon.visible and off_hand.get_meta("used", false) and (side or not off.is_empty())
-	_far_arm.visible = off_hand.visible and side
+	_far_arm.visible = (off_hand.visible and side) or _free
+	if _free:
+		_far_arm.position = Vector2.ZERO
+		_far_arm.scale.x = 1.0
+		_far_arm.queue_redraw()
 	if off_hand.visible:
 		var d2: float
 		if side:
@@ -506,8 +634,14 @@ func _update_visual(delta: float) -> void:
 			_far_deg = lift
 			var reach := FAR_SHOULDER + Vector2(sin(deg_to_rad(lift)), cos(deg_to_rad(lift))) * FAR_LENGTH
 			off_hand.position = (Vector2(-reach.x, reach.y) if mirror else reach) + _far_shift(mirror)
-			_far_arm.position = _far_shift(mirror)
-			_far_arm.scale.x = -1.0 if mirror else 1.0
+			if _free:
+				var from := _far_shoulder(mirror)
+				off_hand.position = from + Vector2(-14 if mirror else 14, 9)
+				d2 = -22.0
+				_back_arms.append([from, off_hand.position, 1.0 if mirror else -1.0, true])
+			else:
+				_far_arm.position = _far_shift(mirror)
+				_far_arm.scale.x = -1.0 if mirror else 1.0
 			_far_arm.queue_redraw()
 		else:
 			d2 = BLADE[facing][clampi(_step - 1, 0, 3)] if state == State.ATTACK else _blade
@@ -518,12 +652,14 @@ func _update_visual(delta: float) -> void:
 		off_hand.flip_h = mirror
 		off_hand.offset.x = -(off_hand.texture.get_width() - off_hand.get_meta("grip")) if mirror else -float(off_hand.get_meta("grip"))
 	# from the side the weapon is in the hand on our side, so it is in front of the body; the fingers close over the grip
-	_fist.visible = weapon.visible and side
+	_fist.visible = weapon.visible and (side or _free)
 	if _fist.visible:
-		_fist_at = hand.pos
+		_fist_at = hand.pos if side else Vector2.ZERO
 		_fist.queue_redraw()
 	# back to front. Fixed places: moving things relative to each other made them change place every frame
 	var order: Array = [off_hand, _far_arm, visual, weapon, _fist, gauntlet] if side else [weapon, _far_arm, visual, _fist, off_hand, gauntlet]
+	if _free and facing == "down":      # both hands in front of the body
+		order = [_far_arm, visual, weapon, _fist, off_hand, gauntlet]
 	for i in order.size():
 		move_child(order[i], i)
 	gauntlet.visible = has_gauntlet and ability_id() == "fire" and not off_hand.visible and not off.is_empty() and (state == State.CAST or not side) and state != State.DOWN
@@ -542,13 +678,125 @@ func _far_shift(mirror: bool) -> Vector2:
 
 ## The same pixels of the body once more: only the hand.
 func _draw_fist() -> void:
+	if _free:
+		for a: Array in _front_arms:
+			_draw_arm(_fist, a)
+		return
 	var picture := visual.sprite_frames.get_frame_texture(visual.animation, visual.frame)
 	var at := _fist_at.round() - Vector2(3, 3)
 	for part: Rect2 in [Rect2(1, 0, 4, 6), Rect2(0, 1, 6, 4)]:
 		_fist.draw_texture_rect_region(picture, Rect2(at + part.position, part.size), Rect2(at + visual.foot + part.position, part.size))
 
 
+## In the space of the weapon: the hand is at 0, 0.
+func _draw_extra() -> void:
+	var w := weapon_data()
+	var flip := -1.0 if weapon.flip_h else 1.0
+	if w.has("shoot"):
+		var pull := 0.0
+		if state == State.ATTACK:
+			pull = [0.0, 1.0, 0.0, 0.0][mini(_step, 3)] * clampf(1.0 - (_time - 0.05) / 0.15, 0.15, 1.0)
+		var a := Vector2(-4.5 * flip, -19)
+		var b := Vector2(-4.5 * flip, 18)
+		var m := Vector2((-4.5 - 9.0 * pull) * flip, 0)
+		_extra.draw_line(a, m, Color("d9cfe6"), 1.0)
+		_extra.draw_line(m, b, Color("d9cfe6"), 1.0)
+		if pull > 0.0:
+			_extra.draw_rect(Rect2(m + Vector2(0 if flip > 0.0 else -20, -1), Vector2(20, 1)), Color("c6886b"))
+			_extra.draw_rect(Rect2(m + Vector2(19 if flip > 0.0 else -22, -2), Vector2(3, 3)), Color("f3e9ea"))
+			_extra.draw_rect(Rect2(m - Vector2(2, 2), Vector2(4, 4)), Color("dcb4a0"))
+	elif w.has("orbit"):
+		_clock += 1.0 / 60.0
+		var c := Vector2(0, -30)
+		for i in 20:
+			var t := _clock * 2.6 - i * 0.16
+			var p := c + Vector2(cos(t) * 13.0, sin(t) * 3.0 - cos(t) * 5.0)
+			if sin(t) < 0.0 and absf(cos(t)) < 0.6:      # behind the blade
+				continue
+			_extra.draw_rect(Rect2(p.round(), Vector2(2, 2) if i == 0 else Vector2.ONE), Color(0.86, 0.7, 1.0, 1.0 - i * 0.045))
+		for i in 3:
+			var t := -_clock * (0.7 + i * 0.2) + i * 2.1
+			_extra.draw_rect(Rect2((c + Vector2(cos(t) * (12.0 + i), sin(t) * 14.0 + 4.0)).round(), Vector2(2, 2) if i else Vector2(3, 3)), Color(0.45, 0.3, 0.7))
+
+
+func _far_shoulder(mirror: bool) -> Vector2:
+	var s: Array = _shoulders[String(visual.animation)][visual.frame].Ns
+	return Vector2(s[0] + (-4.0 if mirror else 4.0), s[1] + 1.0)
+
+
+## Puts the weapon where the hands are, and tells the arms where to go.
+func _take_hold(key: String, mirror: bool, delta: float) -> void:
+	var here: Dictionary = _shoulders[String(visual.animation)][visual.frame]
+	var side := key == "right"
+	var way := -1.0 if mirror else 1.0
+	var base := Vector2(here.Ns[0], here.Ns[1]) if side else (Vector2(here.Ls[0], here.Ls[1]) + Vector2(here.Rs[0], here.Rs[1])) / 2.0
+	var want: Vector2
+	match state:
+		State.ATTACK:
+			want = HOLD[key].attack[mini(_step, 3)]
+		State.CAST:
+			want = HOLD[key].cast[mini(_step, 2)]
+		State.HURT:
+			want = HOLD[key].hurt[0]
+		_:
+			want = HOLD[key]["run" if _sprinting else "walk" if velocity.length() > 20.0 else "idle"][0]
+			if velocity.length() > 20.0:
+				want.y += [0.0, 1.0, 1.0, 0.0][visual.frame % 4]
+	want = Vector2(want.x * way, want.y)
+	_grip = want if state not in [State.MOVE, State.ATTACK] or _grip.distance_to(want) > 40.0 else _grip.move_toward(want, (420.0 if state == State.ATTACK else 90.0) * delta)
+	var upper := base + _grip
+	var info: Dictionary = Game.weapon_sprites[weapon_data().id]
+	var g: float = info.grip[1]
+	var hands: Array = info.get("hands", [g - 5.0, g + 5.0] if _two_hands() else [g, g])
+	var down_the_handle := Vector2.DOWN.rotated(weapon.rotation)
+	weapon.position = upper - down_the_handle * (float(hands[0]) - g)
+	var lower := upper + down_the_handle * (float(hands[1]) - float(hands[0]))
+	if side:
+		_front_arms.append([base, upper, -way, false])
+		if _two_hands():
+			_back_arms.append([_far_shoulder(mirror), lower, -way, true])
+		return
+	var l := Vector2(here.Ls[0], here.Ls[1])
+	var r := Vector2(here.Rs[0], here.Rs[1])
+	if l.x > r.x:
+		var swap := l
+		l = r
+		r = swap
+	var arms := [[l, upper if upper.x <= lower.x else lower, 1.0, false], [r, lower if upper.x <= lower.x else upper, -1.0, false]]
+	if key == "up":      # from behind you only see the elbows
+		_back_arms = arms
+	else:
+		_front_arms = arms
+
+
+## Two straight pieces with an elbow, the pixels come from the small picture of the arm.
+func _draw_arm(on: Node2D, a: Array) -> void:
+	var from: Vector2 = a[0]
+	var to: Vector2 = a[1]
+	var d := to - from
+	var far := clampf(d.length(), 1.0, ARM * 2.0 - 0.5)
+	var bend := sqrt(maxf(0.0, ARM * ARM - far * far / 4.0))
+	var elbow := from + d / 2.0 + d.normalized().orthogonal() * bend * float(a[2]) * -1.0
+	var n := _arm.get_width()
+	for i in n * 2:
+		var k := float(i) / (n * 2 - 1)
+		var one := k < 0.5
+		var p := from.lerp(elbow, k * 2.0) if one else elbow.lerp(to, k * 2.0 - 1.0)
+		var dir := (elbow - from if one else to - elbow).normalized()
+		var across := dir.orthogonal()
+		if across.y > 0.0:      # the light always comes from above
+			across = -across
+		for j in 5:
+			var c := _arm.get_pixel(mini(i / 2, n - 1), j)
+			if c.a > 0.0:
+				on.draw_rect(Rect2((p - across * (float(j) - 2.0) - Vector2(0.5, 0.5)).round(), Vector2.ONE), c * FAR_SHADE if a[3] else c)
+
+
 func _draw_far_arm() -> void:
+	if _free:
+		for a: Array in _back_arms:
+			_draw_arm(_far_arm, a)
+		return
 	var way := Vector2(sin(deg_to_rad(_far_deg)), cos(deg_to_rad(_far_deg)))
 	for i in int(FAR_LENGTH) + 2:
 		var at := (FAR_SHOULDER + way * float(i)).round()

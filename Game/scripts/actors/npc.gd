@@ -3,6 +3,13 @@ extends StaticBody2D
 ## Villagers. Non-hostile: they cannot be hit, only spoken to. When the quest of the level is done they thank you.
 
 @export var npc_id := "npc_elder_woman"
+## Some people walk about: points relative to where they stand. They wait a moment here and there, and stop for you.
+@export var route: PackedVector2Array = []
+@export var speed := 26.0
+var _home := Vector2.ZERO
+var _next := 0
+var _rest := 1.0
+var _talks := false
 var _line := 0
 var _thanked := 0
 var _cheered := 0
@@ -15,7 +22,36 @@ func _ready() -> void:
 	visual.setup("res://assets/characters/npcs/%s" % body, body)
 	visual.play("idle_side")
 	visual.frame = randi() % 4
+	_home = position
+	if visual.meta.has("solid"):
+		var c := CircleShape2D.new()
+		c.radius = visual.meta.solid
+		$Shape.shape = c
+	set_process(not route.is_empty())
 	add_to_group("interactable")
+
+
+func _process(delta: float) -> void:
+	var player: Player = get_tree().get_first_node_in_group("player")
+	var near := player != null and player.global_position.distance_to(global_position) < 44.0
+	_rest -= delta
+	if _talks or near or _rest > 0.0:
+		if visual.animation == &"walk_side":
+			visual.play("idle_side")
+		return
+	if visual.animation != &"walk_side":
+		visual.play("walk_side")
+	var to := _home + route[_next] - position
+	if to.length() <= speed * delta:
+		position = _home + route[_next]
+		_next = (_next + 1) % route.size()
+		if randf() < 0.45:
+			_rest = randf_range(0.8, 3.0)
+		return
+	if absf(to.x) > 2.0:
+		visual.flip_h = to.x < 0.0
+		visual.offset.x = visual.foot.x - visual.meta.frame[0] if visual.flip_h else -visual.foot.x
+	position += to.normalized() * speed * delta
 
 
 func prompt() -> String:
@@ -34,6 +70,10 @@ func _physics_process(_delta: float) -> void:
 
 
 func interact(room: Node) -> void:
+	var errands: Errands = room.get("errands")
+	if errands and errands.wants(self):
+		errands.talk(self)
+		return
 	var news: Array = Game.npcs[npc_id].get("king", [])
 	if not news.is_empty() and Game.is_king_beaten():
 		room.talk(self, [news[_cheered % news.size()]])
@@ -57,8 +97,9 @@ func speaker() -> String:
 
 
 func set_talking(on: bool) -> void:
+	_talks = on
 	visual.play("talk_side" if on else "idle_side")
 
 
 func _draw() -> void:
-	PixelShapes.shadow(self, Vector2(0, -1), 10.0)
+	PixelShapes.shadow(self, Vector2(0, -1), visual.meta.get("shadow", 10.0))

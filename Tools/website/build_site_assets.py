@@ -73,14 +73,31 @@ def sprites():
     for k,n in dict(chief='npc_chief',elder='npc_elder_woman',runaway='npc_runaway',grandmother='npc_grandmother',miller='npc_miller',smith='npc_smith',boatman='npc_boatman',weaver='npc_weaver',miners_daughter='npc_miner_c',old_miner='npc_miner_b',sergeant='npc_fallen_a',captain='npc_soldier_b',counting_man='npc_miner_c',old_servant='npc_old_man',bread_woman='npc_grandmother',singer='npc_weaver',mother='npc_young_woman').items():
         a=open(os.path.join(A,'characters/npcs',n,n+'_frames.tres')).read(); an=re.findall(r'"name": &"([^"]+)"',a); strip(k,'npcs/'+n,n,'idle_down' if 'idle_down' in an else an[0],1)
     for k,n in dict(traveler='player',ironfang_armor='player_ironfang',lily_cloak='player_lily',kings_cloak='player_king').items(): strip(k,n,'player',px=1)
+    # version 0.18: the village, the missions after the King
+    for n in 'bram wenna pip corvin nonna emil fennick quill vane osmund twins maribel hesta dov nyx innkeeper marla old_man'.split(): strip(n,f'npcs/npc_{n}',f'npc_{n}','idle_side',1)
+    for k,n in dict(lost_wisp='lost_wisp',hollow_wanderer='hollow_wanderer',spectral_guardian='spectral_guardian',paladin_recruit='paladin_recruit_simple',halo_sentinel='halo_sentinel_simple',radiant_knight='radiant_knight_simple',eternal_sentinel='eternal_sentinel_simple').items(): strip(k,'enemies/'+n,n,'idle_side',2 if n.endswith('simple') else 1)
+    strip('wanderer_garb','player_wanderer','player',px=1); unknown()
     for k in('walk_right','run_right'): strip('traveler_'+k,'player','player',k,1)
-    for n in 'sword_basic hand_axe_a hand_axe_b battle_axe mace stone_maul sword_earth greatsword_earth war_hammer greatsword halberd spear scythe'.split():
+    for n in 'sword_basic hand_axe_a hand_axe_b battle_axe mace stone_maul sword_earth greatsword_earth war_hammer greatsword halberd spear scythe bow_wood star_asleep'.split():
         i=im(f'weapons/{n}.png'); i.crop(i.getbbox()).save(out(f'weapons/{n}.png'))
     a,b=[Image.open(out(f'weapons/hand_axe_{c}.png')) for c in 'ab']; c=Image.new('RGBA',(a.width+b.width+3,max(a.height,b.height))); c.alpha_composite(a,(0,c.height-a.height)); c.alpha_composite(b,(a.width+3,c.height-b.height)); c.save(out('weapons/hand_axes.png'))
     s=im('weapons/spear.png'); strip('ogre_spear','enemies/ogre_raider','ogre_raider')
     for k,p in dict(potion_health='items/potion_health.png',potion_mana='items/potion_mana.png').items(): i=im(p); i.crop(i.getbbox()).save(out(f'icons/{k}.png'))
     f=im('intro/4_flask.png'); w=f.width//4; F=[f.crop((i*w,0,i*w+w,f.height)) for i in range(4)]; b=f.crop((0,0,w,f.height)).getbbox(); o=Image.new('RGBA',((b[2]-b[0])*4,b[3]-b[1])); [o.paste(x.crop(b),(i*(b[2]-b[0]),0)) for i,x in enumerate(F)]; o.save(out('sprites/golden_potion.png')); SPR['golden_potion']=[4,b[2]-b[0],b[3]-b[1],6,2]
     f=im('intro/10_lily.png'); w=f.width//4; F=[f.crop((i*w,0,i*w+w,f.height)) for i in range(4)]; u=np.max([np.array(x)[...,3] for x in F],0); ys,xs=np.where(u>40); b=(xs.min(),ys.min(),xs.max()+1,ys.max()+1); o=Image.new('RGBA',((b[2]-b[0])*4,b[3]-b[1])); [o.paste(x.crop(b),(i*(b[2]-b[0]),0)) for i,x in enumerate(F)]; o.save(out('sprites/lily.png')); SPR['lily']=[4,b[2]-b[0],b[3]-b[1],3,2]
+def unknown():
+    """the old wanderer: nobody remembers his face. The shape of the player, and a question mark"""
+    n,w,h,fps,px=SPR['traveler']; a=np.array(Image.open(out('sprites/traveler.png'))); on=a[...,3]>0; o=np.zeros_like(a); Y=np.mgrid[0:a.shape[0],0:a.shape[1]][0]; p=np.pad(on,1); inner=on&p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]
+    for i in range(n):      # the frames lie next to each other: the edge of a frame is an edge of the figure too
+        inner[:,i*w]=False; inner[:,i*w+w-1]=False
+    for k,c in enumerate(((58,46,84),(46,36,70),(36,28,57))): o[inner&(Y*3//h==k)]=(*c,255)
+    o[on&~inner]=(164,144,206,255); Q=['.#####.','##...##','##...##','.....##','....##.','...##..','...##..','.......','...##..','...##..']; top=np.where(on[:,:w].any(1))[0][0]
+    for i in range(n):
+        y0=int(np.where(on[:,i*w:i*w+w].any(1))[0][0])-top+int(h*.42); x0=i*w+int(round(np.where(on[:16,i*w:i*w+w])[1].mean()))-3
+        for y,r in enumerate(Q):
+            for x,c in enumerate(r):
+                if c=='#': o[y0+y,x0+x]=(255,213,119,255) if y<5 else (226,168,86,255)
+    Image.fromarray(o).save(out('sprites/old_wanderer.png')); SPR['old_wanderer']=[n,w,h,fps,px]
 def bar():
     """the loading bar is the bar of the game (third plate of the hud): empty frame and what fills it"""
     f=im('ui/hud/hud_t3.png'); l=im('ui/hud/hud_t3_health.png'); b=f.crop((0,0,f.width,30)).getbbox(); f.crop(b).save(out('icons/bar.png')); l.crop(b).save(out('icons/bar_fill.png')); x=l.getbbox(); print('bar',b,'fill from',x[0]-b[0],'to',x[2]-b[0],'of',b[2]-b[0])

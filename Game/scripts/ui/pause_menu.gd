@@ -47,9 +47,16 @@ func setup(items: Array) -> void:
 
 
 ## A line under the title, used for the goal of a level.
+var _note: Label
+
+
 func set_note(text: String) -> void:
+	if _note:
+		_note.text = text
+		return
 	var l := UiKit.label(text, UiKit.BODY, 16)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_note = l
 	_list.add_child(l)
 	_list.move_child(l, 1)
 

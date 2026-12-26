@@ -82,7 +82,7 @@ def frame(a,view,cl,first,vx,down,hp_):
             ink(z,m&(np.abs(Y-wy-.5)<1.2),RB[4]); ink(z,em(w,h,xb+.2,wy+.8,1.7,1.5),TR[3]); ink(z,em(w,h,xb+.2,wy+.8,.7,.6),RB[0])
             if not side: ink(z,Ln([(xb-3.4,wy+2),(xb-3.4,wy+10)],1.),TR[1]); ink(z,em(w,h,xb-3.4,wy+3.4,1.5,1.5)&~em(w,h,xb-3.4,wy+3.4,.7,.7),TR[2])
         # hands and sleeves come out over the robe
-        hs=hands_(a,skin,hp_); bare=skin&(Y>top+19)&~hs; ink(o,bare,RB[1]); ink(z,bare&(np.abs(X-hx)>4),RB[2]); sl=ndi.binary_dilation(hs,np.ones((3,3)),2)&on&~hs&(Y<=np.where(hs.any(),np.where(hs)[0].max(),0))
+        hs=hands_(a,skin,hp_); bare=skin&(Y>top+19)&~hs; ink(o,bare,RB[1]); ink(z,bare&(np.abs(X-hx)>4),RB[2]); sl=ndi.binary_dilation(hs,np.ones((3,3)),2)&on&~hs&(Y<=(np.where(hs)[0].max() if hs.any() else 0))
         if view!='up': z[sl]=o[sl]; ink(z,sl&~np.roll(sl,-1,0)&ndi.binary_dilation(hs,iterations=1),TR[1]); z[hs]=o[hs]
     if view=='up':
         over(z,q); z[skin&(Y>top+19)&(np.abs(X-hx)>8)]=o[skin&(Y>top+19)&(np.abs(X-hx)>8)]
@@ -107,13 +107,14 @@ def frame(a,view,cl,first,vx,down,hp_):
         else: ink(z,em(w,h,hx+d*4.4,top+.6,1.,1.),TR[4])
     else: ink(z,Ln([(hx+.4,top-1),(hx+.4,top+15)],1.),RB[0]); ink(z,m&~np.roll(m,-1,0),TR[1])
     return z
+SHEET=os.environ.get('SHEET','player')        # free = the pictures without arms
 def build():
-    a=np.array(Image.open(f'{S_}/player.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,cast=1.8,hurt=2.5,down=0.)
+    a=np.array(Image.open(f'{S_}/{SHEET}.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,cast=1.8,hurt=2.5,down=0.)
     for r,n in enumerate(j['anchors']):
         mv,v=n.rsplit('_',1); cnt=len(j['anchors'][n]); cl=Cloth(7,6,np.array([6.6,7.1,6.8,7.2,6.8,7.0,6.6])); loop=mv in('idle','walk','run')
         for i in range(cnt*(4 if loop else 1)+(0 if loop else 6)):
             f=i%cnt if loop else max(0,i-6); A_=a[r*h:r*h+h,f*w:f*w+w]; z=straight(A_,v,f,VX[mv],mv=='down',cnt if loop else 8,j['anchors'][n][f]) if v in('down','up') else frame(A_,v,cl,i==0,VX[mv]+(.5*math.sin(i*1.6) if mv!='down' else 0),mv=='down',j['anchors'][n][f]); o[r*h:r*h+h,f*w:f*w+w]=z
     return a,j,o
 if __name__=='__main__':
-    a,j,o=build(); w,h=j['frame']; os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/player.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/player_frames.tres','w').write(open(f'{S_}/player_frames.tres').read().replace('characters/player/','characters/player_death/'))
+    a,j,o=build(); w,h=j['frame']; os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/{SHEET}.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/{SHEET}_frames.tres','w').write(open(f'{S_}/{SHEET}_frames.tres').read().replace('characters/player/','characters/player_death/'))
     N=list(j['anchors']); q=cv(w*8,h*10); q[:]=(90,80,140,255); [over(q,o[N.index(n)*h:N.index(n)*h+h,:w*4],(i%2)*w*4,(i//2)*h) if 1 else 0 for i,n in enumerate(('idle_down','walk_down','walk_right','walk_up','run_right','run_down','attack_down','attack_right','idle_right','down_down'))]; Image.fromarray(big(q[:h*5],4)[...,:3]).save('/tmp/wd/dr.png')

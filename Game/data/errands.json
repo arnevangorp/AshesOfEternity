@@ -1,0 +1,460 @@
+{
+ "_readme": "The three missions after King Gorath, one after the other (scripts/world/errands.gd). Every row is a step: place = level id, person = node in World you have to talk to, goal = the line at the top (a riddle: never say the place), hint = what the innkeeper says about it, gossip = what other people in the village say during this step. find = something that lies there (scripts/world/find_spot.gd), foes = who comes when you get close [id, x, y from there]. The id of the step is saved as progress.mission.",
+ "steps": [
+  {
+   "id": "chief",
+   "place": "level_1",
+   "person": "Chief",
+   "goal": "The village chief wants to see you.",
+   "talk": [
+    "Traveler! Is it true? The King himself? I had a whole speech ready, and now ... now I can't find the paper. Well done. That's the speech. Well done.",
+    "You've seen that big house with the shutters closed? It belonged to a wanderer. He protected us, long ago. Never told us his name. We called him 'the wanderer'. We're not very creative.",
+    "One morning he walked up the road, and nobody ever saw him again. We never let anybody else live there. It didn't feel right. Somebody dusts the roof.",
+    "Here. That's his key. I've carried it around for so long that my pocket will miss it. You need a bed, and that house needs a hero. Go and get some sleep.",
+    "And if you ever don't know what to do next, ask the innkeeper. He hears everything. He can't help it, it's the only thing that still happens to him."
+   ],
+   "hint": "The chief's been walking up and down since this morning, with a key in his hand. I think that's about you."
+  },
+  {
+   "id": "house",
+   "place": "level_1",
+   "person": "",
+   "goal": "The key fits. Look around in the big house.",
+   "goal_lock": "His evening round: four stops, in the right order. The neighbours knew him.",
+   "hint": "The wanderer? Same round every evening, you could set a clock by him. Nonna, Wenna, Sister Maribel, old Osmund. Each of them saw one bit of it. Put the bits in a row.",
+   "letter": "\"My evening round, so that I don't forget it. Four stops, one after the other, and then my bed. The wheels on the wardrobe know them. If your head is as bad as mine, ask the neighbours.\"",
+   "gossip": {
+    "Nonna": [
+     "The wanderer! He came past my chair every evening. First thing he did, always, before anything else: a cup of water at the well.",
+     "It all ran into his beard. In that cold! I told him so, and he said: Nonna, you worry in wool."
+    ],
+    "Wenna": [
+     "He said good night to the bees. Every single one, by name. He got Margaret wrong and she never forgave him.",
+     "His beard was always still dripping when he got here. So he can't have been anywhere in between, can he?"
+    ],
+    "Maribel": [
+     "He came by the chapel, yes. He tapped the bell with one knuckle. Just once, very softly. He said somebody had to.",
+     "He always smelled of honey when he did."
+    ],
+    "Osmund": [
+     "The very last thing he did, every night, was sit up here with me. We picked one star and looked at it until one of us fell asleep.",
+     "He said he could still hear that bell in his ears. I could too. I've got good ears."
+    ],
+    "Nyx": [
+     "The wanderer? He never came near my stall. A man who fought ogres, and he was afraid of moths."
+    ],
+    "Bram": [
+     "In the evening? No. I cooked fish in the evening. He'd walk all the way around the houses not to smell it."
+    ],
+    "Hesta": [
+     "He only came to the anvil in the mornings. In the evening I sleep like a brick. A loud brick, they say."
+    ]
+   }
+  },
+  {
+   "id": "back",
+   "place": "level_1",
+   "person": "Chief",
+   "goal": "Go back to the village chief.",
+   "talk": [
+    "Slept well? You did! You've got a pillow on your face. ... Oh. Oh, you're wearing it.",
+    "For a moment I thought he'd come back. Same shoulders. Same ... No, don't take it off. He'd have wanted it to go outside again.",
+    "The house is yours. The roof leaks above the bed, but only when it rains.",
+    "Listen, do me one more favour. The old man at the well. He saw you walk by with that axe of his, and since then he's been sitting there practising a sentence. Go and let him say it."
+   ],
+   "hint": "Nice clothes. Has the chief seen them? He should. Bring a handkerchief. For him, not for you."
+  },
+  {
+   "id": "old_man",
+   "place": "level_1",
+   "person": "OldMan",
+   "goal": "Talk to the old man at the well.",
+   "talk": [
+    "You. Sit down. No, stand, it's fine. I've been practising this. ... I have a wife. Marla. I say 'have'. Everybody else says 'had'.",
+    "She went out hunting, one evening. I'd said the soup needed something. That's the last thing I ever said to her. 'It needs something.' Five hundred years ago. Six hundred, maybe. I stopped counting, and then I started again.",
+    "She can't be dead. Nobody can. So she's somewhere, and she's been somewhere all this time, and I'm too old to get further than the bridge.",
+    "Nobody knows where she went. I asked everybody. I asked everybody twice, a hundred years apart, in case they'd remembered.",
+    "But she never got lost, my Marla. She always left something behind, so that I could find her. I never understood what. I looked for bread crumbs.",
+    "There's one man who walks everywhere and picks up everything. I never dared to ask him. He might have said yes.",
+    "Please. Bring her home. And tell her ... tell her the soup was good. It was always good."
+   ],
+   "hint": "The old man at the well's been talking to himself all day. It's always the same sentence, and it's got your name in it."
+  },
+  {
+   "id": "emil",
+   "place": "level_1",
+   "person": "Emil",
+   "mark": false,
+   "goal": "Somebody walks the same round every day, and picks up what others lose.",
+   "hint": "Walks all day, picks up everything? That's our Emil. He's got six hundred years of post in that bag. Just stand still, he'll come past.",
+   "talk": [
+    "Post! Nothing for ... Marla? You're asking about Marla?",
+    "I've got something. Wait. It's right at the bottom. ... Here. An arrow, white feathers. It was stuck in my postbox, six hundred years ago, with a note on it.",
+    "'For the old fool at the well.' I knocked, but he was crying, and I didn't want to bother him. And then it was a hundred years later, and then it was awkward.",
+    "You don't open other people's letters. But you're not me. So I'm going to look at that tree over there, and you're going to read it out loud. By accident.",
+    "\"Dear old fool. I'm after a white deer, so don't wait with the soup. It ran to where the tall grey ones hold up a roof that isn't there. It turned around under the first arch. I'll leave you an arrow, so you can find me.\"",
+    "... I should've knocked harder."
+   ]
+  },
+  {
+   "id": "arrow_1",
+   "place": "level_2",
+   "person": "",
+   "goal": "\"Tall grey ones hold up a roof that isn't there. It turned around under the first arch.\"",
+   "hint": "Tall and grey, and no roof? That'll be the old ruins, behind the village. There are three arches. I'd take the one furthest from everybody.",
+   "find": "marla_arrow",
+   "at": [
+    664,
+    424
+   ],
+   "label": "Pull out the arrow",
+   "fight": "The grey ones do not want you to read it.",
+   "read": [
+    "White feathers. The note is dry, as if she wrote it this morning.",
+    "\"Still after it. It isn't running away, it's waiting for me every time. Funny animal. It lay down under an arch again, where the water falls beside a field, and a sword grows there that nobody can lift.\"",
+    "\"Did you eat? Eat something.\""
+   ],
+   "foes": [
+    [
+     "lost_wisp",
+     -90,
+     30
+    ],
+    [
+     "hollow_wanderer",
+     70,
+     60
+    ],
+    [
+     "lost_wisp",
+     100,
+     -10
+    ]
+   ]
+  },
+  {
+   "id": "arrow_2",
+   "place": "level_6",
+   "person": "",
+   "goal": "\"It lay down under an arch, where water falls beside a sword that nobody can lift.\"",
+   "hint": "A sword nobody can lift? There's a field full of them, but only one that big. Follow the sound of the water on the near side.",
+   "find": "marla_arrow",
+   "at": [
+    730,
+    1068
+   ],
+   "label": "Pull out the arrow",
+   "fight": "The grey ones do not want you to read it.",
+   "read": [
+    "The second arrow. Her handwriting is getting tired.",
+    "\"It swam. A deer that swims! So I took a swim as well. It smells of ogre here, and they sleep under straw. Somebody left a boat, and nobody to row it. I'll rest there for a moment.\"",
+    "\"My feet are cold. You'd complain. I'm not complaining, I'm only telling you.\""
+   ],
+   "foes": [
+    [
+     "hollow_wanderer",
+     -80,
+     30
+    ],
+    [
+     "hollow_wanderer",
+     90,
+     40
+    ],
+    [
+     "lost_wisp",
+     0,
+     80
+    ]
+   ]
+  },
+  {
+   "id": "arrow_3",
+   "place": "level_5",
+   "person": "",
+   "goal": "\"They sleep under straw here. Somebody left a boat, and nobody to row it.\"",
+   "hint": "Straw roofs and a boat? That's the ogre camp, Last Hearth. The boatman's old boat still lies there, down by the river. He asks about it every week.",
+   "find": "marla_arrow",
+   "at": [
+    914,
+    1594
+   ],
+   "label": "Pull out the arrow",
+   "fight": "The grey ones do not want you to read it.",
+   "read": [
+    "The last arrow. There is something heavy on the string: a golden key.",
+    "\"I found this around its neck. A key, on a deer! It walked into the rock, where everything glitters, up to a door of gold. It looked at me, as if I should open it.\"",
+    "\"There are white flowers behind it, I can smell them. I'll just have a quick look. Save me some soup.\"",
+    "That is where the letters stop."
+   ],
+   "foes": [
+    [
+     "spectral_guardian",
+     -120,
+     -10
+    ],
+    [
+     "lost_wisp",
+     -70,
+     -60
+    ],
+    [
+     "lost_wisp",
+     30,
+     -70
+    ]
+   ],
+   "gives": "gold_key"
+  },
+  {
+   "id": "wife",
+   "place": "secret",
+   "person": "",
+   "goal": "\"White flowers behind a door of gold. I'll just have a quick look.\"",
+   "goal_cave": "\"It walked into the rock, where everything glitters, up to a door of gold.\"",
+   "ghosts": "The grey ones guard her. Bring them to their knees.",
+   "free": "Take her down from the tree.",
+   "wake": [
+    "... Don't. Not the light. ... Who are you? You're not one of the grey ones. You're warm.",
+    "I was after a deer. It walked between two white stones, and I went after it. And then ... nothing. I don't know how I got here. I must have been out cold the whole time.",
+    "My arms are asleep. How long was I hanging there? It can't have been more than a night or two. ... Why are you looking at me like that?",
+    "... How many?",
+    "Six hundred. And he's still sitting there? At the well? That old fool. That wonderful old fool.",
+    "Go on ahead. I know the way home, I could always smell his soup from the bridge. Give me a minute. I need to remember how knees work."
+   ],
+   "stones": "Three stones hold her chains. Break them.",
+   "more": "More of them come for every stone you break.",
+   "hint": "A door of gold? There's one in the gold cave, up on the high floor. The miners won't go near it. They say it's cold behind it, and that it smells of lilies."
+  },
+  {
+   "id": "home",
+   "place": "level_1",
+   "person": "OldMan",
+   "goal": "Go back to the old man at the well.",
+   "scene": [
+    [
+     "OldMan",
+     [
+      "You're ... You've got ... Is that ..."
+     ]
+    ],
+    [
+     "Marla",
+     [
+      "Well? Did it need something?"
+     ]
+    ],
+    [
+     "OldMan",
+     [
+      "It was good. It was good, Marla. It was always good. I just wanted to say something."
+     ]
+    ],
+    [
+     "Marla",
+     [
+      "You waited six hundred years to tell me that.",
+      "You got old.",
+      "Me too, apparently. Move over."
+     ]
+    ],
+    [
+     "OldMan",
+     [
+      "Traveler. I had a sentence for this as well. I practised it even longer. And it's gone. It's just gone."
+     ]
+    ],
+    [
+     "Marla",
+     [
+      "He means thank you. He's never been able to say it. Here, take my bow. I shot my first deer with it, and my last. I'm not letting go of this hand any more, and you need two hands for a bow."
+     ]
+    ]
+   ],
+   "after": "Hold it steady, breathe out, let go. That's all there is to it. That goes for most things, by the way.",
+   "hint": "You found her? You FOUND her? Then what are you doing HERE? Go to him! Go to the well! Go!"
+  },
+  {
+   "id": "smith",
+   "place": "level_1",
+   "person": "Hesta",
+   "goal": "Talk to Hesta, the blacksmith.",
+   "talk": [
+    "There you are! The whole village's talking about Marla. The old man laughed. I dropped a horseshoe.",
+    "Come closer. I've looked at everything you carry. It's good stuff. Honest iron. But you're not going to be hitting ogres for ever, are you? You're going out there, over the sea. To the ones who did this to us.",
+    "My grandmother was a smith too. She saw a star come down, the night everything stopped. She said you could make something out of it that nobody's ever made. And then she left me a rhyme. Not a map. A rhyme.",
+    "'Iron that sat above a king. Fire that keeps nobody warm. And the golden thing that fell, and climbed back up by itself.' That's it. That's the whole family secret.",
+    "I've been thinking about it for nine hundred years. I'm good with a hammer. I'm not good with rhymes. You bring me the three things, and I'll do the rest.",
+    "And be careful. Emil says there's somebody else on the road, asking the same questions. White armor, very clean shoes. They came down from the clouds, he says."
+   ],
+   "hint": "Hesta's been hitting the same nail for an hour and looking at the road. She wants something from you."
+  },
+  {
+   "id": "iron",
+   "place": "palace",
+   "person": "",
+   "goal": "\"Iron that sat above a king.\"",
+   "hint": "Iron ABOVE a king? What sits above a king? His hat! His crown! Did it fall off when he did? Then it's still lying up there, in the middle of his hall.",
+   "find": "crown",
+   "at": [
+    3110,
+    760
+   ],
+   "label": "Pick up the piece of the crown",
+   "fight": "They came down from the clouds for the same thing. Stop them.",
+   "read": [
+    "A piece of the King's crown. It is lighter than it looks. Maybe that is why he always held it with one hand.",
+    "It hums, very softly, like somebody who is trying to remember a song.",
+    "Now the second line of the rhyme."
+   ],
+   "foes": [
+    [
+     "recruit_simple",
+     -110,
+     40
+    ],
+    [
+     "recruit_simple",
+     110,
+     40
+    ],
+    [
+     "halo_simple",
+     0,
+     -130
+    ]
+   ]
+  },
+  {
+   "id": "flame",
+   "place": "secret",
+   "person": "",
+   "goal": "\"Fire that keeps nobody warm.\" It burns where a stone giant leans on his sword.",
+   "hint": "Brr. There's only one place on this island that's cold enough for that. White flowers, a big stone fellow with a sword who never sits down. Look at his feet.",
+   "find": "cold_flame",
+   "at": [
+    2540,
+    556
+   ],
+   "label": "Take the cold flame",
+   "fight": "They want the flame as well. Stop them.",
+   "read": [
+    "You close your hands around it. It does not burn. It is like holding a winter morning.",
+    "Somebody lit this for the dead, back when there still were any.",
+    "Now the last line of the rhyme."
+   ],
+   "foes": [
+    [
+     "knight_simple",
+     0,
+     -120
+    ],
+    [
+     "halo_simple",
+     -150,
+     -40
+    ],
+    [
+     "halo_simple",
+     150,
+     -40
+    ]
+   ]
+  },
+  {
+   "id": "stone",
+   "place": "level_4",
+   "person": "",
+   "goal": "\"The golden thing that fell, and climbed back up.\" Deep down, where men dug for less.",
+   "fight": "Beat the Eternal Sentinel.",
+   "take": "Take the golden stone.",
+   "title": "Eternal Sentinel",
+   "sub": "it came a long way for one stone",
+   "shield": "His helpers keep him safe. Stop them first.",
+   "hint": "Men digging for gold, that's the gold cave. But if it fell that deep and came up by itself, I wouldn't look on the high floors. Right at the bottom, at the far end."
+  },
+  {
+   "id": "forge",
+   "place": "level_1",
+   "person": "Hesta",
+   "goal": "Iron, fire and gold. Bring them to somebody who hits things.",
+   "scene": [
+    [
+     "Hesta",
+     [
+      "You've got them. All three. You've really got ... Oh. Oh, the gold one's warm. Listen. It does hum.",
+      "A crown. It was a CROWN! Nine hundred years, and I thought it was a frying pan. Don't tell anybody.",
+      "I can't do this alone. I can do the iron part. For the other part you need somebody who understands the dark.",
+      "NYX! Put the moths away and get over here! It's THAT day!"
+     ]
+    ]
+   ],
+   "nyx": [
+    [
+     "Nyx",
+     [
+      "You always said that day would never come.",
+      "You still owe me a drink from the last time I helped you, by the way. The year three hundred."
+     ]
+    ],
+    [
+     "Hesta",
+     [
+      "That bell was a disaster and we don't talk about it. Hold the stone. Hold it right there."
+     ]
+    ],
+    [
+     "Nyx",
+     [
+      "Traveler, step back a little. When a star remembers what it was, it gets hungry."
+     ]
+    ]
+   ],
+   "title": "The Star Eater",
+   "sub": "made from a stone that remembers the sky",
+   "after": [
+    [
+     "Hesta",
+     [
+      "Hey. HEY! You were gone! I blinked, and there was a hole in the air, and then there was you again, in somebody else's coat!",
+      "Where were you? ... What do you mean, a chair?"
+     ]
+    ],
+    [
+     "Nyx",
+     [
+      "Ssh. Let him breathe.",
+      "The star has gone back to sleep. It isn't angry. It had a look at you, and it thinks: not today. My moths are like that too.",
+      "But somebody saw you there. I'd remember that, if I were you."
+     ]
+    ],
+    [
+     "Hesta",
+     [
+      "So now it's a purple sword. Fine. It's still a very GOOD purple sword. I made that edge. Try it on the straw men over there. NOT on the chickens."
+     ]
+    ]
+   ],
+   "hint": "You've got all three? Then go and see Hesta, before she hits that nail right through the anvil."
+  },
+  {
+   "id": "done",
+   "place": "",
+   "person": "",
+   "goal": "All missions of the island are done.",
+   "hint": ""
+  }
+ ],
+ "locked": "Locked. Nobody has lived here for a very long time.",
+ "locked_king": "Locked. The village chief may have the key.",
+ "grave_again": "The ghosts are back. They always come back.",
+ "end_note": "The village chief wants to see you. Go to The Village on the map.",
+ "map_hint": "Your mission goes on. Look in the pause menu for the last clue",
+ "inn": [
+  "Psst. Lean over the bar. I didn't say this.",
+  "You look like somebody with a riddle. I collect those. I never solve my own.",
+  "Sit down. You know what I heard?"
+ ],
+ "ask_inn": "Stuck? The innkeeper hears everything.",
+ "note_wrong": "The wheels turn back. That was not his round."
+}

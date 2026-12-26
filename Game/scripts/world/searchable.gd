@@ -20,6 +20,8 @@ func prompt() -> String:
 func interact(room: Node) -> void:
 	var level := room as Level
 	var line := text
+	if find_id == "wanderer_house_desk" and Errands.is_on() and Errands.step() == Errands.Step.HOUSE:
+		line = Errands.row().letter      # the list for the wheels of the wardrobe
 	if gift != "":
 		if find_id in level.found_things:
 			line = "Nothing left in here."

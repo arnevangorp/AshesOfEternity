@@ -30,6 +30,11 @@ def entry(a):
     """picture -> the format the rig wants: palette numbers at 8 times the size"""
     m=a[...,3]>0; pal,inv=np.unique(a[m][:,:3],axis=0,return_inverse=True); idx=np.zeros(m.shape,np.int32); idx[m]=inv.ravel(); up=lambda v:np.repeat(np.repeat(v,S,0),S,1)
     return up(idx),up(m),pal.astype(np.uint8),to_labc(pal.astype(np.float32))
+def handless(im):
+    """the old hand leaves a little skin on the hip: cloth instead"""
+    r,b=im[...,0].astype(int),im[...,2].astype(int); on=im[...,3]>0; top=np.where(on.any(1))[0][0]; sk=on&(r>150)&(r-b>22)&(np.arange(im.shape[0])[:,None]>top+21)
+    if sk.any(): _,(iy,ix)=ndi.distance_transform_edt(~(on&~sk),return_indices=True); im=im.copy(); im[sk]=im[iy[sk],ix[sk]]
+    return im
 def write(folder,pictures):
     """runs the rig over four pictures and writes sheet, hand positions and frames in the player's layout"""
     from PIL import Image
@@ -40,13 +45,18 @@ def write(folder,pictures):
     pickle.dump(D,open(old,'wb')); import build_figs as bf; bf.D=D
     P=GAME+'/assets/characters/player'; out=GAME+'/assets/characters/'+folder; os.makedirs(out,exist_ok=True)
     ref=json.load(open(P+'/player.json')); W,H=ref['frame']; names=list(ref['anchors']); sheet=np.zeros((H*len(names),W*8,4),np.uint8); row=0; tres=open(P+'/player_frames.tres').read(); fx,fy=ref['foot']
+    free=np.zeros_like(sheet); held={}        # the same movements once more without arms: they are drawn to the weapon while playing
     for v in('down','up','right','left'):
         f=bf.Fig('player_'+v); foot=(f.ox+f.w/2,f.ground)
+        A2={n:[z for z in fr] for n,fr in bf.anims(f).items()}; keep_={k:f.parts.pop(k) for k in('armL','armR','armN') if k in f.parts}; B2=bf.anims(f); f.parts.update(keep_)
         for k,fr in bf.anims(f).items():
             assert names[row]==f'{k}_{v}'
             for c,(im,anc) in enumerate(fr): sheet[row*H:row*H+H,c*W:c*W+W]=im
-            ref['anchors'][f'{k}_{v}']=[{q:[round(z[0]-foot[0],1),round(z[1]-foot[1],1),z[2]] for q,z in anc.items()} for im,anc in fr]; row+=1
+            for c,(im,_) in enumerate(B2[k]): free[row*H:row*H+H,c*W:c*W+W]=handless(im)
+            held[f'{k}_{v}']=[{q:[round(z[0]-foot[0],1),round(z[1]-foot[1],1)] for q,z in anc.items() if q[-1]=='s'} for im,anc in fr]
+            ref['anchors'][f'{k}_{v}']=[{q:[round(z[0]-foot[0],1),round(z[1]-foot[1],1),z[2]] for q,z in anc.items() if q[-1]!='s'} for im,anc in fr]; row+=1
     Image.fromarray(sheet).save(out+'/player.png'); json.dump(ref,open(out+'/player.json','w'),separators=(',',':'))
+    Image.fromarray(free).save(out+'/free.png'); folder=='player' and json.dump(held,open(out+'/shoulders.json','w'),separators=(',',':')); open(out+'/free_frames.tres','w').write(tres.replace('characters/player/player.png',f'characters/{folder}/free.png'))
     open(out+'/player_frames.tres','w').write(tres.replace('characters/player/player.png',f'characters/{folder}/player.png'))
     if keep is None: os.remove(old)
     else: open(old,'wb').write(keep)

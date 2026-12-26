@@ -29,11 +29,12 @@ def frame(a,view,cl,first,vx,down):
     if view!='up': kx=cx-(3 if not side else -d*3); ink(z,em(w,h,kx+.5,ny+2.5,1.9,1.9),ASH[1]); ink(z,em(w,h,kx+.5,ny+2.5,.9,.9),PALE[3])
     if view=='down': [ink(z,lm(w,h,L_,1.,None,False)&(z[...,3]>0),PALE[2]) for L_ in([(hx+6,ny+9),(hx+5,ny+16)],)]
     hm=head&~((np.mgrid[0:h,0:w][0]>ny-3)&(np.abs(np.mgrid[0:h,0:w][1]-hx)>6)); z[hm]=o[hm]; return z
+SHEET=os.environ.get('SHEET','player')        # free = the pictures without arms
 if __name__=='__main__':
-    a=np.array(Image.open(f'{S_}/player.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,cast=1.8,hurt=2.5,down=0.)
+    a=np.array(Image.open(f'{S_}/{SHEET}.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,cast=1.8,hurt=2.5,down=0.)
     for r,n in enumerate(j['anchors']):
         mv,v=n.rsplit('_',1); cnt=len(j['anchors'][n]); cl=Cloth(6,6,np.array([6.3,7.0,6.6,7.1,6.5,6.7])); loop=mv in('idle','walk','run')
         for i in range(cnt*(4 if loop else 1)+(0 if loop else 6)):
             f=i%cnt if loop else max(0,i-6); z=frame(a[r*h:r*h+h,f*w:f*w+w],v,cl,i==0,VX[mv]+(.5*math.sin(i*1.6) if mv!='down' else 0),mv=='down'); o[r*h:r*h+h,f*w:f*w+w]=z
-    os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/player.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/player_frames.tres','w').write(open(f'{S_}/player_frames.tres').read().replace('characters/player/','characters/player_ash/'))
+    os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/{SHEET}.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/{SHEET}_frames.tres','w').write(open(f'{S_}/{SHEET}_frames.tres').read().replace('characters/player/','characters/player_ash/'))
     N=list(j['anchors']); q=cv(w*8,h*9); q[:]=(90,80,140,255); [over(q,o[N.index(n)*h:N.index(n)*h+h],0,i*h) for i,n in enumerate(('idle_down','walk_down','walk_right','walk_up','run_right','run_left','attack_down','attack_up','down_down'))]; Image.fromarray(big(q,2)[...,:3]).save('/tmp/wd/ash.png')

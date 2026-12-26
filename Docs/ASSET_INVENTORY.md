@@ -54,7 +54,12 @@ The outfit chapter names are my reading of their colours and order.
 | `Main character/5b0c0581` | Healing and mana potion, 3 views | `items/potion_*` (front view, HUD size and small) | done |
 | `Main character/eb6c3c7a` | Home screen, titled "The Last Mercy" | example only since 0.8.2: `ui/menu/*` is drawn by `Tools/pixel_kit/build_title.py` | done |
 
+## Missions after the King (0.15.0)
+`characters/player_wanderer`, `characters/enemies/eternal_sentinel_simple`, `weapons/star_eater.png` (from the owner's picture of 26 Dec), `weapons/bow_wood_hand.png`, `effects/fx_black_hole.png`, `effects/fx_arrow_wood.png`, `environment/missions/*`, `audio/music_sentinel.ogg`, `audio/hole.wav`, `chain.wav`, `beam.wav`: done.
+
 ## Villagers
+15 new people of the village and the innkeeper (0.14.0): `characters/npcs/npc_bram, wenna, pip, corvin, nonna, emil, fennick, quill, vane, osmund, twins, maribel, hesta, dov, nyx, innkeeper`, made by `build_townsfolk.py`, done: idle and talk, walking for Emil and Pip.
+
 | Concept file | Content | Game id | Status |
 |---|---|---|---|
 | `npc/60daf9fa` | Elder woman, wounded man, young woman, old man | `npc_*` | done: idle and talk. Walking: to do |
@@ -115,3 +120,9 @@ Everything in `environment/village` (about 160 pictures: tiles, houses, plants, 
 All painted by code after the owner's pictures (arena, figure, sword, soul, ash cloak): `characters/enemies/dray`, `dray_sky`, `characters/player_ash`, `environment/void`, `films/d*`, `effects/fx_lostsoul, fx_nightwave, fx_graveflame, fx_hole, fx_star, fx_crownsword, soul_icon`; sounds `audio/wind, souls, dray_*`, music `audio/music_ender*`. `weapons/death_sword` (from the weapon sheet) is now playable as the Raven Sword.
 
 Ending (0.12.2): `characters/player_death` and `films/r*` after the owner's character sheet, `audio/music_ender_dawn`, weapon sprite `death_scythe` (owner's concept art).
+
+## Two hands and longer missions (0.16.0)
+For every outfit `free.png`, `free_frames.tres`, `arm.png`, once `characters/player/shoulders.json`; `characters/enemies/halo_sentinel_simple`, `paladin_recruit_simple`, `radiant_knight_simple`; `environment/missions/marla_arrow.png`, `crown.png`, `cold_flame.png`, `chain_stone.png`, `wheels.png`: done.
+
+## The vision (0.17.0)
+`characters/player_cosmic/*` (`Tools/pixel_kit/build_cosmic.py`), `weapons/star_asleep.png` (`build_mission_art.py`): done. Used again from the last boss: `environment/void/asleep`, `base`, `sky`, `rock*`, `clouds*`, `fall`, `films/d4_*`, `audio/wind.ogg`.

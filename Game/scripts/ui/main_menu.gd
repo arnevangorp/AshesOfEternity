@@ -67,7 +67,7 @@ func _continue_hint() -> String:
 	var next := Game.next_level()
 	if next.is_empty():
 		return "You finished the story. Choose a level on the map"
-	return "Go on with %s" % Game.level_title(next) if next.scene != "" else "You finished this island. Choose any place on the map"
+	return "Go on with %s" % Game.level_title(next) if next.scene != "" else ((Errands.words.end_note if Errands.step() == Errands.Step.CHIEF else Errands.words.map_hint) if Errands.is_on() and not Errands.row().is_empty() and Errands.step() < Errands.Step.DONE else "You finished this island. Choose any place on the map")
 
 
 func _on_focus(id: String) -> void:

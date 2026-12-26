@@ -1,0 +1,1 @@
+{"id":"halo_sentinel_simple","frame":[54,60],"foot":[27,56],"body":[52,76],"hover":14,"directions":["side"],"pixel":2,"anchors":{"idle_side":[{},{},{},{}],"walk_side":[{},{},{},{},{},{}],"attack_side":[{},{},{},{},{}],"hurt_side":[{}],"down_side":[{},{},{},{}]}}

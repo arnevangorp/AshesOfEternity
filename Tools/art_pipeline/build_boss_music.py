@@ -3,6 +3,7 @@ vargun  a proud march with war drums and horns                      music_vargun
 morr    a limping music-box waltz; in the middle he calls and nobody answers   music_morr
 knight  glass bells, harp and voices, cold and gentle               music_knight
 gorath  organ, a bell and a slow lament, first life                 music_gorath
+sentinel  a holy march with organ, glass and bells, in the gold cave   music_sentinel
 king    the same lament, twice as fast and on fire, second life     music_king"""
 import numpy as np, subprocess, os, sys, wave
 SR=32000; HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(HERE,'..','..','Game','assets','audio'); TMP=os.environ.get('MUSIC_TMP','/tmp/music'); os.makedirs(TMP,exist_ok=True)
@@ -152,4 +153,19 @@ def king():
         if i%2==0: s.add(crash(.7),a,(-.3,.3)[i//2%2],.35); s.add(bell(hz(48),4.,.34),a,.3,.6)
         if i%4==3: [s.add(snare(.12+.035*k),a+6+k*.125,.1,.2) for k in range(16)]
     s.save('music_king',1.7,5200,.215)
-if __name__=='__main__': [globals()[n]() for n in(sys.argv[1:] or ['vargun','morr','knight','gorath','king'])]
+# =================================================================== 6 the Eternal Sentinel: a holy march that never gets tired
+def sentinel():
+    M_='D5:3 A4:1 | Bb4:2 G4:2 | A4:3 F4:1 | E4:4 | D5:2 E5:1 F5:1 | E5:2 C5:2 | D5:1 C5:1 Bb4:1 G4:1 | A4:4'; CH='Dm Gm F A Bb C Gm A'.split()
+    s=Song(126,64,.5); s.line(M_+' | '+M_,horn,.5,0,-12,-.1,.4,br=1.3); s.line(' | '.join([M_]),choir,.5,32,0,.15,.7); s.line(' | '.join([M_]),strings,.3,32,12,-.3,.4,bright=1.2)
+    for i in range(16):
+        c=CH[i%8]; a=i*4; r=root(c,24); v=voic(c,52)
+        for j,n in enumerate(v): s.add(organ(hz(n),s.b*3.8,.26),a,(-.35,0,.35)[j],.5)
+        for q in range(16): s.add(glass(hz(v[q%3]+24),.5,.10 if i<8 else .16),a+q*.25,.5 if q%2 else -.5,.5) if q%2==0 or i>=8 else None
+        for q in range(8): s.add(spicc(hz(r+12+(12 if q in(3,6) else 0)),s.b*.42,.5 if q%4==0 else .32),a+q*.5,-.2,.2)
+        for q,g in((0,.95),(1.5,.45),(2,.75),(3.5,.5)): s.add(taiko(g,50),a+q,0,.25)
+        for q in(1,3): s.add(snare(.34),a+q,.1,.25)
+        if i%2==0: s.add(bell(hz(r+24),4.,.40),a,.25,.7)
+        if i%8==0: s.add(crash(.6),a,-.1,.5)
+        if i%8==7: [s.add(snare(.10+.03*k),a+2+k*.25,.1,.2) for k in range(8)]
+    s.save('music_sentinel',2.4,5200,.20)
+if __name__=='__main__': [globals()[n]() for n in(sys.argv[1:] or ['vargun','morr','knight','gorath','king','sentinel'])]

@@ -316,9 +316,26 @@ func _write(text: String, middle: Vector2, font: Font, px: int, color: Color) ->
 	draw_string(font, Vector2(roundf(middle.x - w / 2.0), middle.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
 
 
-func _head(text: String) -> void:
+## Small bar: how far you are on this island. Gold when nothing is left to do.
+func _far(row: Dictionary, at: Vector2, w: float) -> void:
+	var k := Game.island_progress(row)
+	var words := "%d%%" % int(floorf(k * 100.0 + 0.001))
+	var tw := UiKit.SMALL.get_string_size("100%", HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	var bar := Rect2(at, Vector2(w - tw - 5.0, 5))
+	var c := Color("f2c868") if k >= 1.0 else Color("6fdcd0")
+	draw_rect(bar, UiKit.LINE)
+	draw_rect(bar.grow(-1.0), Color("2b2340"))
+	var full := roundf((bar.size.x - 2.0) * k)
+	if full > 0.0:
+		draw_rect(Rect2(bar.position + Vector2.ONE, Vector2(full, 3)), c.darkened(0.25))
+		draw_rect(Rect2(bar.position + Vector2.ONE, Vector2(full, 1)), c.lightened(0.25))
+	draw_string(UiKit.SMALL, bar.end + Vector2(5, 1), words, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, c if k > 0.0 else UiKit.MUTED)
+
+
+func _head(text: String, row: Dictionary) -> void:
 	var w := UiKit.HEADING.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x
-	_plate(Rect2(8, 8, w + 20, 24), UiKit.ACCENT)
+	_plate(Rect2(8, 8, w + 20, 35), UiKit.ACCENT)
+	_far(row, Vector2(18, 32), w)
 	draw_string(UiKit.HEADING, Vector2(18, 26), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UiKit.INK)
 
 
@@ -341,13 +358,14 @@ func _draw_world() -> void:
 		var row: Dictionary = Game.islands[i]
 		if not is_shown(row):
 			continue
-		var w := UiKit.HEADING.get_string_size(row.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 16.0
+		var w := maxf(116.0, UiKit.HEADING.get_string_size(row.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 16.0)
 		var at := _label_pos(i) + Vector2(roundf(sin(_shake * 20.0) * 3.0 * _shake) if i == island else 0.0, 0)
 		var open_now := Game.is_island_open(row)
-		_plate(Rect2((at - Vector2(w / 2.0, 10)).round(), Vector2(roundf(w), 20)), UiKit.ACCENT if i == island else UiKit.LINE)
-		_write(row.name, at + Vector2(0, 5), UiKit.HEADING, 16, UiKit.INK if open_now else UiKit.MUTED)
+		_plate(Rect2((at - Vector2(w / 2.0, 19)).round(), Vector2(roundf(w), 29)), UiKit.ACCENT if i == island else UiKit.LINE)
+		_write(row.name, at + Vector2(0, -4), UiKit.HEADING, 16, UiKit.INK if open_now else UiKit.MUTED)
+		_far(row, (at + Vector2(-w / 2.0 + 8.0, 1.0)).round(), roundf(w) - 16.0)
 		if i == island:
-			_pointer(at + Vector2(0, -20), UiKit.ACCENT)
+			_pointer(at + Vector2(0, -29), UiKit.ACCENT)
 	_keys([["interact", "look closer"], ["full_map", "close"]], true)
 
 
@@ -356,7 +374,7 @@ func _draw_island() -> void:
 	var n := level()
 	var at := _to_screen(_node_pos(n))
 	_pointer(at + Vector2(1, -30), UiKit.ACCENT)
-	_head(row.name)
+	_head(row.name, row)
 	var line := card_line(n)
 	# the card moves to the top when the chosen level is at the bottom
 	var y := 304.0 if at.y < 290.0 else 8.0

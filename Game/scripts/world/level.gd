@@ -37,6 +37,8 @@ var inside: HouseRoom
 ## What was already taken from drawers and crates in this level.
 var found_things := {}
 var _back_to := Vector2.ZERO
+## The missions after the King, or null.
+var errands: Errands
 var _moving := false
 ## This place was finished before: you are visiting. Nobody fights any more, everything stays as it was.
 var visiting := false
@@ -121,6 +123,10 @@ func _room_ready() -> void:
 		if stealth and weather.is_wet():
 			_tell_rain()
 	try_gate(false)
+	if Errands.is_on():
+		errands = Errands.new()
+		add_child(errands)
+		errands.begin(self)
 
 
 ## Falling down or saving in the middle does not undo your work: ogres stay on their knees, freed people stay free.
@@ -341,6 +347,8 @@ func _build_walls() -> void:
 
 func retry() -> void:
 	_store()
+	if errands:
+		errands.remember()
 	Game.change_scene(scene_file_path)
 
 
@@ -422,6 +430,9 @@ func finish() -> void:
 	var note := "%d of %d ogres incapacitated. Nobody can die here." % [down, all]
 	if Game.level_after(level_id).get("scene", "") == "":
 		note += "\nThank you for playing! The road goes on over the sea, in a later version."
+		if Errands.is_on() and Errands.step() == Errands.Step.CHIEF:
+			Errands.row()
+			note += "\n" + Errands.words.end_note
 	var end := LevelComplete.new()
 	$Menus.add_child(end)
 	end.chosen.connect(_after_level.bind(end))

@@ -187,6 +187,13 @@ func continue_game() -> void:
 func load_progress() -> void:
 	progress = fresh_progress()
 	progress.merge(read_save(), true)
+	# up to 0.16 the Star Eater was yours after the forge. Now it sleeps until the third island.
+	if "star_eater" in progress.weapons and not progress.get("star_awake", false):
+		progress.weapons = progress.weapons.map(func(id: String) -> String: return "star_asleep" if id == "star_eater" else id)
+	if progress.weapon not in progress.weapons:
+		progress.weapon = "star_asleep" if "star_asleep" in progress.weapons else progress.weapons[0]
+	if progress.outfit not in progress.outfits:      # stopped in the middle of a scene
+		progress.outfit = progress.outfits[-1]
 
 
 # --- order of the levels ----------------------------------------------------
@@ -251,6 +258,21 @@ func is_island_open(island: Dictionary) -> bool:
 		return false
 	var next := next_level()
 	return next.is_empty() or island.nodes.any(func(n: Dictionary) -> bool: return is_done(n.id) or n.id == next.id)
+
+
+## How far you are on an island, 0 to 1: every place, the hidden one and every mission counts the same. A mission grows with its steps.
+func island_progress(island: Dictionary) -> float:
+	var all := 0.0
+	var got := 0.0
+	for n: Dictionary in island.nodes:
+		all += 1.0
+		got += float(is_done(n.id))
+	if island.id == "ironfang":
+		var at := Errands.step() if Errands.is_on() else 0
+		for m: Array in Errands.MISSIONS:
+			all += 1.0
+			got += clampf(float(at - m[0]) / float(m[1] - m[0]), 0.0, 1.0)
+	return got / maxf(1.0, all)
 
 
 func level_title(n: Dictionary) -> String:

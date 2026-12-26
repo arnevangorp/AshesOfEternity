@@ -52,7 +52,11 @@
    6.0,
    42.0
   ],
-  "source": "bda8"
+  "source": "bda8",
+  "hands": [
+   38,
+   44
+  ]
  },
  "spear": {
   "size": [
@@ -250,7 +254,11 @@
    8.5,
    45.36
   ],
-  "source": "9926"
+  "source": "9926",
+  "hands": [
+   40.5,
+   46.5
+  ]
  },
  "greatsword_molten": {
   "size": [
@@ -302,10 +310,11 @@
    42
   ],
   "grip": [
-   4.0,
+   6.0,
    21.0
   ],
-  "source": "6bbf"
+  "source": "6bbf",
+  "in_hand": "bow_wood_hand"
  },
  "bow_gold": {
   "size": [
@@ -372,5 +381,35 @@
    5.8500000000000005
   ],
   "source": "5b13"
+ },
+ "star_eater": {
+  "size": [
+   16,
+   64
+  ],
+  "grip": [
+   8.0,
+   53.0
+  ],
+  "source": "owner 26 Dec",
+  "hands": [
+   50,
+   57
+  ]
+ },
+ "star_asleep": {
+  "size": [
+   16,
+   64
+  ],
+  "grip": [
+   8.0,
+   53.0
+  ],
+  "source": "star_eater without the star",
+  "hands": [
+   50,
+   57
+  ]
  }
 }

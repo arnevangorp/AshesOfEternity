@@ -8,6 +8,7 @@ const TIER_NAMES := ["1 - Bandaged wood", "2 - Iron shield", "3 - Skull and silv
 var tier := 0
 var player: Player
 var boss: Enemy
+var _weapons: Dictionary = {}
 
 var _shown_health := 1.0
 var _shown_mana := 1.0
@@ -27,7 +28,7 @@ func _ready() -> void:
 		_fills.append({"health": load("res://assets/ui/hud/hud_t%d_health.png" % i), "mana": load("res://assets/ui/hud/hud_t%d_mana.png" % i)})
 	_icons = {
 		"health": load("res://assets/items/potion_health.png"), "mana": load("res://assets/items/potion_mana.png"),
-		"gauntlet": load("res://assets/weapons/fire_gauntlet_icon.png"), "spikes": _spike_icon(), "vines": load("res://assets/effects/vine_icon.png"), "souls": load("res://assets/effects/soul_icon.png"),
+		"gauntlet": load("res://assets/weapons/fire_gauntlet_icon.png"), "spikes": _spike_icon(), "vines": load("res://assets/effects/vine_icon.png"), "souls": load("res://assets/effects/soul_icon.png"), "black_hole": load("res://assets/effects/hole_icon.png"),
 	}
 	canvas.draw.connect(_draw_hud)
 
@@ -82,7 +83,10 @@ func _draw_hud() -> void:
 	_number(at, plate.mana, player.mana, Player.MAX_MANA)
 	_slot(Vector2(8, 314), _icons.health, player.potions_health, Game.key_name("potion_health"))
 	_slot(Vector2(44, 314), _icons.mana, player.potions_mana, Game.key_name("potion_mana"))
-	var w: Texture2D = player.weapon.texture
+	var id: String = player.weapon_data().id
+	if id not in _weapons:      # kept, or the picture is gone before it is on screen
+		_weapons[id] = load("res://assets/weapons/%s.png" % id)
+	var w: Texture2D = _weapons[id]
 	_slot(Vector2(88, 314), w, -1, Game.key_name("attack"))
 	if player.ability_id() != "":
 		var icon: Texture2D = _icons[{"fire": "gauntlet"}.get(player.ability_id(), player.ability_id())]

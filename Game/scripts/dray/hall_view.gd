@@ -4,6 +4,8 @@ extends Node2D
 
 const DIR := "res://assets/environment/void/"
 var info: Dictionary = Game.read_json(DIR + "void.json")
+## Only the first life of the hall (the scene after the forge). The public version does not have the pictures of the second.
+var asleep := false
 var _sky: Sprite2D
 var _sky_two: Sprite2D
 var _two: Sprite2D
@@ -30,16 +32,18 @@ func _pic(name_: String, at: Vector2, z: int) -> Sprite2D:
 func _ready() -> void:
 	z_index = -20
 	_sky = _pic("sky", Vector2.ZERO, -4)
-	_sky_two = _pic("sky_two", Vector2.ZERO, -4)
-	_sky_two.modulate.a = 0.0
+	if not asleep:
+		_sky_two = _pic("sky_two", Vector2.ZERO, -4)
+		_sky_two.modulate.a = 0.0
 	for i in 26:
 		var k := i % 3
 		var s := _pic("rock%d" % k, Vector2(randf_range(-60, 2140), randf_range(-40, 1360)), -3)
 		s.modulate = Color(0.8, 0.8, 0.9)
 		_rocks.append([s, s.position, randf() * TAU, randf_range(4, 12)])
 	_pic("base", Vector2.ZERO, 0)
-	_two = _pic("base_sky", Vector2.ZERO, 0)
-	_two.modulate = Color(0.76, 0.74, 0.82, 0.0)      # a little darker, so that he stands out
+	if not asleep:
+		_two = _pic("base_sky", Vector2.ZERO, 0)
+		_two.modulate = Color(0.76, 0.74, 0.82, 0.0)      # a little darker, so that he stands out
 	for f: Array in info.falls:
 		var w := _pic("fall", Vector2(f[0], f[1]) * 2.0, 0)
 		w.hframes = 4
@@ -66,14 +70,16 @@ func _process(delta: float) -> void:
 	_t += delta
 	_turned = move_toward(_turned, _want, delta * 0.7)
 	var step := roundf(_turned * 16.0) / 16.0
-	_two.modulate.a = step
-	_sky_two.modulate.a = step
+	if not asleep:
+		_two.modulate.a = step
+		_sky_two.modulate.a = step
 	var cam := get_viewport().get_camera_2d()
 	if cam:      # far things move with you
 		var c := cam.get_screen_center_position()
 		var far := (Vector2(-200, -120) + (c - Vector2(1040, 680)) * 0.62).round()
 		_sky.position = far + Vector2(fmod(_t * 1.5, 2.0), 0).round()
-		_sky_two.position = far + Vector2(sin(_t * 0.12) * 60.0, cos(_t * 0.1) * 40.0).round()
+		if not asleep:
+			_sky_two.position = far + Vector2(sin(_t * 0.12) * 60.0, cos(_t * 0.1) * 40.0).round()
 	for r: Array in _rocks:
 		r[0].position = (r[1] + Vector2(sin(_t * 0.3 + r[2]) * 12.0, sin(_t * 0.5 + r[2]) * r[3] - _turned * 26.0)).round()
 	for i in _falls.size():

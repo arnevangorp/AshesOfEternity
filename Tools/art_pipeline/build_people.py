@@ -47,3 +47,6 @@ if __name__=='__main__':
     j,o=base('npc_wounded_man'); t=j['foot'][1]-56; write('npc_miner_a','npc_wounded_man',recolour(o,[(270,40,0,t+7,20,.5,1.0),(270,40,t+11,t+40,36,.55,1.05)]),41)
     j,o=base('npc_old_man'); t=j['foot'][1]-51; write('npc_miner_b','npc_old_man',recolour(o,[(200,360,t+9,t+40,26,.48,.95)]),40)
     j,o=base('npc_young_woman'); t=j['foot'][1]-53; write('npc_miner_c','npc_young_woman',recolour(o,[(270,360,0,t+9,24,.5,.9),(0,360,t+12,t+48,44,.5,1.0)],.66),39)
+    # the innkeeper of the village and the old man's wife: a huntress with a grey braid, green cloth
+    j,o=base('npc_young_woman'); t=j['foot'][1]-53; write('npc_innkeeper','npc_young_woman',recolour(o,[(270,360,0,t+9,28,.55,1.15),(0,360,t+12,t+48,352,.46,1.05)],.66),39)
+    j,o=base('npc_young_woman'); t=j['foot'][1]-53; write('npc_marla','npc_young_woman',recolour(o,[(270,360,0,t+9,265,.10,2.1),(0,360,t+12,t+30,104,.36,1.05),(0,360,t+30,t+48,28,.34,.95)],.72),39)

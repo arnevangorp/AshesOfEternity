@@ -1,7 +1,51 @@
 # Progress
 
-Last updated: 2026-12-26. Version 0.13.0 (public version with island 1 and the website; the separate boss program stays 0.12.3).
+Last updated: 2026-12-26. Version 0.18.0 (Ironfang finished; the .exe and the website have the same version; the separate boss program stays 0.12.3).
 Working method agreed with the owner: **finish one chapter at a time, Ironfang (ogres) first. New places: draw a design, show it, build it only after a yes (levels 3 and 4 were built directly, with his permission). Check waterfalls and stairs twice: `Plan.verify()` does it for every place. Concept art is an example, never cut pieces out of it. No black outlines.**
+
+## 0.18.0 (2026-12-26): Ironfang is finished, website updated
+- **Small bar on the map for every island** with how far you are, in the whole map and at the top of an island; gold at 100 %. Every place, the hidden one and the three missions count the same, a mission grows with its steps (`Game.island_progress`). New islands count by themselves; only missions have to be added there.
+- **The website has the new game** (owner: "you can put it on the website") and 29 new entries in the codex, in all ten languages: the 15 people of the village, innkeeper, old man, Marla and **the Old Wanderer** (the shape of the player with a question mark: nobody remembers his face), six enemies, the Eternal Sentinel, the bow, the Sleeping Star and the wanderer's garb. The last mission things are covered as secrets. The group "Ogres" is called "Enemies" now.
+- Not in the codex on purpose: Dray, the Cosmic Cloak and the Star Eater (third island).
+- Checked in Chromium: all 86 entries, phone width, the game starts. Not checked: Firefox, Safari, the vision scene inside a browser, native speakers for the translations.
+
+## 0.17.1 (2026-12-26)
+- **The blow with a greatsword** (owner: "the final part looks weird"): it ends low in front of him with both hands on the handle, no longer in the ground, sweeps instead of jumping, and is lifted back up more slowly. Damage and timing are the same. `BLADE_TWO`, `SWEEP`, `LIFT` and `HOLD` in `player.gd`.
+- Fixed: the key on Marla's third arrow did not fit the golden door. Who had never found the golden key in the camp could not go on.
+
+## 0.17.0 (2026-12-26): the vision, end of Ironfang
+Idea from the owner. Only in the `.exe`, not on the website. With this Ironfang is finished.
+- **After the forge the Star Eater takes you away** (`scripts/world/star_vision.gd`): a black hole opens, you stand in Dray's hall, stars come down and your clothes become **the Cosmic Cloak**, he opens his eyes and asks "Who are you?", and you are back with Hesta. Nobody tells the scene, only he speaks.
+- Back home cloak and power leave again: "You're not ready yet." **What stays is a plain purple sword, The Sleeping Star** (`star_asleep`): same strength, no black hole, no stars. The cloak cannot be worn.
+- **For the third island:** `star_eater` (black hole) and outfit `cosmic` are finished and waiting. Give both to the player and set `progress.star_awake = true`; without that flag a save with the Star Eater is changed to the sleeping sword when it is loaded.
+- The cloak exists in all movements; its small stars flicker once in a while (code in the colours, see `build_cosmic.py` and `shaders/actor.gdshader`).
+- The public version now contains the pictures this scene needs (Dray asleep, his hall, his face), nothing else of the ending.
+- Checked by script: the scene with pictures (`tests/vision.tscn`), also from the exported files, and the whole mission chain. Not checked: sound by ear, Windows.
+
+## 0.16.0 (2026-12-26): longer missions, greatswords in two hands
+Asked by the owner after playing 0.15.0. Only in the `.exe`, not on the website.
+- **Greatswords are always held with two hands** (standing, walking, sprinting, hitting, casting), in every outfit and direction. While sprinting the blade points forward. The heavy weapons with a long shaft go into both hands while sprinting, all other weapons are held in front instead of trailing behind.
+- **No arrow and no gold mark on the map for the missions any more.** The goal is a riddle, the last clue stays in the pause menu, and the innkeeper gives a clear hint when you are stuck. A gold mark only stands over a person who waits for you, once he is on the screen.
+- **Mission 1:** the wardrobe has a lock with four picture wheels: the evening round of the wanderer (well, bees, bell, star). A letter on his desk and four neighbours each know one part.
+- **Mission 2:** the old man does not know where Marla went. Emil the postman has her first arrow with a note; three more arrows follow (Old Ruins, Field of the Great Sword, the boat at Last Hearth), each guarded by ghosts, the last one with the golden key. At the Lily Grave three stones hold her chains; every stone that breaks wakes a new wave.
+- **Mission 3:** Hesta has a rhyme with three lines: a piece of the King's crown (palace), a cold flame (Lily Grave, at the feet of the statue) and the golden stone (gold cave). New enemies in the simple style: Halo Sentinel, Paladin Recruit, Radiant Knight. The Eternal Sentinel has three phases: twice he hides in a shield until his helpers kneel, then he is angry.
+- Falling in one of these fights: you rise where the fight began. Broken chain stones stay broken. Old saves go on at the right step.
+- Checked by script: every spot can be reached on foot (`tests/reach.tscn`), the whole chain once (`tests/mission.tscn`). Not checked: difficulty, how hard the riddles are for somebody who does not know them.
+
+## 0.15.0 (2026-12-26): three missions after King Gorath
+Story and order from the owner. They start when the palace is finished and always run one after the other (`data/errands.json`, `scripts/world/errands.gd`). Not on the website yet, by his wish: test it in the `.exe` first.
+- **The wanderer's house.** The big house on the square is shut from the start. After the King the chief gives you the key. In the wardrobe hang the clothes of the old wanderer (**The Wanderer's Garb**, after the fourth figure of the owner's character sheet, all movements). You can sleep in the bed. Then back to the chief.
+- **Marla.** The old man's wife has been gone for six hundred years. She hangs asleep in the dead tree of the Lily Grave (first the owner wrote "ghost island", then corrected it to this place). Five ghosts guard her. Who never found the golden key gets one from the old man. Reward: **Marla's Bow**, a new kind of weapon that shoots arrows (mouse direction, or the nearest enemy in front of you).
+- **The golden stone.** Hesta, the blacksmith, asks for it. It lies on the lower floor of the gold cave; there an **Eternal Sentinel** (big one of the Gilded Expanse, first enemy in the new simple style with movements) comes down in a beam of light: small boss with own music, faster below half health. Back home Hesta calls Nyx and together they make **The Star Eater** (after the owner's picture): it throws a black hole that pulls in enemies, shots and chickens.
+- Gold mark on the map and arrow for the running mission. The wounded man now lies at Doctor Vane's. Three straw men near the market to try weapons. When all is done the ghosts of the Lily Grave come back at every visit.
+- Checked by script: the whole chain once from the locked door to the new sword (`tests/mission.tscn`). Not checked: difficulty of the Sentinel, the feel of the bow, music by ear.
+
+## 0.14.0 (2026-12-26): the bigger village
+- **Level 1, place 1 is about half as big again** (4064 x 2176, was 3168 x 1792) and has 19 buildings, was 7. Shown first, approved by the owner with one change: a path from the street to every front door. New: upper street with the inn The Last Cup, three houses, chapel, graveyard with one open grave; post house; smithy, bakery and tax office at a market square with an old tree and three stalls; south street with the house of the twins, a barn, Wenna's house, a garden and beehives. Start, cave, field, bridge, ogre camp, ruins and gate are the same, only further apart. Same 17 ogres, same quest.
+- **15 new people** (designs approved by the owner; painted with the faces, hands and boots of his four villagers) with idle and talk movements, and three sorts of lines: before, after the village is free, after the King. Emil the postman walks his round, Pip runs around the well; they stop when you come near. New innkeeper inside the inn. The five other designs (Mother Cinder, Old Ferro, Ilse, Tomas, Lord Aurelio) wait for their own islands.
+- **12 new rooms**, one for every new building, with things to look at and some potions. Eleven chickens (the chief counts them) and the goat move about; chickens run when you come close.
+- Checked by script: every door, person, potion and the gate can be reached, every room can be entered and left, the quest runs to the end and the gate leads to the ruins. Not checked: a real play-through, speed on a normal PC.
+- Waiting for approval: the other new enemy designs (islands 2 to 4) and the Immortal King after Wukong (second last boss).
 
 ## 0.13.0 (2026-12-26): public version and website
 - **Public version, only island 1.** Export presets "Island 1 (browser)" and "Island 1 (Windows)" with the feature `island1`: no test room, the other islands stay under the clouds, nothing of Dray or the ending inside (`data/ending.json`, his scripts, pictures, music). After King Gorath: "Thank you for playing". The full project is unchanged and still has everything.
@@ -141,7 +185,7 @@ Working method agreed with the owner: **finish one chapter at a time, Ironfang (
 
 **Sadder words** (owner: the game should feel dark, many people want it to end): every villager, giver of a quest and freed prisoner got at least one line about a life that does not stop. No ways to end it are ever named; they are tired and wait for Death.
 
-**Houses you can enter:** all six houses and the mill. One standard room (exit mat, fireplace, windows and table always in the same place) in four looks: purple, blue, green, and the mill. Walk up into a door to go in, walk down on the mat to leave. Two villagers live inside, two stand on the square. Shelves, beds, drawers and crates can be looked at; four of them hide a potion. The village outside stands still where you left it.
+**Houses you can enter:** all 18 houses and the mill (seven until 0.13). One standard room (exit mat, fireplace, windows and table always in the same place) in four looks: purple, blue, green, and the mill. Walk up into a door to go in, walk down on the mat to leave. Two villagers live inside, two stand on the square. Shelves, beds, drawers and crates can be looked at; four of them hide a potion. The village outside stands still where you left it.
 
 **Player:** sprint (Shift), a press just before you can act still counts, carries only weapons that were found.
 

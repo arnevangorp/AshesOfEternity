@@ -1,5 +1,5 @@
 {
-  "_readme": "Weapons the player can use. chapter = where it is found (test = test room only for now). off_hand = second sprite, hits twice. stance shoulder = carried over the shoulder, haft = the same but lower, for weapons with a big head, pair = one low and one high, otherwise held ready in front. heavy = breaks the Palace Ogre's guard. ability spikes = K/right click raises rocks for mana. Sprites and grip points: assets/weapons.",
+  "_readme": "Weapons the player can use. chapter = where it is found (test = test room only for now). off_hand = second sprite, hits twice. stance shoulder = carried over the shoulder, haft = the same but lower, for weapons with a big head, hands 2 = both hands on it, always in front of the body, pair = one low and one high, otherwise held ready in front. heavy = breaks the Palace Ogre's guard. ability spikes = K/right click raises rocks for mana, black_hole = throws a black hole that pulls everything in. shoot = a bow: arrows instead of a blow. Sprites and grip points: assets/weapons.",
   "playable": [
     {"id": "sword_basic", "name": "Traveler's Sword", "chapter": "start", "damage": 14, "reach": 44, "arc": 120, "speed": 1.0, "knockback": 90},
     {"id": "hand_axe_b", "name": "Twin Hand Axes", "stance": "pair", "chapter": "ironfang", "off_hand": "hand_axe_a", "damage": 9, "reach": 38, "arc": 120, "speed": 1.45, "knockback": 45},
@@ -7,13 +7,16 @@
     {"id": "mace", "name": "Spiked Mace", "chapter": "ironfang", "damage": 19, "reach": 44, "arc": 110, "speed": 0.85, "knockback": 110, "heavy": true},
     {"id": "stone_maul", "name": "Stone Maul", "stance": "haft", "chapter": "ironfang", "damage": 36, "reach": 50, "arc": 100, "speed": 0.52, "knockback": 230, "heavy": true, "quake": true},
     {"id": "sword_earth", "name": "Mossblade", "chapter": "ironfang", "damage": 18, "reach": 48, "arc": 120, "speed": 0.95, "knockback": 100, "ability": "spikes", "ability_mana": 15, "spikes": 5, "spike_damage": 20},
-    {"id": "greatsword_earth", "name": "Green Stone Greatsword", "stance": "shoulder", "chapter": "ironfang", "damage": 28, "reach": 58, "arc": 145, "speed": 0.65, "knockback": 160, "high_class": true, "ability": "vines", "ability_mana": 30, "ability_wait": 1.1, "vine_reach": 92, "vine_damage": 34},
+    {"id": "greatsword_earth", "hands": 2, "name": "Green Stone Greatsword", "stance": "shoulder", "chapter": "ironfang", "damage": 28, "reach": 58, "arc": 145, "speed": 0.65, "knockback": 160, "high_class": true, "ability": "vines", "ability_mana": 30, "ability_wait": 1.1, "vine_reach": 92, "vine_damage": 34},
     {"id": "war_hammer", "name": "War Hammer", "stance": "haft", "chapter": "ironfang", "damage": 30, "reach": 48, "arc": 110, "speed": 0.6, "knockback": 200, "heavy": true},
-    {"id": "greatsword", "name": "Greatsword", "stance": "shoulder", "chapter": "ironfang", "damage": 24, "reach": 56, "arc": 140, "speed": 0.7, "knockback": 140},
+    {"id": "greatsword", "hands": 2, "name": "Greatsword", "stance": "shoulder", "chapter": "ironfang", "damage": 24, "reach": 56, "arc": 140, "speed": 0.7, "knockback": 140},
     {"id": "scythe", "name": "Reaper's Scythe", "stance": "haft", "chapter": "test", "damage": 20, "reach": 62, "arc": 170, "speed": 0.75, "knockback": 90},
     {"id": "halberd", "name": "Stair Guard's Halberd", "stance": "haft", "chapter": "ironfang", "damage": 25, "reach": 68, "arc": 130, "speed": 0.7, "knockback": 150, "heavy": true},
-    {"id": "spear", "name": "Royal Guard's Spear", "chapter": "ironfang", "damage": 16, "reach": 74, "arc": 60, "speed": 1.2, "knockback": 70}
+    {"id": "spear", "name": "Royal Guard's Spear", "chapter": "ironfang", "damage": 16, "reach": 74, "arc": 60, "speed": 1.2, "knockback": 70},
+    {"id": "bow_wood", "name": "Marla's Bow", "stance": "bow", "chapter": "ironfang", "damage": 19, "reach": 400, "arc": 30, "speed": 1.0, "knockback": 60, "shoot": "arrow_wood", "shoot_speed": 430},
+    {"id": "star_asleep", "hands": 2, "name": "The Sleeping Star", "stance": "shoulder", "chapter": "ironfang", "damage": 32, "reach": 62, "arc": 150, "speed": 0.8, "knockback": 150, "heavy": true},
+    {"id": "star_eater", "hands": 2, "name": "The Star Eater", "stance": "shoulder", "chapter": "gilded", "damage": 32, "reach": 62, "arc": 150, "speed": 0.8, "knockback": 150, "heavy": true, "high_class": true, "mana_on_hit": 4, "orbit": true, "ability": "black_hole", "ability_mana": 25, "ability_wait": 0.9, "hole_reach": 130, "hole_time": 2.4, "hole_damage": 9, "hole_end": 26}
   ],
   "ability": {"id": "fire_gauntlet", "name": "Fire Gauntlet", "chapter": "ashen", "mana": 15, "damage": 26, "speed": 260, "cooldown": 0.35},
-  "art_only": ["dagger_a", "dagger_b", "chain_sickle", "quarterstaff", "knight_sword", "shield", "steel_gauntlets", "sword_fire", "sword_water", "sword_wind", "sword_shadow", "greatsword_molten", "sun_staff", "bow_wood", "bow_gold", "holy_spear"]
+  "art_only": ["dagger_a", "dagger_b", "chain_sickle", "quarterstaff", "knight_sword", "shield", "steel_gauntlets", "sword_fire", "sword_water", "sword_wind", "sword_shadow", "greatsword_molten", "sun_staff", "bow_gold", "holy_spear"]
 }

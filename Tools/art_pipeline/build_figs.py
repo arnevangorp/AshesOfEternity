@@ -142,7 +142,7 @@ def pose(f,bx=0,by=0,hx=0,hy=0,ha=0,aL=0,aR=0,aN=0,a2=0,adL=0,adR=0,lL=0,lR=0,wa
     for kk,pv,hd,a,ad in(('armL','pL','handL',aL,adL),('armR','pR','handR',aR,adR),('armN','pN','handN',aN,adL),('arm2L','p2L',None,a2,0),('arm2R','p2R',None,-a2,0)):
         if kk in p and not (r.get('wings') and kk in('armL','armR')):
             A=child(f.M(r[pv],a,0,ad,1,armS)); lay.append((p[kk],f.idx,A))
-            if hd in r: anc[hd[-1]]=[round(v,1) for v in f.pt(A,r[hd])]+[round(a+lean,1)]
+            if hd in r: anc[hd[-1]]=[round(v,1) for v in f.pt(A,r[hd])]+[round(a+lean,1)]; anc[hd[-1]+'s']=[round(v,1) for v in f.pt(A,r[pv])]+[0]
     I,M=compose(f,lay)
     if wave is not None:
         amp,ph=wave

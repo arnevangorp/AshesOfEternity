@@ -3,7 +3,7 @@ extends Node2D
 ## Flies over the ground plane. position is the point on the ground; the sprite is drawn at HEIGHT above it.
 
 const HEIGHT := 28.0
-const TINT := {"fire": Color("f08a44"), "soul": Color("8fd6de"), "light": Color("f4d890"), "arrow": Color("f4d890"), "shade": Color("a888cc")}
+const TINT := {"fire": Color("f08a44"), "soul": Color("8fd6de"), "light": Color("f4d890"), "arrow": Color("f4d890"), "shade": Color("a888cc"), "arrow_wood": Color("d8c4b0")}
 
 var kind := "fire"
 var velocity := Vector2.ZERO
@@ -24,7 +24,7 @@ func setup(p_kind: String, dir: Vector2, speed: float, p_damage: float, p_from_p
 
 func _ready() -> void:
 	add_to_group("projectiles")
-	var tex: Texture2D = load("res://assets/effects/fx_%s.png" % ("arrow" if kind == "arrow" else "bolt_" + kind))
+	var tex: Texture2D = load("res://assets/effects/fx_%s.png" % (kind if kind.begins_with("arrow") else "bolt_" + kind))
 	var frames := SpriteFrames.new()
 	var w := tex.get_width() / 4
 	frames.set_animation_speed("default", 12.0)
@@ -39,6 +39,7 @@ func _ready() -> void:
 	sprite.rotation = velocity.angle()
 	glow.position.y = -HEIGHT
 	glow.modulate = TINT[kind]
+	glow.visible = kind != "arrow_wood"
 
 
 func _physics_process(delta: float) -> void:
