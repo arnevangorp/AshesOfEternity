@@ -6,6 +6,7 @@ const MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 const TEST_ROOM_SCENE := "res://scenes/world/test_room.tscn"
 const INTRO_SCENE := "res://scenes/ui/intro.tscn"
 const SAVE_VERSION := 2
+const DISCORD := "https://discord.gg/mspCU63H3"
 
 ## action -> physical keys (US positions, so AZERTY and QWERTY keyboards use the same fingers), mouse button, gamepad button
 const ACTIONS := {

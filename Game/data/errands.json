@@ -456,5 +456,11 @@
   "Sit down. You know what I heard?"
  ],
  "ask_inn": "Stuck? The innkeeper hears everything.",
- "note_wrong": "The wheels turn back. That was not his round."
+ "note_wrong": "The wheels turn back. That was not his round.",
+ "thanks": {
+  "title": "Thank you for playing the beta",
+  "text": "Ironfang is finished. The other islands are still under the clouds.\nTell us on Discord what you liked, and where you got stuck.",
+  "discord": "Join the Discord",
+  "stay": "Keep walking around"
+ }
 }

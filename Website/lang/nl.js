@@ -8,6 +8,9 @@ window.LANG.nl = {
     m_arne: "Idee, verhaal, regie en concepttekeningen. Hij beslist wat goed is en speelt alles zelf.", m_claude: "Programmeren, pixelart, levels, muziek, geluiden, vertalingen en deze website.", m_claude_note: "Claude is een AI van Anthropic. Arne vroeg, Claude bouwde, en Arne stuurde het terug tot het goed was.",
     m_games: "Spellen waarvan het leerde", m_hld: "De zachte kleuren, de grote pixels en geen zwarte randen.", m_elden: "De openingsscène, verteld met beelden en weinig woorden.", m_poke: "Huizen waar je binnen kunt lopen.", m_games_note: "Er is niets uit deze spellen overgenomen en hun makers hebben niets met dit spel te maken. De namen zijn van hun eigenaars.",
     m_tools: "Gemaakt met", m_godot: "De engine waarop het spel draait.", m_python: "De gereedschappen die de beelden tekenden en de muziek schreven.", m_fonts: "Letters", m_ofl: "Alle vier zijn vrij te gebruiken onder de Open Font License. In Jersey 15 is de K opnieuw getekend.", m_last: "En bedankt om te spelen.",
+    // the Discord page
+    d_title: "Bedankt om de bèta te spelen", d_text: "Het eerste eiland is af, en er volgen er nog vier. Op de Discord hoor je het als eerste als er iets nieuws klaar is, en je kunt er zeggen wat je van het spel vindt.", d_join: "Kom op de Discord", d_help: "Wat het meeste helpt", d_1: "Waar je vastzat, of wat je niet kon vinden.", d_2: "Welk gevecht te moeilijk was, of te makkelijk.", d_3: "Fouten: wat er gebeurde, waar je was en welke browser je gebruikt. Een foto helpt.", d_note: "Discord is een andere website. Je hebt er een gratis account nodig.", t_discord: "Discord: Ashes of Eternity",
+
     skip: "Naar de inhoud", home: "Start", codex: "Codex", play: "Spelen", language: "Taal", menu: "Menu",
     t_home: "Ashes of Eternity: een wereld waar niemand kan sterven", t_codex: "Codex: Ashes of Eternity", t_play: "Speel Ashes of Eternity",
     h_line: "Al duizend jaar is er niemand gestorven. Het is niet het geschenk waar mensen op hoopten.",
@@ -29,7 +32,7 @@ window.LANG.nl = {
     c_title: "Besturing", c_move: "Lopen", c_run: "Rennen", c_strike: "Slaan", c_skill: "Kracht", c_red: "Rode drank", c_blue: "Blauwe drank", c_talk: "Praten, openen, pakken", c_bag: "Wapens en kleren", c_map: "Kaart", c_menu: "Menu",
     c_or: "of", c_left: "linkermuisknop", c_right: "rechtermuisknop", c_note: "Op een AZERTY-toetsenbord loop je met ZQSD. Een gamepad werkt ook.",
     n_title: "Vier eilanden liggen nog onder de wolken", n_text: "Dit is een vroege versie. Het eerste eiland is af. De andere vier komen later, één voor één.",
-    f_version: "Ashes of Eternity, vroege versie 0.18",
+    f_version: "Ashes of Eternity, bèta 0.19",
     x_title: "Codex van het Rijk van de IJzertand", x_search: "Zoek een wapen, persoon of plek", x_groups: "Groepen", x_back: "Terug naar de lijst",
     x_all: "Alles", x_weapon: "Wapens", x_armor: "Kleren", x_boss: "Bazen", x_enemy: "Vijanden", x_person: "Mensen", x_place: "Plekken", x_lore: "De wereld",
     x_count: "{n} items", x_none: "Niets gevonden voor “{q}”. Probeer een korter woord of een andere groep.",

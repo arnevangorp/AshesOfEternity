@@ -10,6 +10,9 @@ window.LANG.en = {
     m_arne: "Idea, story, direction and concept pictures. He decides what is good, and he plays everything himself.", m_claude: "Programming, pixel art, levels, music, sounds, translations and this website.", m_claude_note: "Claude is an AI made by Anthropic. Arne asked, Claude built, and Arne sent it back until it was right.",
     m_games: "Games it learned from", m_hld: "The soft colours, the big pixels and no black outlines.", m_elden: "The opening scene, told with pictures and few words.", m_poke: "Houses you can walk into.", m_games_note: "Nothing was taken from these games, and their makers have nothing to do with this one. The names belong to their owners.",
     m_tools: "Made with", m_godot: "The engine the game runs on.", m_python: "The tools that drew the pictures and wrote the music.", m_fonts: "Letters", m_ofl: "All four are free to use under the Open Font License. In Jersey 15 the K was redrawn.", m_last: "And thank you for playing.",
+    // the Discord page
+    d_title: "Thank you for playing the beta", d_text: "The first island is finished, and four more will follow. On the Discord you hear it first when something new is ready, and you can say what you think of the game.", d_join: "Join the Discord", d_help: "What helps most", d_1: "Where you got stuck, or what you could not find.", d_2: "Which fight was too hard, or too easy.", d_3: "Mistakes: what happened, where you were and which browser you use. A picture helps.", d_note: "Discord is another website. You need a free account there.", t_discord: "Discord: Ashes of Eternity",
+
     skip: "Skip to the content", home: "Home", codex: "Codex", play: "Play", language: "Language", menu: "Menu",
     t_home: "Ashes of Eternity: a world where nobody can die", t_codex: "Codex: Ashes of Eternity", t_play: "Play Ashes of Eternity",
 
@@ -38,7 +41,7 @@ window.LANG.en = {
     c_or: "or", c_left: "left mouse button", c_right: "right mouse button", c_note: "On an AZERTY keyboard you walk with ZQSD. A gamepad works too.",
 
     n_title: "Four islands are still under the clouds", n_text: "This is an early version. The first island is finished. The other four come later, one by one.",
-    f_version: "Ashes of Eternity, early version 0.18",
+    f_version: "Ashes of Eternity, beta 0.19",
 
     x_title: "Codex of the Ironfang Dominion", x_search: "Search a weapon, a person, a place", x_groups: "Groups", x_back: "Back to the list",
     x_all: "Everything", x_weapon: "Weapons", x_armor: "Clothes", x_boss: "Bosses", x_enemy: "Enemies", x_person: "People", x_place: "Places", x_lore: "The world",

@@ -16,7 +16,7 @@ func _ready() -> void:
 	Audio.music("music_menu")
 	var has_save := Game.has_save()
 	Game.load_progress()
-	for def in [["new_game", "New Game"], ["continue", "Continue"], ["map", "Map"], ["test_room", "Test Room"], ["settings", "Settings"], ["quit", "Quit"]]:
+	for def in [["new_game", "New Game"], ["continue", "Continue"], ["map", "Map"], ["test_room", "Test Room"], ["settings", "Settings"], ["discord", "Discord"], ["quit", "Quit"]]:
 		var b := UiKit.button(String(def[1]).to_upper(), UiKit.HEADING, 18)
 		for s in ["hover", "pressed", "focus", "hover_pressed"]:
 			b.add_theme_stylebox_override(s, b.get_theme_stylebox("normal"))
@@ -78,6 +78,7 @@ func _on_focus(id: String) -> void:
 		"map": "Look at the world and go back to any place you know",
 		"test_room": "Try every enemy and weapon. Does not touch your save",
 		"settings": "Display, sound and gameplay options",
+		"discord": "Talk about the game. Opens your browser",
 		"quit": "Close the game",
 	}[id]
 
@@ -105,6 +106,8 @@ func _on_pressed(id: String) -> void:
 			items.hide()
 			$Title.hide()
 			settings_panel.open()
+		"discord":
+			OS.shell_open(Game.DISCORD)
 		"quit":
 			get_tree().quit()
 

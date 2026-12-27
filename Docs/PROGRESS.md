@@ -1,7 +1,16 @@
 # Progress
 
-Last updated: 2026-12-26. Version 0.18.0 (Ironfang finished; the .exe and the website have the same version; the separate boss program stays 0.12.3).
+Last updated: 2026-12-27. Version 0.19.0 (Ironfang finished; the .exe and the website have the same version; the separate boss program stays 0.12.3).
 Working method agreed with the owner: **finish one chapter at a time, Ironfang (ogres) first. New places: draw a design, show it, build it only after a yes (levels 3 and 4 were built directly, with his permission). Check waterfalls and stairs twice: `Plan.verify()` does it for every place. Concept art is an example, never cut pieces out of it. No black outlines.**
+
+## 0.19.0 (2026-12-27): beta, ready to go online
+- **After the last mission: "Thank you for playing the beta"**, with a button to the Discord (https://discord.gg/mspCU63H3) and one to keep walking around (`_thank()` in `errands.gd`, words in `data/errands.json`). The main menu has "Discord" too. The address stands once in the game: `Game.DISCORD`.
+- **Website: own page for the Discord** (`community.html`), in the menu and the footer of every page and on the home page, ten languages. The version is called "beta 0.19".
+- **Ready for Cloudflare Pages**: steps in `Website/README.md`, files `_headers` and `robots.txt`, a "page not found" that also works at deep addresses, and `build_release.py` warns when a file passes 25 MiB (the game is now 20.8).
+- Fixed on the website: things that flew out of the loading screen could hang still in front of the game when it loaded fast.
+- Home page: the forest no longer ends in a straight line against the start picture. The treetops are whole and low in the middle, so the traveler stands free, and the forest goes from night to day in dots (`sky`, `night` and `dusk` in `js/world.js`).
+- Still to do once the address is known: the full address of `share.jpg` in every page, otherwise Discord shows no picture with the link.
+- Checked in Chrome: the last scene, the thank-you and its button. Not checked: Firefox, Safari, Cloudflare itself, native speakers for the new texts.
 
 ## 0.18.0 (2026-12-26): Ironfang is finished, website updated
 - **Small bar on the map for every island** with how far you are, in the whole map and at the top of an island; gold at 100 %. Every place, the hidden one and the three missions count the same, a mission grows with its steps (`Game.island_progress`). New islands count by themselves; only missions have to be added there.

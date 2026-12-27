@@ -47,6 +47,11 @@
     var g = 1500; it.down = false; it.vx = (x - it.x) / time; it.vy = (y - it.y) / time; it.vz = g * time / 2 - it.z / time; it.goal = [x, y]; it.left = 2; it.time = time;
     var spin = Math.round((rnd() < .5 ? -1 : 1) * (1 + rnd())) * 360; it.va = (it.rest + spin - it.a) / time;
   }
+  /* the game starts: what is still in the air lands at once, and everything stands still */
+  life.rest = function () {
+    life.quiet = true;
+    items.forEach(function (it) { if (it.down || !it.goal) return; it.down = true; it.x = it.goal[0]; it.y = it.goal[1]; it.z = 0; it.a = it.rest; it.box.style.visibility = ""; show(it); });
+  };
   function spot(x, y, near, far) {
     for (var k = 0; k < 90; k++) {
       var a = rnd() * 6.283, d = near + (far - near) * (k / 90 * .7 + rnd() * .3), X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d;
@@ -85,7 +90,7 @@
       if (!q) return; var it = thing(name); if (!it) return; n++;
       it.x = cx + (rnd() - .5) * b.width * .3; it.y = Math.min(cy + b.height * .2, q[1]); it.z = 10; it.box.style.visibility = "hidden";
       if (calm.matches) { it.x = q[0]; it.y = q[1]; it.z = 0; it.a = it.rest; it.box.style.visibility = ""; show(it); return; }
-      it.goal = q; setTimeout(function () { it.box.style.visibility = ""; throwTo(it, q[0], q[1], .75 + rnd() * .35); }, 60 + k * 90);
+      it.goal = q; setTimeout(function () { if (life.quiet) return; it.box.style.visibility = ""; throwTo(it, q[0], q[1], .75 + rnd() * .35); }, 60 + k * 90);
     });
     if (n && !calm.matches) { from.classList.remove("spits"); void from.offsetWidth; from.classList.add("spits"); }
     while (items.length > most) { var old = items.shift(); old.box.remove(); }

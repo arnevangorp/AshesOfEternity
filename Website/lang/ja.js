@@ -8,6 +8,9 @@ window.LANG.ja = {
     m_arne: "アイデア、物語、監督、コンセプト画。良し悪しを決めるのも、すべてを自分で遊ぶのも彼です。", m_claude: "プログラム、ドット絵、レベル、音楽、効果音、翻訳、そしてこのサイト。", m_claude_note: "Claude は Anthropic が作った AI です。Arne が頼み、Claude が作り、納得いくまで Arne が差し戻しました。",
     m_games: "手本にしたゲーム", m_hld: "やわらかな色、大きなドット、黒い輪郭線なし。", m_elden: "絵と少ない言葉で語るオープニング。", m_poke: "中に入れる家。", m_games_note: "これらのゲームからは何も流用しておらず、制作者も本作とは関係ありません。名称はそれぞれの権利者に帰属します。",
     m_tools: "使ったもの", m_godot: "ゲームを動かしているエンジン。", m_python: "絵を描き、音楽を書いた道具。", m_fonts: "書体", m_ofl: "4 書体とも Open Font License のもとで自由に使えます。Jersey 15 の K は描き直しています。", m_last: "そして、遊んでくれてありがとう。",
+    // the Discord page
+    d_title: "ベータ版を遊んでくれてありがとう", d_text: "最初の島は完成し、あと四つの島が続きます。Discord では新しいお知らせをいちばん早く知ることができ、ゲームの感想も伝えられます。", d_join: "Discord に参加する", d_help: "特に助かること", d_1: "どこで行き詰まったか、何が見つからなかったか。", d_2: "難しすぎた戦い、簡単すぎた戦い。", d_3: "不具合：何が起きたか、どこにいたか、どのブラウザか。画像があると助かります。", d_note: "Discord は別のサイトです。無料のアカウントが必要です。", t_discord: "Discord: Ashes of Eternity",
+
     skip: "本文へ移動", home: "ホーム", codex: "図鑑", play: "プレイ", language: "言語", menu: "メニュー",
     t_home: "Ashes of Eternity：誰も死ねない世界", t_codex: "図鑑：Ashes of Eternity", t_play: "Ashes of Eternity をプレイ",
     h_line: "千年のあいだ、誰も死んでいない。それは人々が望んだ贈り物ではなかった。",
@@ -29,7 +32,7 @@ window.LANG.ja = {
     c_title: "操作", c_move: "歩く", c_run: "走る", c_strike: "攻撃", c_skill: "力", c_red: "赤い薬", c_blue: "青い薬", c_talk: "話す・開ける・取る", c_bag: "武器と服", c_map: "地図", c_menu: "メニュー",
     c_or: "または", c_left: "マウス左ボタン", c_right: "マウス右ボタン", c_note: "AZERTY キーボードでは ZQSD で歩きます。ゲームパッドも使えます。",
     n_title: "四つの島は、まだ雲の下", n_text: "これは初期バージョンです。最初の島は完成しています。残りの四つは、ひとつずつ追加されます。",
-    f_version: "Ashes of Eternity 初期バージョン 0.18",
+    f_version: "Ashes of Eternity ベータ版 0.19",
     x_title: "アイアンファング領の図鑑", x_search: "武器、人物、場所をさがす", x_groups: "分類", x_back: "一覧に戻る",
     x_all: "すべて", x_weapon: "武器", x_armor: "服", x_boss: "ボス", x_enemy: "敵", x_person: "人々", x_place: "場所", x_lore: "世界",
     x_count: "{n} 件", x_none: "「{q}」は見つかりません。短い言葉か、別の分類で試してください。",

@@ -8,6 +8,9 @@ window.LANG.it = {
     m_arne: "Idea, storia, direzione e disegni preparatori. Decide lui che cosa va bene, e gioca tutto di persona.", m_claude: "Programmazione, pixel art, livelli, musica, suoni, traduzioni e questo sito.", m_claude_note: "Claude è un'IA creata da Anthropic. Arne chiedeva, Claude costruiva, e Arne lo rimandava indietro finché non andava bene.",
     m_games: "Giochi da cui ha imparato", m_hld: "I colori morbidi, i pixel grandi e nessun contorno nero.", m_elden: "La scena iniziale, raccontata con immagini e poche parole.", m_poke: "Case in cui si può entrare.", m_games_note: "Nulla è stato preso da questi giochi, e i loro autori non hanno a che fare con questo. I nomi appartengono ai rispettivi proprietari.",
     m_tools: "Fatto con", m_godot: "Il motore su cui gira il gioco.", m_python: "Gli strumenti che hanno disegnato le immagini e scritto la musica.", m_fonts: "Caratteri", m_ofl: "Tutti e quattro sono liberi con la Open Font License. In Jersey 15 la K è stata ridisegnata.", m_last: "E grazie per aver giocato.",
+    // the Discord page
+    d_title: "Grazie per aver giocato alla beta", d_text: "La prima isola è finita, e ne seguiranno altre quattro. Sul Discord sai per primo quando c'è qualcosa di nuovo, e puoi dire che cosa pensi del gioco.", d_join: "Entra nel Discord", d_help: "Che cosa aiuta di più", d_1: "Dove ti sei bloccato, o che cosa non hai trovato.", d_2: "Quale combattimento era troppo difficile, o troppo facile.", d_3: "Errori: che cosa è successo, dove eri e quale browser usi. Un'immagine aiuta.", d_note: "Discord è un altro sito. Ti serve un account gratuito.", t_discord: "Discord: Ashes of Eternity",
+
     skip: "Vai al contenuto", home: "Home", codex: "Codice", play: "Gioca", language: "Lingua", menu: "Menu",
     t_home: "Ashes of Eternity: un mondo dove nessuno può morire", t_codex: "Codice: Ashes of Eternity", t_play: "Gioca ad Ashes of Eternity",
     h_line: "Da mille anni non muore più nessuno. Non è il dono che la gente sperava.",
@@ -29,7 +32,7 @@ window.LANG.it = {
     c_title: "Comandi", c_move: "Camminare", c_run: "Correre", c_strike: "Colpire", c_skill: "Potere", c_red: "Pozione rossa", c_blue: "Pozione blu", c_talk: "Parlare, aprire, prendere", c_bag: "Armi e vestiti", c_map: "Mappa", c_menu: "Menu",
     c_or: "o", c_left: "tasto sinistro del mouse", c_right: "tasto destro del mouse", c_note: "Su una tastiera AZERTY si cammina con ZQSD. Funziona anche un gamepad.",
     n_title: "Quattro isole sono ancora sotto le nuvole", n_text: "Questa è una versione iniziale. La prima isola è finita. Le altre quattro arriveranno più avanti, una alla volta.",
-    f_version: "Ashes of Eternity, versione iniziale 0.18",
+    f_version: "Ashes of Eternity, beta 0.19",
     x_title: "Codice del Dominio di Zannaferro", x_search: "Cerca un'arma, una persona, un luogo", x_groups: "Gruppi", x_back: "Torna all'elenco",
     x_all: "Tutto", x_weapon: "Armi", x_armor: "Vestiti", x_boss: "Boss", x_enemy: "Nemici", x_person: "Persone", x_place: "Luoghi", x_lore: "Il mondo",
     x_count: "{n} voci", x_none: "Nessun risultato per “{q}”. Prova una parola più corta o un altro gruppo.",

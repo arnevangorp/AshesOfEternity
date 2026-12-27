@@ -8,6 +8,9 @@ window.LANG.de = {
     m_arne: "Idee, Geschichte, Regie und Konzeptbilder. Er entscheidet, was gut ist, und spielt alles selbst.", m_claude: "Programmierung, Pixel-Art, Level, Musik, Geräusche, Übersetzungen und diese Website.", m_claude_note: "Claude ist eine KI von Anthropic. Arne fragte, Claude baute, und Arne schickte es zurück, bis es stimmte.",
     m_games: "Spiele, von denen es gelernt hat", m_hld: "Die weichen Farben, die großen Pixel und keine schwarzen Umrisse.", m_elden: "Die Eröffnungsszene, erzählt mit Bildern und wenigen Worten.", m_poke: "Häuser, in die man hineingehen kann.", m_games_note: "Aus diesen Spielen wurde nichts übernommen, und ihre Macher haben mit diesem hier nichts zu tun. Die Namen gehören ihren Eigentümern.",
     m_tools: "Gemacht mit", m_godot: "Die Engine, auf der das Spiel läuft.", m_python: "Die Werkzeuge, die die Bilder zeichneten und die Musik schrieben.", m_fonts: "Schriften", m_ofl: "Alle vier sind unter der Open Font License frei nutzbar. In Jersey 15 wurde das K neu gezeichnet.", m_last: "Und danke fürs Spielen.",
+    // the Discord page
+    d_title: "Danke, dass du die Beta spielst", d_text: "Die erste Insel ist fertig, und vier weitere folgen. Auf dem Discord erfährst du zuerst, wenn etwas Neues da ist, und kannst sagen, was du von dem Spiel hältst.", d_join: "Zum Discord", d_help: "Was am meisten hilft", d_1: "Wo du nicht weiterkamst oder was du nicht finden konntest.", d_2: "Welcher Kampf zu schwer war, oder zu leicht.", d_3: "Fehler: was passiert ist, wo du warst und welchen Browser du benutzt. Ein Bild hilft.", d_note: "Discord ist eine andere Website. Du brauchst dort ein kostenloses Konto.", t_discord: "Discord: Ashes of Eternity",
+
     skip: "Zum Inhalt", home: "Start", codex: "Kodex", play: "Spielen", language: "Sprache", menu: "Menü",
     t_home: "Ashes of Eternity: eine Welt, in der niemand sterben kann", t_codex: "Kodex: Ashes of Eternity", t_play: "Ashes of Eternity spielen",
     h_line: "Seit tausend Jahren ist niemand gestorben. Es ist nicht das Geschenk, auf das die Menschen gehofft hatten.",
@@ -29,7 +32,7 @@ window.LANG.de = {
     c_title: "Steuerung", c_move: "Gehen", c_run: "Rennen", c_strike: "Schlagen", c_skill: "Kraft", c_red: "Roter Trank", c_blue: "Blauer Trank", c_talk: "Reden, öffnen, nehmen", c_bag: "Waffen und Kleidung", c_map: "Karte", c_menu: "Menü",
     c_or: "oder", c_left: "linke Maustaste", c_right: "rechte Maustaste", c_note: "Auf einer AZERTY-Tastatur gehst du mit ZQSD. Ein Gamepad geht auch.",
     n_title: "Vier Inseln liegen noch unter den Wolken", n_text: "Das ist eine frühe Version. Die erste Insel ist fertig. Die anderen vier kommen später, eine nach der anderen.",
-    f_version: "Ashes of Eternity, frühe Version 0.18",
+    f_version: "Ashes of Eternity, Beta 0.19",
     x_title: "Kodex des Reichs der Eisenfänge", x_search: "Waffe, Person oder Ort suchen", x_groups: "Gruppen", x_back: "Zurück zur Liste",
     x_all: "Alles", x_weapon: "Waffen", x_armor: "Kleidung", x_boss: "Bosse", x_enemy: "Gegner", x_person: "Menschen", x_place: "Orte", x_lore: "Die Welt",
     x_count: "{n} Einträge", x_none: "Nichts gefunden für „{q}“. Versuch ein kürzeres Wort oder eine andere Gruppe.",

@@ -8,6 +8,9 @@ window.LANG.zh = {
     m_arne: "创意、故事、方向和概念图。好不好由他决定，每个版本他都亲自试玩。", m_claude: "编程、像素画、关卡、音乐、音效、翻译和本网站。", m_claude_note: "Claude 是 Anthropic 开发的人工智能。Arne 提要求，Claude 来制作，Arne 一次次退回，直到做对为止。",
     m_games: "借鉴学习的游戏", m_hld: "柔和的色彩、大颗像素，没有黑色描边。", m_elden: "用画面和很少的文字讲述的开场。", m_poke: "可以走进去的房子。", m_games_note: "本作没有使用这些游戏中的任何内容，其制作者也与本作无关。名称归各自的所有者所有。",
     m_tools: "制作工具", m_godot: "运行游戏的引擎。", m_python: "用来绘制画面和编写音乐的工具。", m_fonts: "字体", m_ofl: "四款字体均依据 Open Font License 免费使用。Jersey 15 中的字母 K 经过重新绘制。", m_last: "也谢谢你来玩。",
+    // the Discord page
+    d_title: "感谢你游玩测试版", d_text: "第一座岛已经完成，之后还有四座。在 Discord 上，你会最先知道有什么新内容，也可以说说你对游戏的看法。", d_join: "加入 Discord", d_help: "什么最有帮助", d_1: "你在哪里卡住了，或者有什么找不到。", d_2: "哪场战斗太难，或者太简单。", d_3: "错误：发生了什么，你当时在哪里，用的是什么浏览器。附上图片会更好。", d_note: "Discord 是另一个网站，需要一个免费账号。", t_discord: "Discord：Ashes of Eternity",
+
     skip: "跳到正文", home: "首页", codex: "图鉴", play: "开始游戏", language: "语言", menu: "菜单",
     t_home: "Ashes of Eternity：一个无人能死去的世界", t_codex: "图鉴：Ashes of Eternity", t_play: "游玩 Ashes of Eternity",
     h_line: "一千年来，没有人死去。这并不是人们期盼的恩赐。",
@@ -29,7 +32,7 @@ window.LANG.zh = {
     c_title: "操作", c_move: "行走", c_run: "奔跑", c_strike: "攻击", c_skill: "能力", c_red: "红药水", c_blue: "蓝药水", c_talk: "交谈、打开、拾取", c_bag: "武器和衣服", c_map: "地图", c_menu: "菜单",
     c_or: "或", c_left: "鼠标左键", c_right: "鼠标右键", c_note: "在 AZERTY 键盘上，用 ZQSD 行走。也可以使用手柄。",
     n_title: "还有四座岛藏在云下", n_text: "这是早期版本。第一座岛已经完成，另外四座会陆续推出。",
-    f_version: "Ashes of Eternity，早期版本 0.18",
+    f_version: "Ashes of Eternity，测试版 0.19",
     x_title: "铁牙领地图鉴", x_search: "搜索武器、人物或地点", x_groups: "分类", x_back: "返回列表",
     x_all: "全部", x_weapon: "武器", x_armor: "衣服", x_boss: "首领", x_enemy: "敌人", x_person: "人物", x_place: "地点", x_lore: "世界",
     x_count: "{n} 个条目", x_none: "没有找到“{q}”。请试试更短的词，或换一个分类。",

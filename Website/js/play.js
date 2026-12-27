@@ -68,7 +68,7 @@
       ensureCrossOriginIsolationHeaders: false, gdextensionLibs: [], fileSizes: { "game/index.pck": INFO.files["index.pck"], "game/index.wasm": INFO.files["index.wasm"] }
     }).startGame({
       onProgress: function (now, total) { state.now = now; state.total = total || state.total; state.done = state.now >= state.total * .999; words(); }
-    }).then(function () { clearInterval(turn); running = true; Life.quiet = true; /* everything for the game now */ stage.classList.add("on"); $("cover").hidden = true; size(); canvas.focus(); },
+    }).then(function () { clearInterval(turn); running = true; Life.rest(); /* everything for the game now */ stage.classList.add("on"); $("cover").hidden = true; size(); canvas.focus(); },
       function (e) { clearInterval(turn); fail("e_load", e); });
   });
   canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });

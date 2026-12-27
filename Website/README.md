@@ -4,7 +4,16 @@ Plain HTML, CSS and JavaScript. Nothing to install or build.
 
 The background of every page is painted by the browser with the real tiles and things of the game, around the panels with text, so it fits every screen and language. The pictures of the game throw things out: click them to kick them away. On the road the traveler follows the mouse and beats the ogres he meets.
 
-## Put it online with GitHub Pages
+## Put it online with Cloudflare Pages (free)
+1. Push the project to GitHub.
+2. Cloudflare: *Workers & Pages*, make a **Pages** project and connect it to the repository.
+3. Build command: empty. Build output directory: `Website`. Deploy.
+
+Every push puts the new version online. One file may be at most 25 MiB there; `build_release.py` warns when the game gets bigger. The file `_headers` is only for Cloudflare. A domain of your own goes under *Custom domains*.
+
+**The picture in Discord and other chats** needs the full address: replace `content="assets/share.jpg"` by `content="https://your-address/assets/share.jpg"` in every `.html` file once you know it.
+
+## Or with GitHub Pages
 GitHub Pages can only show the top folder of a repository, or a folder called `docs`. This website is in the folder `Website` of a bigger project, so there are two ways:
 
 - **A repository only for the site.** Put everything that is **inside** this folder in it (also `.nojekyll`). Then: Settings > Pages > *Deploy from a branch*, branch `main`, folder `/ (root)`.
@@ -20,7 +29,7 @@ Double-click `start-local.bat`. The pages also open by double-clicking `index.ht
 ## Where is what
 | Folder or file | What |
 |---|---|
-| `index.html` `codex.html` `play.html` `credits.html` `404.html` | the pages |
+| `index.html` `codex.html` `play.html` `community.html` `credits.html` `404.html` | the pages; `community.html` is the Discord page |
 | `lang/en.js` | **every text of the site and all lore, in English.** Change it here |
 | `lang/nl.js`, `fr`, `de`, `es`, `pt`, `it`, `ru`, `zh`, `ja` | the same texts in the other languages |
 | `data/codex.js` | facts of the codex: damage, health, where to find it, which entries are secret |

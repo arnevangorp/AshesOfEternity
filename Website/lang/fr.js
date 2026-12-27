@@ -8,6 +8,9 @@ window.LANG.fr = {
     m_arne: "Idée, histoire, direction et dessins conceptuels. Il décide de ce qui est bon et joue à tout lui-même.", m_claude: "Programmation, pixel art, niveaux, musique, sons, traductions et ce site.", m_claude_note: "Claude est une IA créée par Anthropic. Arne demandait, Claude construisait, et Arne le renvoyait jusqu'à ce que ce soit juste.",
     m_games: "Les jeux qui l'ont inspiré", m_hld: "Les couleurs douces, les gros pixels et l'absence de contours noirs.", m_elden: "La scène d'ouverture, racontée en images et en peu de mots.", m_poke: "Les maisons où l'on peut entrer.", m_games_note: "Rien n'a été repris de ces jeux, et leurs créateurs n'ont aucun lien avec celui-ci. Les noms appartiennent à leurs propriétaires.",
     m_tools: "Fait avec", m_godot: "Le moteur qui fait tourner le jeu.", m_python: "Les outils qui ont dessiné les images et écrit la musique.", m_fonts: "Polices", m_ofl: "Toutes les quatre sont libres sous l'Open Font License. Dans Jersey 15, le K a été redessiné.", m_last: "Et merci d'avoir joué.",
+    // the Discord page
+    d_title: "Merci d'avoir joué à la bêta", d_text: "La première île est terminée, et quatre autres suivront. Sur le Discord, vous apprenez en premier quand quelque chose de nouveau est prêt, et vous pouvez dire ce que vous pensez du jeu.", d_join: "Rejoindre le Discord", d_help: "Ce qui aide le plus", d_1: "L'endroit où vous étiez bloqué, ou ce que vous n'avez pas trouvé.", d_2: "Quel combat était trop difficile, ou trop facile.", d_3: "Les erreurs : ce qui s'est passé, où vous étiez et quel navigateur vous utilisez. Une image aide.", d_note: "Discord est un autre site. Il y faut un compte gratuit.", t_discord: "Discord : Ashes of Eternity",
+
     skip: "Aller au contenu", home: "Accueil", codex: "Codex", play: "Jouer", language: "Langue", menu: "Menu",
     t_home: "Ashes of Eternity : un monde où personne ne peut mourir", t_codex: "Codex : Ashes of Eternity", t_play: "Jouer à Ashes of Eternity",
     h_line: "Personne n'est mort depuis mille ans. Ce n'est pas le cadeau que les gens espéraient.",
@@ -29,7 +32,7 @@ window.LANG.fr = {
     c_title: "Commandes", c_move: "Marcher", c_run: "Courir", c_strike: "Frapper", c_skill: "Pouvoir", c_red: "Potion rouge", c_blue: "Potion bleue", c_talk: "Parler, ouvrir, prendre", c_bag: "Armes et vêtements", c_map: "Carte", c_menu: "Menu",
     c_or: "ou", c_left: "clic gauche", c_right: "clic droit", c_note: "Sur un clavier AZERTY, on marche avec ZQSD. Une manette fonctionne aussi.",
     n_title: "Quatre îles sont encore sous les nuages", n_text: "Ceci est une version précoce. La première île est terminée. Les quatre autres viendront plus tard, une par une.",
-    f_version: "Ashes of Eternity, version précoce 0.18",
+    f_version: "Ashes of Eternity, bêta 0.19",
     x_title: "Codex du Domaine de Croc-de-Fer", x_search: "Chercher une arme, une personne, un lieu", x_groups: "Groupes", x_back: "Retour à la liste",
     x_all: "Tout", x_weapon: "Armes", x_armor: "Vêtements", x_boss: "Boss", x_enemy: "Ennemis", x_person: "Habitants", x_place: "Lieux", x_lore: "Le monde",
     x_count: "{n} entrées", x_none: "Rien trouvé pour « {q} ». Essayez un mot plus court ou un autre groupe.",

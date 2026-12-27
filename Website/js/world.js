@@ -78,7 +78,8 @@
     for (j = this.th, k = far.length - 1; j >= 0; j--) for (i = n - 1; i >= 0; i--, k--) { if (i < n - 1) far[k] = Math.min(far[k], far[k + 1] + T); if (j < this.th) far[k] = Math.min(far[k], far[k + n] + T, i ? far[k + n - 1] + T * 1.4 : 1e4, i < n - 1 ? far[k + n + 1] + T * 1.4 : 1e4); }
     function deep(x, y) { var a = Math.max(0, Math.min(n - 1, Math.round(x / T))), b = Math.max(0, Math.min(self.th, Math.round(y / T))); return far[b * n + a]; }
     for (k = 0; k < far.length; k++) if (far[k] > 30 && far[k] < 1e4 && !this.v.water[k] && !this.v.cliff[k] && !this.v.nowood[k]) this.v.woods[k] = 1;
-    function clear(x, y, h, w) { var bad = 0, all = 0; for (var a = -1; a <= 1; a++) for (var b = 0; b < 5; b++) { all++; var yy = y - 6 - (h - 6) * b / 4; if (yy > limits[0] && deep(x + a * w, yy) === 0 && !self.under(x + a * w, yy)) bad++; } return bad / all < .16; }
+    function clear(x, y, h, w) { if (self.sky && y - h < self.sky(x)) return false; var bad = 0, all = 0; for (var a = -1; a <= 1; a++) for (var b = 0; b < 5; b++) { all++; var yy = y - 6 - (h - 6) * b / 4; if (yy > limits[0] && deep(x + a * w, yy) === 0 && !self.under(x + a * w, yy)) bad++; } return bad / all < .16; }
+    var trees = new Uint8Array(far.length);
     for (var y = limits[0] + 4; y < limits[1] + 60; y += 15) for (var x = -10; x < this.W + 20; x += 25) {
       var X = x + r() * 15 - 7 + (Math.round(y / 15) % 2 ? 12 : 0), Y = y + r() * 11 - 5;
       if (Y > this.H || Y > limits[1] || deep(X, Y) < 9 || deep(X - 8, Y) < 5 || deep(X + 8, Y) < 5 || this.is("water", X, Y) || this.is("cliff", X, Y) || this.is("cliff", X, Y - 10) || this.under(X, Y, -8) || this.hit(X, Y, 7, 9)) continue;
@@ -86,8 +87,25 @@
       var t = r() < .36 ? "leaf_" + (1 + Math.floor(r() * 4)) : "pine_" + (1 + Math.floor(r() * 5)), d = deep(X, Y) * .8, name = null;
       if (clear(X, Y, TH_[t][3] * .92, TH_[t][2] * .3)) name = t;
       else { t = "pine_s" + (1 + Math.floor(r() * 3)); if (clear(X, Y, TH_[t][3] * .8, 12)) name = t; else if (r() < .55) name = ["bush_1", "bush_2", "bush_3", "lilac_1", "lilac_2", "bush_1", "rock_small"][Math.floor(r() * 7)]; }
+      if (name && /leaf|pine/.test(name)) for (j = Math.max(0, Math.floor(Y / T) - 3); j <= Math.min(this.th, Math.floor(Y / T) + 1); j++) for (i = Math.max(0, Math.round(X / T) - 2); i <= Math.min(n - 1, Math.round(X / T) + 2); i++) trees[j * n + i] = Math.max(trees[j * n + i], Math.abs(i * T - X) < 15 ? 2 : 1);
       if (name) { pts.push([X, Y]); this.stand.push([Y, X, Y + 2, name, r() < .5 ? 1 : 0, 0, Math.max(0, Math.round(Math.min(.62, Math.max(0, d - 14) / 170) * 6))]); }
     }
+    /* no dark ground where no tree came */
+    for (k = 0; k < far.length; k++) if (trees[k] < (far[k] < 70 ? 2 : 1)) this.v.woods[k] = 0;
+  };
+  /* the start picture is night, the island is day: the colours change on the way down, in big dots like the sky of the picture */
+  P.dusk = function (canvas) {
+    var W = this.W, a = this.night[0], b = this.night[1], h = Math.ceil(b), t = document.createElement("canvas"), g = t.getContext("2d"), m = document.createElement("canvas"), q = m.getContext("2d"), c = 2;
+    var B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], w = Math.ceil(W / c), n = Math.ceil(h / c), d = q.createImageData(w, n);
+    t.width = W; t.height = h; m.width = w; m.height = n;
+    for (var y = 0; y < n; y++) for (var x = 0; x < w; x++) {
+      var k = 1 - (y * c - a + noise(x * c, y * c, 60) * 12) / (b - 14 - a), s = Math.max(0, Math.min(1, k)) * 5, f = Math.floor(s);
+      d.data[(y * w + x) * 4 + 3] = Math.min(5, f + (s - f > (B[y % 4 * 4 + x % 4] + .5) / 16 ? 1 : 0)) * 51;
+    }
+    q.putImageData(d, 0, 0);
+    g.drawImage(canvas, 0, 0); g.globalCompositeOperation = "multiply"; g.fillStyle = "#8570cc"; g.fillRect(0, 0, W, h); g.globalCompositeOperation = "source-over"; g.fillStyle = "rgba(48,36,104,.32)"; g.fillRect(0, 0, W, h);
+    g.globalCompositeOperation = "destination-in"; g.drawImage(canvas, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(m, 0, 0, w * c, n * c);
+    canvas.getContext("2d").drawImage(t, 0, 0);
   };
   P.scatter = function (names, many, room, where) {
     for (var k = 0, tries = 0; k < many && tries < many * 14; tries++) {
@@ -125,6 +143,7 @@
     if (this.hole) g.clearRect(0, this.hole[0], this.W, this.hole[1] - this.hole[0]);
     g.restore();
     this.stand.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (o) { var s = TH_[o[3]]; if (o[5]) shade(g, o[1], o[2], s[2] * .5 * o[5], Math.min(9, s[2] * .13) + 2); stamp(g, o[3], o[1], o[2], o[4], o[6]); });
+    if (this.night) this.dusk(canvas);
   };
 
   /* --- what each page looks like --- */
@@ -137,7 +156,7 @@
   }
   var PLANS = {
     home: function (p, z) {
-      var W = p.W, H = p.H, mid = W / 2, f = z.forest, b = z.village, i = z.island, c = z.cliff, h = z.field, s = z.shore, r = p.r, wide = W > 330;
+      var W = p.W, H = p.H, mid = W / 2, y0 = z.top, f = z.forest, b = z.village, i = z.island, c = z.cliff, h = z.field, s = z.shore, r = p.r, wide = W > 330;
       var ry = b[0] + (b[1] - b[0]) * .66, road = function (x) { return ry + Math.sin(x / 74 + .6) * 9; }; p.roadY = road;
       var pts = []; for (var x = -40; x <= W + 40; x += 20) pts.push([x, road(x)]);
       p.line("path", pts, 19); p.line("path", [[mid, z.top + 6], [mid - 6, f[0] + 60], [mid + 4, b[0]], [mid, road(mid)]], 13);
@@ -163,6 +182,9 @@
       [["well", .30, 46], ["cart", .60, 34], ["sign", .53, 26], ["hay", .08, 38], ["hay_small", .13, 42], ["scarecrow", .76, 44], ["lampost", .42, 28], ["logs_big", .92, 34], ["fence", .68, 48], ["fence", .73, 48], ["laundry", .20, 44], ["woodpile", .84, 40], ["stump", .97, 40]].forEach(function (o) { if ((wide || /well|cart|hay$|sign/.test(o[0])) && p.maybe(o[0], o[1] * W, road(o[1] * W) + o[2])) p.front.push([o[0], o[1] * W, road(o[1] * W) + o[2]]); });
       /* trees: thick beside the film, thin beside the island, none below the cliff */
       var near = around(p, 26);
+      /* how high the trees may stand before the start picture: low in the middle, where the traveler is */
+      p.sky = function (x) { var a = Math.min(1, Math.max(0, Math.abs(x - mid) - 34) / Math.max(120, mid - 34)); return y0 - 10 - 92 * a * a * (3 - 2 * a) - noise(x, 11, 34) * 9; };
+      p.night = [z.top - 8, Math.min(z.top + 170, f[0] + 90)];
       p.forest(function (x, y) {
         if (y < z.top + 8) return false;
         if (y > c[0] + 30) return true;
@@ -171,6 +193,8 @@
         if (Math.abs(x - gap) < 40 && y > i[0]) return true;
         return near(x, y);
       }, [z.top - 6, c[0] + 20]);
+      /* a dark row of pines at the back */
+      for (x = -6; x < W + 16; x += 8 + r() * 7) { var room = z.top + 8 - p.sky(x), pine = ["pine_1", "pine_2", "pine_3", "pine_4", "pine_5", "pine_s1", "pine_s2", "pine_s3"].filter(function (q) { return TH_[q][3] <= room; }); if (pine.length) p.stand.push([z.top + 4, x, z.top + 6 + r() * 4, pine[Math.floor(r() * pine.length)], r() < .5 ? 1 : 0, 0, 4]); }
       for (x = 4; x < W + 20; x += 15 + r() * 12) p.stand.push([z.top + 9, x, z.top + 9 + r() * 6, ["bush_1", "bush_2", "bush_3", "rock_small", "lilac_1", "bush_1", "bush_3", "blocks_b"][Math.floor(r() * 8)], r() < .5 ? 1 : 0, 0, Math.abs(x - mid) < 40 ? 0 : Math.floor(r() * 3)]);
       for (k = 0; k < 7; k++) p.maybe(["lilac_1", "bush_2", "rock_a", "lilac_3", "rock_small", "bush_1", "rock_d"][k], (k + .5 + r() * .5) / 7 * W, c[0] + 18 + r() * 14);
       for (k = 0; k < 16; k++) { x = r() * W; p.flat(r() < .5 ? "reeds_1" : "reeds_2", x, bank + 4 + noise(x, 90, 60) * 10); }
@@ -212,7 +236,7 @@
   World.canvas = canvas;
   function build() {
     var kind = document.body.dataset.world, plan = PLANS[kind]; if (!plan || !World.ready) return;
-    var start = document.querySelector("[data-zone]"), foot = document.querySelector(".foot"), art = document.querySelector(".hero-art"), over = art ? 200 : 0, top = (art ? art.getBoundingClientRect().bottom : start.getBoundingClientRect().top) + scrollY - over;
+    var start = document.querySelector("[data-zone]"), foot = document.querySelector(".foot"), art = document.querySelector(".hero-art"), over = art ? 280 : 0, top = (art ? art.getBoundingClientRect().bottom : start.getBoundingClientRect().top) + scrollY - over;
     var showFoot = foot && getComputedStyle(foot).display !== "none", end = showFoot ? foot.getBoundingClientRect().bottom + scrollY : start.getBoundingClientRect().bottom + scrollY;
     var width = root.clientWidth, W = Math.ceil(width / Z), H = Math.ceil((end - top) / Z), z = { top: over / Z }, solid = [];
     document.querySelectorAll("[data-zone]").forEach(function (e) { var b = e.getBoundingClientRect(); z[e.dataset.zone] = [(b.top + scrollY - top) / Z, (b.bottom + scrollY - top) / Z]; });

@@ -176,7 +176,7 @@ kbd { display: inline-block; font: 400 1.25rem/1 "Jersey", monospace; min-width:
 /* --- the game --- */
 .play { padding: 26px var(--side) 200px; max-width: 1920px; margin: auto; }
 .stage { margin: 0 auto; aspect-ratio: 16 / 9; background: #181524; } .stage > * { overflow: hidden; }
-.stage canvas#game { width: 100%; height: 100%; display: block; outline: none; opacity: 0; } .stage.on canvas#game { opacity: 1; }
+.stage canvas#game { width: 100%; height: 100%; display: block; outline: none; opacity: 0; } .stage.on canvas#game { opacity: 1; } .stage.on { z-index: 5; }
 .stage.full { box-shadow: none; width: 100vw !important; height: 100vh !important; aspect-ratio: auto; }
 .cover { position: absolute; inset: 0; background: url(../assets/hero/poster_night.png) center / cover; image-rendering: pixelated; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: clamp(14px, 4%, 46px); color: #f3edf8; }
 .cover .logo { width: min(58%, calc(176px * 4)); }
@@ -218,3 +218,12 @@ kbd { display: inline-block; font: 400 1.25rem/1 "Jersey", monospace; min-width:
   .to-list { display: inline-block; margin-bottom: 16px; } .facts > div { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* --- the Discord page --- */
+.community .roll { text-align: center; }
+.community .round { width: min(256px, 60vw); height: auto; border-radius: 50%; image-rendering: pixelated; margin: 0 auto .6em; display: block; }
+.community .roll > p { margin-inline: auto; }
+.community .buttons { justify-content: center; margin-block: 1.2em .8em; }
+.community .asks { text-align: left; max-width: 34em; margin: 0 auto; padding-left: 1.2em; }
+.community .asks li { margin-block: .5em; }
+@media (max-width: 480px) { .pages { gap: 5px; } .pages a { font-size: 1rem; padding-left: .1em; padding-right: .1em; flex: 1 1 auto; } :root:lang(ru) .pages a { font-size: .86rem; } }

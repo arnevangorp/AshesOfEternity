@@ -10,5 +10,7 @@ for f in os.listdir(W):
 s={f:os.path.getsize(os.path.join(W,f)) for f in('index.pck','index.wasm')}
 open(os.path.join(W,'index.wasm.packed'),'wb').write(gzip.compress(open(os.path.join(W,'index.wasm'),'rb').read(),9,mtime=0)); os.remove(os.path.join(W,'index.wasm'))
 open(os.path.join(W,'info.js'),'w').write('// Made by Tools/website/build_release.py: sizes for the loading bar\nwindow.GAME_INFO = '+json.dumps(dict(files=s))+';\n')
+big=[f for f in os.listdir(W) if os.path.getsize(os.path.join(W,f))>25*1048576]
+if big: print('TOO BIG for Cloudflare Pages (25 MiB for one file):',big)
 print({f:round(os.path.getsize(os.path.join(W,f))/1048576,1) for f in sorted(os.listdir(W))})
 if 'windows' in sys.argv: os.makedirs(os.path.join(G,'..','Builds','Release'),exist_ok=True); run('--export-release','Island 1 (Windows)',os.path.join(G,'..','Builds','Release','AshesOfEternity.exe')); print(os.listdir(os.path.join(G,'..','Builds','Release')))

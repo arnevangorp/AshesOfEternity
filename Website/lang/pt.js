@@ -8,6 +8,9 @@ window.LANG.pt = {
     m_arne: "Ideia, história, direção e desenhos conceptuais. Ele decide o que está bom e joga tudo sozinho.", m_claude: "Programação, pixel art, níveis, música, sons, traduções e este site.", m_claude_note: "Claude é uma IA criada pela Anthropic. O Arne pedia, o Claude construía, e o Arne devolvia até ficar bem.",
     m_games: "Jogos com que aprendeu", m_hld: "As cores suaves, os píxeis grandes e nenhum contorno preto.", m_elden: "A cena de abertura, contada com imagens e poucas palavras.", m_poke: "Casas onde se pode entrar.", m_games_note: "Nada foi retirado destes jogos, e os seus criadores não têm ligação a este. Os nomes pertencem aos seus donos.",
     m_tools: "Feito com", m_godot: "O motor em que o jogo corre.", m_python: "As ferramentas que desenharam as imagens e escreveram a música.", m_fonts: "Letras", m_ofl: "As quatro são de uso livre sob a Open Font License. Na Jersey 15, o K foi redesenhado.", m_last: "E obrigado por jogares.",
+    // the Discord page
+    d_title: "Obrigado por jogares a beta", d_text: "A primeira ilha está pronta, e vêm aí mais quatro. No Discord és o primeiro a saber quando há algo novo, e podes dizer o que achas do jogo.", d_join: "Entrar no Discord", d_help: "O que mais ajuda", d_1: "Onde ficaste preso, ou o que não conseguiste encontrar.", d_2: "Que combate foi difícil de mais, ou fácil de mais.", d_3: "Erros: o que aconteceu, onde estavas e que navegador usas. Uma imagem ajuda.", d_note: "O Discord é outro site. Precisas lá de uma conta gratuita.", t_discord: "Discord: Ashes of Eternity",
+
     skip: "Ir para o conteúdo", home: "Início", codex: "Códice", play: "Jogar", language: "Idioma", menu: "Menu",
     t_home: "Ashes of Eternity: um mundo onde ninguém pode morrer", t_codex: "Códice: Ashes of Eternity", t_play: "Jogar Ashes of Eternity",
     h_line: "Há mil anos que ninguém morre. Não é o presente que as pessoas esperavam.",
@@ -29,7 +32,7 @@ window.LANG.pt = {
     c_title: "Controlos", c_move: "Andar", c_run: "Correr", c_strike: "Golpear", c_skill: "Poder", c_red: "Poção vermelha", c_blue: "Poção azul", c_talk: "Falar, abrir, apanhar", c_bag: "Armas e roupa", c_map: "Mapa", c_menu: "Menu",
     c_or: "ou", c_left: "botão esquerdo do rato", c_right: "botão direito do rato", c_note: "Num teclado AZERTY anda-se com ZQSD. Um comando também funciona.",
     n_title: "Quatro ilhas ainda estão debaixo das nuvens", n_text: "Esta é uma versão inicial. A primeira ilha está pronta. As outras quatro chegam mais tarde, uma a uma.",
-    f_version: "Ashes of Eternity, versão inicial 0.18",
+    f_version: "Ashes of Eternity, beta 0.19",
     x_title: "Códice do Domínio da Presa de Ferro", x_search: "Procura uma arma, uma pessoa, um lugar", x_groups: "Grupos", x_back: "Voltar à lista",
     x_all: "Tudo", x_weapon: "Armas", x_armor: "Roupa", x_boss: "Chefes", x_enemy: "Inimigos", x_person: "Pessoas", x_place: "Lugares", x_lore: "O mundo",
     x_count: "{n} entradas", x_none: "Nada encontrado para “{q}”. Tenta uma palavra mais curta ou outro grupo.",

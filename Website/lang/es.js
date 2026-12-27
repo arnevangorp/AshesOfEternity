@@ -8,6 +8,9 @@ window.LANG.es = {
     m_arne: "Idea, historia, dirección y dibujos conceptuales. Él decide qué está bien y lo juega todo en persona.", m_claude: "Programación, pixel art, niveles, música, sonidos, traducciones y esta web.", m_claude_note: "Claude es una IA creada por Anthropic. Arne pedía, Claude construía, y Arne lo devolvía hasta que quedaba bien.",
     m_games: "Juegos de los que aprendió", m_hld: "Los colores suaves, los píxeles grandes y nada de contornos negros.", m_elden: "La escena inicial, contada con imágenes y pocas palabras.", m_poke: "Casas en las que puedes entrar.", m_games_note: "No se ha tomado nada de estos juegos, y sus creadores no tienen relación con este. Los nombres pertenecen a sus dueños.",
     m_tools: "Hecho con", m_godot: "El motor con el que funciona el juego.", m_python: "Las herramientas que dibujaron las imágenes y escribieron la música.", m_fonts: "Tipografías", m_ofl: "Las cuatro son de uso libre con la Open Font License. En Jersey 15 se ha redibujado la K.", m_last: "Y gracias por jugar.",
+    // the Discord page
+    d_title: "Gracias por jugar a la beta", d_text: "La primera isla está terminada, y vendrán cuatro más. En el Discord te enteras antes que nadie cuando hay algo nuevo, y puedes decir qué te parece el juego.", d_join: "Únete al Discord", d_help: "Lo que más ayuda", d_1: "Dónde te atascaste, o qué no pudiste encontrar.", d_2: "Qué combate fue demasiado difícil, o demasiado fácil.", d_3: "Errores: qué pasó, dónde estabas y qué navegador usas. Una imagen ayuda.", d_note: "Discord es otro sitio web. Necesitas una cuenta gratuita.", t_discord: "Discord: Ashes of Eternity",
+
     skip: "Ir al contenido", home: "Inicio", codex: "Códice", play: "Jugar", language: "Idioma", menu: "Menú",
     t_home: "Ashes of Eternity: un mundo donde nadie puede morir", t_codex: "Códice: Ashes of Eternity", t_play: "Jugar a Ashes of Eternity",
     h_line: "Hace mil años que no muere nadie. No es el regalo que la gente esperaba.",
@@ -29,7 +32,7 @@ window.LANG.es = {
     c_title: "Controles", c_move: "Andar", c_run: "Correr", c_strike: "Golpear", c_skill: "Poder", c_red: "Poción roja", c_blue: "Poción azul", c_talk: "Hablar, abrir, coger", c_bag: "Armas y ropa", c_map: "Mapa", c_menu: "Menú",
     c_or: "o", c_left: "botón izquierdo del ratón", c_right: "botón derecho del ratón", c_note: "En un teclado AZERTY se anda con ZQSD. También funciona un mando.",
     n_title: "Cuatro islas siguen bajo las nubes", n_text: "Esta es una versión temprana. La primera isla está terminada. Las otras cuatro llegarán más adelante, una a una.",
-    f_version: "Ashes of Eternity, versión temprana 0.18",
+    f_version: "Ashes of Eternity, beta 0.19",
     x_title: "Códice del Dominio de Colmillo de Hierro", x_search: "Busca un arma, una persona, un lugar", x_groups: "Grupos", x_back: "Volver a la lista",
     x_all: "Todo", x_weapon: "Armas", x_armor: "Ropa", x_boss: "Jefes", x_enemy: "Enemigos", x_person: "Gente", x_place: "Lugares", x_lore: "El mundo",
     x_count: "{n} entradas", x_none: "No hay nada para «{q}». Prueba con una palabra más corta o con otro grupo.",
