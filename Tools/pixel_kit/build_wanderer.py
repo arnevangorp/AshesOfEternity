@@ -1,7 +1,8 @@
 """The garb of the old wanderer (mission 1 after King Gorath), after the fourth figure of the owner's character sheet: dark coat, blue mantle over one shoulder,
 clasp, pale sleeves, blue cloth from the belt and the long bone key. Painted on every picture of the traveler; mantle and cloth swing. Reads player, writes player_wanderer."""
 from build_ashcloak import *; from scipy import ndimage as ndi
-D_=f'{G}/player_wanderer'
+NOKEY=bool(os.environ.get('NOKEY'))              # after the key flew into the lava (secret quest): the same garb without it
+D_=f'{G}/player_wanderer'+('_nokey' if NOKEY else '')
 BL=C('4c4a69','69688b','8685aa','a3a3c3','c3c1da'); CO=C('29223a','3a3148','4f445c','675a72','827489'); BN=C('86747c','b7a49e','dccabb','f4e9da'); PL=C('8f86a4','bab0c8','dcd4e2'); LE=C('3f3040','5e4a54','7c646a')
 def frame(a,view,cl,first,vx,down,ph,sway):
     h,w=a.shape[:2]; o=a.copy(); on=a[...,3]>0; Y,X=np.mgrid[0:h,0:w]; rgb=a[...,:3].astype(float); l=(rgb*[.3,.59,.11]).sum(-1); r,g,b=rgb[...,0],rgb[...,1],rgb[...,2]
@@ -39,7 +40,7 @@ def frame(a,view,cl,first,vx,down,ph,sway):
         else:
             c=bx-d*.6; sk=M([(c-5,by-1),(c+5,by-1),(c+5.4+s1,by+13),(c+2.4+s1,by+17),(c-.6+s1,by+14),(c-3.4+s1,by+17.6),(c-6+s1,by+13)]); ink(z,sk,BL[2]); fold=(X-int(c)+(Y-int(by))//5+30)%4; ink(z,sk&(fold==0),BL[1]); ink(z,sk&(fold==2),BL[3]); ink(z,sk&((X-c)*d<-2.4),CO[1]); ink(z,sk&~np.roll(sk,-1,0),BL[4])
         bl=(np.abs(Y-by)<1.1)&(z[...,3]>0)&(np.abs(X-bx)<(5.4 if side else 7.4)); ink(z,bl,LE[1]); ink(z,bl&(Y<by),LE[2]); kx=bx+(d*3.2 if side else -.4); (view!='up') and ink(z,em(w,h,kx,by,1.4,1.2),BN[2])
-        if view!='up':       # the key on the belt
+        if view!='up' and not NOKEY:       # the key on the belt
             kx=bx+(d*1.4 if side else -3.4)+sway*.4; ink(z,lm(w,h,[(kx,by+3.4),(kx+sway*.3,by+13)],1.2,None,False),BN[2]); ink(z,em(w,h,kx+.1,by+2.4,1.9,1.9)&~em(w,h,kx+.1,by+2.4,.8,.8),BN[1]); ink(z,lm(w,h,[(kx,by+11),(kx+1.6,by+11)],1.,None,False),BN[1]); ink(z,lm(w,h,[(kx,by+13),(kx+1.6,by+13)],1.,None,False),BN[3])
     # hands and bracers come out over the cloth
     hs=skin&(Y>top+17); near=ndi.binary_dilation(hs,np.ones((3,3)),2)&on&~hs&(Y<(np.where(hs)[0].max() if hs.any() else 0)-1)&(~hz); 
@@ -55,16 +56,17 @@ def frame(a,view,cl,first,vx,down,ph,sway):
     if view!='up':
         kx=cx+(d*3.6 if side else 5.2); ink(z,lm(w,h,[(kx+.2,ny+2),(kx+.2,ny+8.4)],1.7,None,False),BN[1]); ink(z,lm(w,h,[(kx-.4,ny+2),(kx-.4,ny+8)],1.,None,False),BN[3]); ink(z,em(w,h,kx,ny+.4,2.5,2.5),BN[2]); ink(z,em(w,h,kx,ny+.4,1.1,1.1),LE[0]); ink(z,em(w,h,kx-1,ny-1,.8,.8),BN[3])
     hd=on&(Y<ny-1)&(np.abs(X-hx)<11)&(hz|skin); z[hd]=a[hd]; return z
+import lean_kit
 SHEET=os.environ.get('SHEET','player')        # free = the pictures without arms
 if __name__=='__main__':
     from scipy import ndimage as ndi
-    a=np.array(Image.open(f'{S_}/{SHEET}.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,cast=1.8,hurt=2.5,down=0.)
+    a=np.array(Image.open(f'{S_}/{SHEET}.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); a=lean_kit.straight(a,j); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,heavy=1.7,light=1.5,cast=1.8,hurt=2.5,down=0.)
     for r,n in enumerate(j['anchors']):
         mv,v=n.rsplit('_',1); cnt=len(j['anchors'][n]); cl=Cloth(5,6,np.array([6.,6.6,5.4,6.2,5.])); loop=mv in('idle','walk','run')
         for i in range(cnt*(4 if loop else 1)+(0 if loop else 6)):
             f=i%cnt if loop else max(0,i-6); sw=dict(idle=.4,walk=1.2,run=2.).get(mv,.8)*math.sin(2*math.pi*f/cnt)-(VX[mv]*.8*(1 if v=='right' else -1) if v in('right','left') else 0)
             o[r*h:r*h+h,f*w:f*w+w]=frame(a[r*h:r*h+h,f*w:f*w+w],v,cl,i==0,VX[mv]+(.5*math.sin(i*1.6) if mv!='down' else 0),mv=='down',i,sw)
-    os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/{SHEET}.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/{SHEET}_frames.tres','w').write(open(f'{S_}/{SHEET}_frames.tres').read().replace('characters/player/','characters/player_wanderer/'))
+    o=lean_kit.bend(o,j); os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/{SHEET}.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/{SHEET}_frames.tres','w').write(open(f'{S_}/{SHEET}_frames.tres').read().replace('characters/player/',f'characters/{os.path.basename(D_)}/'))
     if os.path.isdir('/tmp/wd'):
         N=list(j['anchors']); W_=[('idle_down',0),('walk_down',2),('walk_down',5),('idle_right',0),('walk_right',1),('walk_right',4),('idle_up',0),('walk_up',2),('idle_left',0),('walk_left',2),('run_right',1),('run_right',5),('run_left',2),('run_down',2),('run_up',3),('attack_down',2),('attack_right',1),('cast_down',1),('hurt_down',0),('down_down',2),('down_right',2),('attack_up',1),('cast_right',1),('attack_left',2)]
         q=cv(w*8,h*3); q[:]=(84,82,110,255); [over(q,o[N.index(n)*h:N.index(n)*h+h,f*w:f*w+w],i%8*w,i//8*h) for i,(n,f) in enumerate(W_)]; Image.fromarray(q[...,:3]).resize((w*8*4,h*3*4),0).save('/tmp/wd/wand.png')

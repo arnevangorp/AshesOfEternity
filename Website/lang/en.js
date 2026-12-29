@@ -11,13 +11,13 @@ window.LANG.en = {
     m_games: "Games it learned from", m_hld: "The soft colours, the big pixels and no black outlines.", m_elden: "The opening scene, told with pictures and few words.", m_poke: "Houses you can walk into.", m_games_note: "Nothing was taken from these games, and their makers have nothing to do with this one. The names belong to their owners.",
     m_tools: "Made with", m_godot: "The engine the game runs on.", m_python: "The tools that drew the pictures and wrote the music.", m_fonts: "Letters", m_ofl: "All four are free to use under the Open Font License. In Jersey 15 the K was redrawn.", m_last: "And thank you for playing.",
     // the Discord page
-    d_title: "Thank you for playing the beta", d_text: "The first island is finished, and four more will follow. On the Discord you hear it first when something new is ready, and you can say what you think of the game.", d_join: "Join the Discord", d_help: "What helps most", d_1: "Where you got stuck, or what you could not find.", d_2: "Which fight was too hard, or too easy.", d_3: "Mistakes: what happened, where you were and which browser you use. A picture helps.", d_note: "Discord is another website. You need a free account there.", t_discord: "Discord: Ashes of Eternity",
+    d_title: "Thank you for playing the beta", d_text: "The beta stops at the first boss, but the road is much longer. On the Discord you hear it first when something new is ready, and you can say what you think of the game.", d_join: "Join the Discord", d_help: "What helps most", d_1: "Where you got stuck, or what you could not find.", d_2: "Which fight was too hard, or too easy.", d_3: "Mistakes: what happened, where you were and which browser you use. A picture helps.", d_note: "Discord is another website. You need a free account there.", t_discord: "Discord: Ashes of Eternity",
 
     skip: "Skip to the content", home: "Home", codex: "Codex", play: "Play", language: "Language", menu: "Menu",
     t_home: "Ashes of Eternity: a world where nobody can die", t_codex: "Codex: Ashes of Eternity", t_play: "Play Ashes of Eternity",
 
     h_line: "Nobody has died for a thousand years. It is not the gift people hoped for.",
-    h_play: "Play in your browser", h_codex: "Open the codex", h_free: "Free, with nothing to install. The first island of five is ready.",
+    h_play: "Play the beta", h_codex: "Open the codex", h_free: "Free, in your browser, with nothing to install. The beta is the first level, up to the first boss.",
 
     s_title: "How the world lost its end", s_next: "Next", s_back: "Back",
     s_1: "Long ago, Death walked beside every living soul. A quiet guide, waiting at the end of the road.",
@@ -37,11 +37,11 @@ window.LANG.en = {
 
     p_shot: "The Green Stone Greatsword at work in the Horned Fortress.",
 
-    c_title: "Controls", c_move: "Walk", c_run: "Run", c_strike: "Strike", c_skill: "Skill", c_red: "Red potion", c_blue: "Blue potion", c_talk: "Talk, open, take", c_bag: "Weapons and clothes", c_map: "Map", c_menu: "Menu",
+    c_title: "Controls", c_move: "Walk", c_run: "Run", c_strike: "Strike, hold it for a heavy blow", c_skill: "Skill", c_red: "Red potion", c_blue: "Blue potion", c_talk: "Talk, open, take", c_bag: "Weapons and clothes", c_map: "Map", c_menu: "Menu",
     c_or: "or", c_left: "left mouse button", c_right: "right mouse button", c_note: "On an AZERTY keyboard you walk with ZQSD. A gamepad works too.",
 
-    n_title: "Four islands are still under the clouds", n_text: "This is an early version. The first island is finished. The other four come later, one by one.",
-    f_version: "Ashes of Eternity, beta 0.19",
+    n_title: "Four islands are still under the clouds", n_text: "This is a beta. You play the first level of the first island, up to the first boss. The rest of the road comes later.",
+    f_version: "Ashes of Eternity, beta 0.22",
 
     x_title: "Codex of the Ironfang Dominion", x_search: "Search a weapon, a person, a place", x_groups: "Groups", x_back: "Back to the list",
     x_all: "Everything", x_weapon: "Weapons", x_armor: "Clothes", x_boss: "Bosses", x_enemy: "Enemies", x_person: "People", x_place: "Places", x_lore: "The world",
@@ -51,9 +51,9 @@ window.LANG.en = {
     k_twice: "Every swing strikes twice", k_heavy: "Breaks a guard", k_quake: "Shakes the ground around it", k_spikes: "Stone spikes, 15 mana", k_vines: "Vines from the ground, 30 mana", k_shoot: "Shoots arrows",
     x_drag: "Drag the map to look around", x_in: "Closer", x_out: "Further away", x_people: "Who you meet here", x_things: "What you find here",
 
-    g_start: "Start the game", g_loading: "Loading the game", g_waking: "Waking up the world", g_full: "Full screen",
+    g_start: "Start the beta", g_win: "Download the beta for Windows", g_loading: "Loading the game", g_waking: "Waking up the world", g_full: "Full screen",
     g_save: "Your progress is saved in this browser. If you clear your browser data, it is gone.", g_lang: "The game itself is in English for now.", g_device: "You need a keyboard or a gamepad. It does not work on a phone yet.", g_esc: "In full screen, P opens the menu. Hold Esc to leave full screen.",
-    g_tip1: "Ogres pull back before they strike. That is your moment to step aside.", g_tip2: "Lure a Brute into a wall. The wall does the work for you.", g_tip3: "A Palace Ogre blocks from the front. Heavy weapons break his guard.", g_tip4: "Look behind the things everybody looks at.", g_tip5: "Little blue flames are trying to tell you something.",
+    g_tip1: "Ogres pull back before they strike. That is your moment to step aside.", g_tip2: "Lure a Brute into a wall. The wall does the work for you.", g_tip3: "Hold the strike button to gather strength. The blow is much heavier.", g_tip4: "Look behind the things everybody looks at.", g_tip5: "The map takes you back to every place you know.",
     e_file: "The game cannot start from a folder on your computer. Put the site online, or open it with start-local.bat.", e_webgl: "This browser cannot show the game, because it needs WebGL 2. Try a newer browser, or turn on hardware acceleration in the settings.", e_load: "The game did not load. Check your connection and load this page again.",
     e_404: "This road does not lead anywhere", e_404_text: "The page you are looking for is not here.", e_404_link: "Go to the home page"
   },

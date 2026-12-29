@@ -23,7 +23,20 @@ func _ready() -> void:
 	move_child(center, 1)
 	_panel = UiKit.panel()
 	_panel.custom_minimum_size = Vector2(200, 0)
-	center.add_child(_panel)
+	_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	# menu and quest list stand in one row, so they can never lie on top of each other
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	center.add_child(row)
+	_quest_panel = UiKit.panel()
+	_quest_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_quest_panel.hide()
+	row.add_child(_quest_panel)
+	_quests = UiKit.label("", UiKit.BODY, 16, Color("e8d9c4"))
+	_quests.custom_minimum_size = Vector2(210, 0)
+	_quests.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_quest_panel.add_child(_quests)
+	row.add_child(_panel)
 	_list = VBoxContainer.new()
 	_panel.add_child(_list)
 	var t := UiKit.label("Paused", UiKit.HEADING, 18, UiKit.ACCENT)
@@ -56,6 +69,8 @@ func set_note(text: String) -> void:
 		return
 	var l := UiKit.label(text, UiKit.BODY, 16)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(240, 0)      # a long goal goes to the next line, the menu keeps its width
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_note = l
 	_list.add_child(l)
 	_list.move_child(l, 1)
@@ -64,11 +79,23 @@ func set_note(text: String) -> void:
 func _back() -> void:
 	_controls.hide()
 	_panel.show()
+	_quest_panel.visible = _quests.text != "" and get_tree().current_scene is Level
 	_first.grab_focus()
+
+
+## The long quests: who a letter is for, and what comes next. Beside the menu, wherever you are.
+var _quests: Label
+var _quest_panel: PanelContainer
+
+
+func _show_quests() -> void:
+	var text := "" if Game.is_beta() else "\n\n".join([LettersQuest.note(), HouseQuest.note()].filter(func(t: String) -> bool: return t != ""))
+	_quests.text = text
 
 
 func open() -> void:
 	show()
+	_show_quests()
 	get_tree().paused = true
 	_back()
 
@@ -80,6 +107,7 @@ func close() -> void:
 
 func _pressed(id: String) -> void:
 	Audio.play("ui_select")
+	_quest_panel.hide()
 	if id == "settings":
 		_panel.hide()
 		settings_panel.open()

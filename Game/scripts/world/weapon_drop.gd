@@ -6,7 +6,7 @@ signal taken
 
 const GLOW := preload("res://assets/effects/fx_glow.png")
 ## Weapons that stand on their shaft, the head up.
-const UPRIGHT := ["scythe", "halberd"]
+const UPRIGHT := ["scythe", "halberd", "staff_shadows", "post_stamp", "last_lantern"]
 
 var weapon_id := ""
 var reach := 46.0

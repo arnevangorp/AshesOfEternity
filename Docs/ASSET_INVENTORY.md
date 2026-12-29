@@ -76,7 +76,7 @@ All in `Game/assets/weapons`.
 | `Weapons/Ogre/2f0421b6` | Battle axe, two hand axes, mace, stone maul | done, ogre chapter |
 | `Weapons/6f218e98` | Scythe | done |
 | `Weapons/Volcano/5b137910` | Fire gauntlet | done, volcano chapter, test room only for now |
-| `Weapons/Volcano/1a3fc382` | Chain sickle, quarterstaff, shield, steel gauntlets | art only |
+| `Weapons/Volcano/1a3fc382` | Chain sickle, quarterstaff, shield, steel gauntlets | chain sickle and steel gauntlets in the game (0.23.0), the others art only |
 | `Weapons/Volcano/1a3fc382` | Knight sword | art only for the player, used by Paladin Recruit |
 | `Weapons/42c6b9bc` | Fire, water, wind and shadow swords | art only |
 | `Weapons/42c6b9bc` | Green stone sword of the element set | done as Mossblade, ogre chapter |
@@ -102,7 +102,7 @@ All in `Game/assets/weapons`.
 | `level_9_palace_inside.png` | Reference for level 4, place 2, the inside of the palace (sent by the owner in the seventh session) | layout only. All pictures in `environment/palace` and `environment/front` are drawn by `Tools/pixel_kit`. For the outside he sent `level_8_fortress.png` again |
 | `level_3_keep.png` | Reference for the Warden's Keep (sent by the owner in the sixth session) | layout only. All pictures in `environment/keep` are drawn by `Tools/pixel_kit`. The boss is made from the Palace Ogre with fur, beard and horns drawn over it (`build_warden.py`) |
 | `Ogre/ca144f9c` | Ironfang Dominion chapter map | example only, island 1 on `maps/world.png` is drawn by code |
-| `Volacno/647489cf` | Ashen Furnace chapter map | example for the island; levels to do |
+| `Volacno/647489cf` | Ashen Furnace chapter map | example for the island; level 1 in the game (0.23.0) |
 | `Undead/08f79c62` | Hollow Crossing chapter map | example for the island; levels to do |
 | `Eternal/a6836c53` | Gilded Expanse chapter map | chapter to do |
 | `Reborn of death/2de4f78b` | Purple gothic chapter map, probably Veil of Shadows | chapter to do |
@@ -126,3 +126,16 @@ For every outfit `free.png`, `free_frames.tres`, `arm.png`, once `characters/pla
 
 ## The vision (0.17.0)
 `characters/player_cosmic/*` (`Tools/pixel_kit/build_cosmic.py`), `weapons/star_asleep.png` (`build_mission_art.py`): done. Used again from the last boss: `environment/void/asleep`, `base`, `sky`, `rock*`, `clouds*`, `fall`, `films/d4_*`, `audio/wind.ogg`.
+
+Secret quest (0.25.0): `characters/enemies/sylval`, `characters/player_ashhelm`, `characters/player_wanderer_nokey`, `characters/npcs/npc_oldwanderer(_sit)`, `weapons/molten_greatsword.png` and `weapons/sword_of_death.png` (both from the owner's pictures of 28 December), `effects/fx_lava_stream.png`, `effects/lava_icon.png`, `environment/ashcave/*`, `environment/ash/helmtree.png`, `ash_helm.png`, `audio/music_sylval.ogg`.
+Volcano level 2 (0.26.0): `characters/enemies/magma_lord` (after the owner's Magma Knight), `environment/ashruin`, `ashhall`, `ashrun`, `ashslope`, `effects/fx_ringflame`, `fx_fire_feather`, `fx_roof_rock`, `films/e1_*` to `e3_*`, `weapons/fire_gauntlet`, `fire_fist` (recoloured Steel Gauntlets), `audio/music_magma`, `music_escape`, `music_azrael`.
+Volcano level 4 (0.28.0): `characters/enemies/volcano_king` (after `ConceptArt/Volcano_king.png`), `environment/ashstairs` (after `Volcano_level8_stairs.png`), `environment/kingcastle` (after `Volcano_level9_castle_inside.png`), `environment/coldcave`, `weapons/water_axe.png` (after `Water_sword.png`), `effects/fx_lava_fist.png`, `fx_water_stream.png`, `water_icon.png`, `films/k_*`, `films/s1_*` to `s6_*` (the boat, 0.28.1), `audio/music_volcano.ogg`, `music_castle.ogg`.
+
+Volcano level 3 (0.27.0): `characters/enemies/azrael_fallen` (owner's drawing `Undead/23ff486c`), `characters/player_blackcloak` (after `ConceptArt/Cloak_of_death.png`), `characters/npcs/npc_berta`, `npc_anselm`, `npc_tam`, `npc_lina`, `npc_imps` (recoloured villagers), `environment/ashpeace`, `environment/ashstill`.
+
+Undead island level 1 (0.29.0): `characters/enemies/vorath` (after `ConceptArt/Undead_star_boss.png`), `characters/enemies/one_before`, `hollow_wisp`, `hollow_ghoul`, `hollow_guard`, `hollow_caller`, `hollow_sentinel`, `characters/npcs/npc_you_*`, `environment/hollow`, `hollowroad`, `hollow_home` (after `Undead_level1_shore_and_road.png`), `environment/hollowstar`, `films/fs_*`, `audio/music_hollow`, `music_mirror`, `music_star`.
+
+Easter egg mission (0.30.0): `characters/enemies/unclaimed` (pieces of `ConceptArt/Undead/23ff486c...png` and `35ab841a...png`; boat, lantern, bandages and faces are drawn), `characters/npcs/npc_orla`, `npc_knots`, `environment/landing`, `effects/fx_pool_arm`, `fx_small_hand`, `fx_shadow_folk`, `fx_dead_boats`, `fx_sleepers`, `shadow_icon`, `weapons/staff_shadows` (after the quarterstaff), `audio/music_orla`, `music_unclaimed`.
+Long quests (0.31.0): `characters/enemies/reader` (from `ConceptArt/Ogre/6bf34e25...png`), `characters/enemies/last_shadow` (since 0.32.0 from `ConceptArt/Main character/73203f24...png` figure 6, `Undead/23ff486c...png`, `Volacno/8e301a86...png` and `Weapons/6f218e98...png`), the shadow of the visitor `environment/quests/visitor.png` (from `ConceptArt/final/a76bb326...png`), `environment/stay`, `environment/quests`, `weapons/post_stamp`, `weapons/last_lantern`, `effects/fx_wax_seal`, `fx_letters`, `fx_lilies`, `seal_icon`, `lily_icon`, people `npc_gardener`, `npc_old_death`, `npc_night_a` to `d`, `npc_tomas`, music `music_garden`, `music_reader`, `music_shadow`. All made by the tools in `Tools`.
+
+Clothes of the Old Death (0.32.1): `characters/player_olddeath`, `environment/quests/old_clothes.png`, `old_boots.png`, from `build_olddeath_clothes.py`.

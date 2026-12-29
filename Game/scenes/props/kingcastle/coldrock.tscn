@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/ash/cold_rock.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/cold_cave.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/kingcastle/coldrock.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(190, 72)
+
+[node name="ColdRock" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+room = ExtResource("2")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+position = Vector2(0, 14)
+offset = Vector2(0, -36)
+scale = Vector2(2, 2)
+
+[node name="Rock" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("s1")

@@ -1,5 +1,5 @@
 {
- "_readme": "One quest per level. kind ogres = bring down every ogre, prisoners = untie everybody. levers = let go every winch. take = fetch the thing named in item, then the gate opens without going back. key_item = the KeyPost with the key, opens = what it opens (cells need no opens), no_return = the gate opens as soon as everybody is free. key_holder = the ogre who carries the key of the cells. ask = first talk, waiting = while busy, thanks = last talk, afterwards the gate opens. side_key = a key for cells that are not part of the task. hint = show the way to what is left when only this many remain.",
+ "_readme": "One quest per level. kind ogres = bring down every ogre, prisoners = untie everybody. levers = let go every winch or factory lever. fires = catch every runaway fire (they walk along with you). take = fetch the thing named in item, then the gate opens without going back. key_item = the KeyPost with the key, opens = what it opens (cells need no opens), no_return = the gate opens as soon as everybody is free. key_holder = the ogre who carries the key of the cells. ask = first talk, waiting = while busy, thanks = last talk, afterwards the gate opens. side_key = a key for cells that are not part of the task. hint = show the way to what is left when only this many remain.",
  "village": {
   "kind": "ogres",
   "hint": 3,
@@ -248,6 +248,155 @@
   "after": [
    "The bars are down! I heard it! I put my tray on the floor and just stood there. I never put my tray on the floor.",
    "Go on up. I'm not carrying his dinner today. It's my first evening off, ever. What do people do? Do they sit?"
+  ]
+ },
+ "hearth": {
+  "kind": "fires",
+  "hint": 3,
+  "meet": "Talk to the old woman at the cold hearth.",
+  "busy": "Little fires caught: %d of %d",
+  "goal": "Catch the three little fires. They are quick, but they get tired. Sprint!",
+  "back": "You have all three. Bring them home to Mother Cinder.",
+  "done": "The fire in the tunnel stepped aside. Go through.",
+  "barred_meet": "A wall of fire. Maybe somebody in the village knows it",
+  "barred_busy": "A wall of fire. It only listens to Mother Cinder",
+  "barred_back": "A wall of fire. Mother Cinder can send it away",
+  "ask": [
+   "Careful, dear, the ground's hot. Everything here is hot. Except my hearth. My hearth is cold, can you believe that? In a volcano?",
+   "I had three little fires in it. Raised them from sparks. Then the factory started calling every flame on the island to come and work, and mine got scared and ran.",
+   "The big ones went. The wells, the lamps, the stove of my neighbour. Even the fire in the tunnel stands guard now. It used to toast my bread.",
+   "Would you catch my three? They're not bad. They're just small, and nobody told them it's going to be all right. I can't run after them any more. I've got one good knee and I'm saving it."
+  ],
+  "waiting": [
+   "They run fast, but not for long. When one stands still and pants, that's your moment. That's also how I caught my husband.",
+   "One likes to play by the road, one hides in the old ruin. And one always sat by the lava, looking at the big stones. I told it a hundred times: not on the stones."
+  ],
+  "thanks": [
+   "Oh. Oh, there you are. Look at you, you're filthy. Come here. In. All three. Yes, you too.",
+   "Hear that crackling? That's them telling me everything at once. It's been so quiet, dear. You don't notice how quiet, until it stops.",
+   "I had a word with the fire in the tunnel. I reminded it who gave it its first piece of wood. It's a bit ashamed now. It'll let you through.",
+   "The factory's on the other side. My brother went in there with a basket, only for a day. If you see an old man who won't sit down, tell him there's a warm chair here."
+  ],
+  "after": [
+   "Go on, dear. We're warm now. That's more than we had this morning.",
+   "People ask me if I'm not afraid of fire, after all this. No. Fire only wants to be near somebody. Same as the rest of us."
+  ]
+ },
+ "factory": {
+  "kind": "levers",
+  "no_return": true,
+  "hint": 1,
+  "meet": "Talk to the old man with the basket.",
+  "busy": "Levers pulled: %d of %d",
+  "goal": "Stop the factory. The first lever is in the hall, the second one upstairs.",
+  "back": "",
+  "done": "The factory is quiet. The gate on the east side is open.",
+  "barred_meet": "A wall of fire. It burns as long as the factory runs",
+  "barred_busy": "A wall of fire. It burns as long as the factory runs",
+  "barred_back": "",
+  "ask": [
+   "Don't stop me, I'm working. I'm carrying coal in. When the basket's empty, I'm allowed to put it down.",
+   "It's never empty. I looked into it once. That was a mistake. I've been carrying for two hundred years, and I came for one day.",
+   "Nobody here can stop, you see. The machines don't, so the workers don't, so the machines don't. Whoever made that was very clever. I hope his shoes are always wet.",
+   "There are two levers. One in the hall, that's for the big bucket. The bucket feeds the fire upstairs. The other one's on the gallery, behind that fire. That one's for everything.",
+   "I'd do it myself, but I'd have to put the basket down first. You see my problem."
+  ],
+  "waiting": [
+   "Hall first, then the iron stairs, then the gallery. I know the way by heart. I've walked past it a hundred thousand times.",
+   "Mind the furnace with the legs. When its door's open it can't take a punch. I used to feed it. It never said thank you."
+  ],
+  "thanks": [
+   ""
+  ],
+  "after": [
+   "It's quiet. Is it ... may I? ... I put it down. Did you see? I put it DOWN. ... I don't know what to do with my hands.",
+   "My sister's in the village, in the house with the blankets. She'll say I'm late. I'm two hundred years late. She'll still have kept the soup.",
+   "I'm going to sit here for a bit. On the floor. I've been looking at this floor for two hundred years. Good floor."
+  ]
+ },
+ "sunruins": {
+  "kind": "take",
+  "item": "SunKey",
+  "hint": 1,
+  "meet": "",
+  "busy": "The gate of the volcano is locked. Find the key in the ruins.",
+  "goal": "Find the key of the volcano. It must be somewhere in the ruins.",
+  "back": "",
+  "done": "You have the key! Go to the gate of the volcano, all the way up in the north-east.",
+  "barred_meet": "Locked. A sun with a keyhole in the middle",
+  "barred_busy": "Locked. A sun with a keyhole in the middle",
+  "barred_back": "",
+  "ask": [],
+  "waiting": [],
+  "thanks": [],
+  "after": []
+ },
+ "peace": {
+  "hint": 2,
+  "meet": "",
+  "back": "",
+  "barred_meet": "A rock as big as a house. Not alone",
+  "barred_back": "",
+  "ask": [],
+  "waiting": [],
+  "thanks": [],
+  "after": [],
+  "kind": "stones",
+  "no_return": true,
+  "busy": "People are shut in behind the stones. Free: %d of %d",
+  "goal": "The eruption shut people in behind stones. Listen for them, and break the stones with your weapon.",
+  "done": "Everybody is free! Together they push the big rock away. The road goes on, all the way up in the north-east.",
+  "barred_busy": "A rock as big as a house. Not alone"
+ },
+ "still_water": {
+  "hint": 0,
+  "meet": "",
+  "back": "",
+  "barred_meet": "Stone, without a handle. It seems to wait for something",
+  "barred_back": "",
+  "ask": [],
+  "waiting": [],
+  "thanks": [],
+  "after": [],
+  "kind": "take",
+  "item": "BlackCloak",
+  "busy": "It is quiet here. Follow the road.",
+  "goal": "Follow the road. There is light in the cave on the left.",
+  "done": "The door of stone opens by itself. The road is yours.",
+  "barred_busy": "Stone, without a handle. It seems to wait for something"
+ },
+ "lanterns": {
+  "kind": "lanterns",
+  "hint": 5,
+  "meet": "Talk to the one with the lantern.",
+  "busy": "Lanterns burning: %d of %d",
+  "goal": "Light the five lanterns again. First get the undead away from them.",
+  "back": "All five lanterns burn. Go back to the Lantern Keeper.",
+  "done": "The gate at the top is open. The road goes on there.",
+  "barred_meet": "A curtain of light. Somebody on the shore must know it",
+  "barred_busy": "A curtain of light. It opens when all lanterns burn",
+  "barred_back": "A curtain of light. Tell the Lantern Keeper about the lanterns",
+  "ask": [
+   "Ah. The boat was here. I heard the water. Come closer, let me see it. ... Yes. The same face again.",
+   "Do not be scared of us. We are all you. We only came earlier. Some of us sat down along the way, and some went up the road.",
+   "I keep one lantern for every one who went up. The gate up there only opens when they burn. It wants to know that somebody remembers.",
+   "But the undead come out of the sea at night and blow them out. They cannot stand the light. It shows them what they were.",
+   "Five of them are out. I am too old for this. Will you light them for me? I mean, for you?"
+  ],
+  "waiting": [
+   "They stand right under them, in the dark. First make them lie down, then the lantern.",
+   "Do not be too hard on them. They were on their way somewhere, too.",
+   "One in the west, one near the stairs, one on the beach, two in the east. Follow the arrow, I am old but I am not mean."
+  ],
+  "thanks": [
+   "Look at that. Five little lights. You can almost believe that somebody is home.",
+   "The gate is open now. It is one long road, straight up. At the end stands one of us who never sat down.",
+   "When you go up I will light a new one. I already have the lantern. I had it ready when I saw the boat.",
+   "I hope I have to blow it out, some day. Nobody has ever come back down to let me."
+  ],
+  "after": [
+   "Go up, the gate is open. I will watch your light.",
+   "I gave you a good spot. Out of the wind."
   ]
  }
 }

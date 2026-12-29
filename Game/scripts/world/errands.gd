@@ -577,19 +577,3 @@ func _forge() -> void:
 	nyx.position = home
 	_hold(false)
 	go(Step.DONE)
-	await _wait(1.2)
-	_thank()
-
-
-## Nothing is left to do on this island: thank you, and the way to the Discord.
-func _thank() -> void:
-	level.player.controls_enabled = false
-	var end := LevelComplete.new()
-	level.get_node("Menus").add_child(end)
-	end.chosen.connect(func(id: String) -> void:
-		if id == "discord":
-			OS.shell_open(Game.DISCORD)
-			return
-		end.queue_free()
-		level.player.controls_enabled = true)
-	end.open(words.thanks.title, words.thanks.text, [["discord", words.thanks.discord], ["stay", words.thanks.stay]], 460)

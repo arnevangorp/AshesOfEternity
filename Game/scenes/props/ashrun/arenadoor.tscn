@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=4]
+
+[ext_resource type="Texture2D" path="res://assets/environment/ashrun/arenadoor.png" id="1"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(280, 24)
+
+[node name="ArenaDoor" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+scale = Vector2(2, 2)
+position = Vector2(0, -141)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("s1")

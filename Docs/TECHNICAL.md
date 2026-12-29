@@ -8,7 +8,7 @@ Why: the logs in `%APPDATA%\Godot` show that the owner's earlier game (NOKUREI) 
 The editor is in `Tools/Godot` (official download, checksum verified).
 
 ## Run it
-- **Play:** `Builds/Windows/AshesOfEternity.exe`
+- **Play:** `Builds/Release/AshesOfEternity.exe` (main game), `Builds/Beta/AshesOfEternity_Beta.exe` (beta), `Builds/Windows/AshesOfEternity.exe` (older test version with the test room)
 - **Edit:** start `Tools/Godot/Godot_v4.7.2-stable_win64.exe` > Import > choose `Game/project.godot` > press F5
 - **Level 1 directly:** open `Game/scenes/world/level_1.tscn` in Godot and press F6. In the game: New Game, then Esc skips the opening and level 1 starts. The other places of level 1: `level_2.tscn` (ruins) and `level_3.tscn` (keep). Level 2: `level_4.tscn` (fortress and gold cave), `level_5.tscn` (ogre camp), `secret_1.tscn` (secret place). Level 3: `level_6.tscn` (sword field), `level_7.tscn` (horned fortress). Level 4: `level_8.tscn` (bridge), `palace.tscn` (inside). The file and id numbers count places, not levels.
 - **Test room:** own entry in the start menu.
@@ -175,8 +175,81 @@ Fonts are open source (SIL OFL, licences beside the files). `body_jersey15.ttf` 
 ## Public version and website (0.13.0)
 - `Game.is_release()` is true in exports with the feature `island1`. What is left out is in the `exclude_filter` of the presets in `export_presets.cfg`. New files of later islands must be added there, or they end up in the public version.
 - `data/ending.json` holds the enemies, weapons, clothes and words of the ending; `Game` adds them to the other tables if the file is there.
-- `Tools/website/build_release.py <godot> [windows]` makes `Website/game` (needs the export templates of Godot 4.7.2 for the web) and the exe in `Builds/Release`. The browser version has no threads, so GitHub Pages needs no special settings. `index.wasm` is stored packed (`index.wasm.packed`, gzip); `js/play.js` unpacks it while it loads.
+- `Tools/website/build_release.py <godot> main` makes the main game (`Builds/Release`), `… beta` makes the beta (`Builds/Beta` and `Website/game`; needs the export templates of Godot 4.7.2 for the web). Same project, same code: the beta has the feature `beta` (`Game.is_beta()`). `data/beta.json` says after which place it ends and what it says there; `Game._end_of_beta()` empties the places behind it, and the `exclude_filter` of the beta presets leaves their scenes, pictures and music out. **A new place in the main game: add its folders to the `exclude_filter` of both beta presets.** The beta saves in `save_beta.json`; the main game takes that over when it has no save of its own. The browser version has no threads, so GitHub Pages needs no special settings. `index.wasm` is stored packed (`index.wasm.packed`, gzip); `js/play.js` unpacks it while it loads.
 - `Tools/website/build_site_assets.py` makes the pictures of the site from the game files; `take_maps.gd` made the pictures of whole levels in `Tools/website/maps`.
 - Ground of the site: `Website/js/world.js` (corner tiles as in `plan.py`: land, water, cliff, woods, path; `PLANS` = one plan per page; `.panel` elements are kept free, `data-zone` marks the parts of a page). Moving things: `Website/js/life.js` (`Life.spit(element, names)` throws things out). Names of things: `Website/data/world.js`, chosen in `world()` of `build_site_assets.py`.
 - In the browser the page is in charge of the size: `window.gameFullscreen()` and `window.gameKeys` in `js/play.js` and `js/site.js` are used by `settings.gd` and `game.gd`.
 - **Two hands on a weapon:** `"hands": 2` in `data/weapons.json`, and where the hands are on the handle (`hands`, pixels from the top of the picture) in `assets/weapons/weapon_sprites.json`. The player then uses `free.png` (the same movements without arms, made together with `player.png`) and `player.gd` draws both arms with an elbow to the handle, from `arm.png` of the outfit. Positions per view and movement: `HOLD` in `player.gd`. After changing clothes run `Tools/pixel_kit/build_arms.py all`: it makes all outfits, both sheets and the arms.
+
+## The volcano (0.23.0)
+- **Order of building**: `Tools/pixel_kit/build_ashfoes.py` (spearman, worker, ashbound, lizard, ball; about a minute) and `Tools/art_pipeline/build_simple.py magma_golem living_furnace`; `build_townsfolk.py cinder ferro ilse aurelio`; `build_ash1.py`, then `build_ash2.py`; `Tools/art_pipeline/build_ash_music.py`.
+- Trees deeper in the wood get darker by `shaders/deep_wood.gdshader`, not by extra pictures. The factory uses the pictures of `ash` where they are the same.
+- `ash_level.py` turns a design (`design_ash1.py`, `design_ash2.py`) into a scene: own ground pictures in `assets/environment/ash`, moving lava (`shaders/lava.gdshader`), the glow beside the lava as one picture over the ground, a prop scene for everything that stands. `reserve()` complains when an added person or potion stands in something.
+- The inside of the factory is one picture under the props (difference between the drawing before and after `inside()`); where you can walk comes from `inwalk`.
+- `AshFoe` (on top of `Ogre`): legs move as fast as they go, `circle()` = walk around the player. New moves as always `_move_<name>()`.
+- Quest kinds now: ogres, prisoners, levers, fires, take. A level saves caught fires under `free`, like prisoners and levers.
+- `Machine` = a prop with a sheet: the first `loop` pictures move, the last one stands still, `part` = the lever that stops it.
+- `Level._gate_waits`: who walks back through a gate with the key still down is not sent through it again.
+- `pull` in `data/weapons.json`: `ChainThrow` draws the chain; small enemies (radius under 18) come to you.
+
+## The secret quest and lava you can walk through (0.25.0)
+- `scripts/world/wanderer_quest.gd` runs the quest in the four places that belong to it (`PLACES`), words in `data/wanderer.json`. `progress.wanderer` = step (0 to 6), `progress.ash_helm` = helmet found. `Npc.interact` asks it first. `StorySpot` = a spot whose prompt and action come from the script.
+- `Game.dress_up()` swaps the pictures and words of an outfit when the story changes it (`"more"` in `data/outfits.json`): Ashbound Armor with helmet, garb without key.
+- **Lava** is a wall of its own: `Ground/LavaEdge` and `LavaWalls` on physics layer 8 (`Player.LAVA_LAYER`), made by `AshScene.lava_edge()`. `Level._mind_the_lava()` gives the layer to the player and the enemies; `Player.is_lava_proof()` leaves it out. `Ground/Edge` still holds everything else. Falls, and lava right beside a bridge, stay shut for everybody. Shots fly over lava now. Rows in `enemies.json` with `lava_proof` ignore it (Sylval).
+- The shader `actor.gdshader` has `sunk`: how many pixels from the feet are under the lava.
+- `ashen_secret.tscn`: cave and hall are one scene, the gate brings you from one to the other (`Level.go_through`), the camera stays in one of the two. Light: one picture (`ashcave/dark.png`) multiplied over everything, computed by `light_map()` in `build_ashcave.py`.
+- `actors/lava_stream.gd` is used by Sylval and by the Molten Greatsword.
+- Pictures: `sylval.py` (all movements, from parts of the owner's Magma Knight and Ashbound drawings), `build_ashhelm.py` + `build_secret_people.py` (helmet, wanderer), `build_secret_weapons.py` (both swords from the owner's pictures, kept in `ash_parts`), `build_wanderer.py` with `NOKEY=1`, `design_ashcave.py` (approved picture) + `build_ashcave.py` (level), `design_secret_pages.py` (pages of the design). Order: `build_ash1.py`, `build_ash2.py`, `build_ashcave.py`.
+
+## Volcano, level 2 (0.26.0)
+- **Fight**: `actors/ash/magma_lord.gd` (moves; pictures with `b_` in front belong to the second half, `u_` = the same blow with the sword behind him, for a player who stands higher up; `_show(name, seconds)` finds the picture with `times` from `magma_lord.json`, `_mark()` the moment of a blow; `broke`, `show_pose()`, `rise()`), `world/magma_fight.gd` (a BossFight with the film in the middle and the big film afterwards), `world/ash/arena_floor.gd` (cracks, columns of lava, light), `fire_ring.gd`, `crack_line.gd`, `sky_drop.gd` (feathers and stones that fall, with their shadow), `fire_walls.gd` (all ways into the hall shut at once).
+- **Escape**: `world/ash/lava_chase.gd`. The picture `ashrun/flow.png` holds for every place how far it is from the door (red * 256 + green, blue = rock); the shader `rising_lava.gdshader` shows everything nearer than `front`. The lava goes slower when it is close and quicker when you are far ahead (`SLOWEST`, `FASTEST`, `LIKES`).
+- **Damage**: `world/ash/eruption_damage.gd`, called by `Level` once `ashen_4` is done. Lists of rocks per place in `ROCKS`.
+- `"straight": true` in `world.json` (not used now): no "level complete" screen, on to the next place at once. A quest without a giver starts with the work.
+- Weapon row `"shield": true`: `Player._block()`. Film layer option `size` 1 = fine pixels.
+- Pictures: `build_magma_knight.py` (poses in time) with `magma_knight2.py` (the parts of the drawing as maps of colour numbers; only the finished picture is made small, so colours never flicker). `build_magma_boss.py` and `magma_boss.py` are the first version, not used any more. Also `build_magma_fx.py`, `build_eruption_film.py` (times and words in `eruption_shots.py`; `build_films.py` writes `films.gd`), `build_ash3.py` to `build_ash6.py` after `build_ash2.py` and `build_ashcave.py`. Music: `build_ash_music.py magma escape azrael`.
+- `tests/volcano2`, one part only with `PART=1` to `4`.
+
+## Undead island, level 1 (0.29.0)
+- **Order of building** (`Tools/pixel_kit`): `build_vorath.py` (pictures and moments, `check` = arms and legs), `build_hollow_folk.py`, `build_hollow1.py`, `build_hollow2.py` (with `hollow_homes.py`), `build_hollow3.py` (star room and cosmos), `build_star_film.py` (words and times in `star_shots.py`; also writes `films.gd`). Data rows: `hollow_data.py`. Music: `Tools/art_pipeline/build_hollow_music.py`.
+- **Ground**: one painted picture per place with a mask for the water (`shaders/night_water.gdshader`); the tiles only say where you can walk.
+- **Vorath**: `actors/hollow/vorath.gd` (moves), `star_fx.gd` (everything he throws, one small class each), `star_hole.gd`. Two sheets with the same layout; `_dress()` changes the sheet for the second half. `world/hollow/cosmos.gd` is the arena (edge, reflections, `shrink`), `vorath_fight.gd` the scenes, `star_gift.gd` the reward, `star_door.gd` the way out. This place never calls `Level.finish()`: `Game.complete_level("hollow_secret")` as soon as he kneels.
+- `progress.star_awake` = the Star Eater is really yours (otherwise `Game.load_progress` puts it to sleep again).
+- **The One Before You**: `actors/hollow/one_before.gd` steers `shadow_you.gd`, a second Player; `echo_run.gd` = his echoes.
+- **Test**: `tests/hollow`, PART=1 shore, 2 houses, 3 road, 4 the one before you, 5 star room and the whole secret, 6 pictures of every attack (MOVE=name), 7 dodging (MOVE=a,b).
+
+## Volcano, level 4 (0.28.0)
+- **Order of building**: `build_volcano_king.py` (pictures and moments of the boss, `check` = angles of arms and legs), `build_king_fx.py fx` and `films`, `build_films.py` (words and times in `king_shots.py`), `build_king1.py` (stairs), `build_coldcave.py`, `build_king2.py` (castle; needs `ashhall/lava_wall`). Music: `build_ash_music.py volcano castle`.
+- **Films**: new options `cols`, `rows` in `Film` for pictures with more than one row of frames. `Level.start_film` = film the first time you enter a place.
+- **Film at the end** (`crossing`): `build_boat_film.py show` (contact sheet), uses the game pictures of Azrael and the Cloak of Death.
+- **Boss**: `actors/ash/volcano_king.gd` (moves), `lava_fist.gd`, `sun_wave.gd`; `world/ash/volcano_fight.gd` (films, second half), `lava_pour.gd`. `b_` = second half, `u_`/`d_` = to somebody higher or lower. `_slow()` stretches the moment in which he pulls his arm back. His feet are not in the middle of his pictures: `_stand()`.
+- **Water**: `LavaStream.water()`; weapon data `"water": true`; bonus in `VolcanoKing.take_hit` only when `lit`.
+- **Inner places of any size**: `HouseRoom.area` and `look`; a door may have `back` (where you come out). `ColdRock` = breakable rock that becomes such a door, remembered in `found_things`.
+- **Test**: `tests/king`, PART=1 stairs, 2 castle, 3 cave and axe, 4 the whole fight, 5 dodging (MOVE=fists for one attack).
+
+## Volcano, level 3 "Peace" (0.27.0)
+- Quest kind `stones`: `StonePile` (`world/ash/stone_pile.gd`, group `stones`, `npc_id`; words in `npcs.json`: `calls`, `hello`, `freed`, `lines`). It is `hittable` like an enemy; six hits, a heavy weapon counts double. Saved under `free`.
+- `azrael_guest.gd` runs the meeting (words `data/azrael.json`), `cloak_drop.gd` is a `KeyPost` that only appears when he goes and gives the outfit. `progress.azrael`: 1 = he told you, 2 = you told the old wanderer.
+- `ashen_7`: `CaveRoof` (z 24) is the mountain around the cave, `Dark` (z 25) is multiplied, `Beam` (z 26) is added.
+- Pictures: `azrael_ogre.py`, `design_peace1.py`/`build_peace1.py`, `design_peace2.py`/`build_peace2.py` (after `build_ash6.py`, which now only counts for its rocks), `build_peace_people.py`, `build_blackcloak.py` (since 0.27.1 drawn from shapes, writes both sheets at once; its pictures are 160x80 with the feet at 80,76 because of the cape, so read `frame` and `foot` from the json and never assume 64x64), then `build_arms.py`.
+- A level without enemies says "Nobody had to be hit today." at the end.
+
+## Easter egg mission "The Forgotten Landing" (0.30.0)
+- `world/hollow/landing_quest.gd` runs it, step in `progress.landing` (NONE, RIVER, CHIEF, BEATEN, ORLA, HOME), words in `data/landing.json` (per person the step from which on he says it). `Level` makes one in every place of `PLACES`, `Npc.interact` asks it first. The place `landing` is not in `world.json`: it is not on the map.
+- **Boss**: `actors/hollow/unclaimed.gd` (moves), `dead_fx.gd` (arm, boat, mouth, light, walkers, the black on the ground), `world/hollow/unclaimed_fight.gd`, `hands_fence.gd`. Two sheets with the same layout, `_dress()` changes them when the faces wake up. `unclaimed.json` also has the place of the lantern in every picture (`lamp`).
+- **Staff**: `actors/hollow/open_ground.gd`, ability `open_ground` in `weapons.json`. `Enemy.in_dark` = held without vines.
+- **Order of building** (`Tools/pixel_kit`): `unclaimed_cut.py` (approved look, from the owner's drawings), `unclaimed_rig.py` (the parts), `build_unclaimed.py` (865 pictures), `build_unclaimed_fx.py` (arms, shadows, boats, people, staff), `build_landing.py` (island, plan in `design_unclaimed.py`), `landing_data.py` (rows in the shared data files). Music: `art_pipeline/build_hollow_music.py orla unclaimed`.
+- Test: `tests/landing` PART=1 story, 2 pictures of every attack, 3 dodging (MOVE=a,b), 4 the staff, 5 pictures for a gif.
+
+## Smooth movement (0.30.1)
+- Physics interpolation is on in the project, but switched off for the root: only nodes that call `Settings.glide()` move between two steps (player, `Enemy`, `Projectile`, thrown boats, walkers). Their children keep their place on them. After a jump to another spot: `reset_physics_interpolation()`.
+- `SteadyCamera` (made by `GameRoom`) sets the canvas transform right before drawing: either the player keeps his spot on the screen (the camera follows him) or the world stands still. With zoom it does nothing. `Player.smooth_position()` = where he is drawn now.
+- `PixelShapes.ring()` keeps the rows of every size. `Audio` keeps every sound after the first time.
+
+## The two long quests (0.31.0)
+- `scripts/world/quests/`: `LettersQuest` and `HouseQuest` are made by `Level` in every place of their `PLACES`; `Npc.interact` asks landing, letters, house, wanderer, errands, quest. Steps are saved as `progress.letters`, `letter_a` to `letter_d`, `reader`, `factory`, `house`. `LetterPaper` = a letter you read. `QuestFight` = a boss fight that belongs to a quest and not to a level (`ReaderFight`, `ShadowFight`).
+- `scripts/actors/quests/`: `QuestBoss` (pictures by time, half-way break, tired moment) with `Reader` and `LastShadow`; what they throw is in `paper_fx.gd` and `shade_fx.gd`; `WaxSeal` and `LilyLight` are the specials of the two weapons.
+- Places indoors are painted rooms: `Tools/pixel_kit/build_quest_rooms.py` (one picture, things on it as sprites with a solid foot, walls as boxes). Garden: `design_stay.py`, `stay_kit.py`, `build_stay.py`.
+- Bosses: `reader.py` / `oldshadow2.py` (cut from the owner's drawings), `build_reader.py` / `build_oldshadow.py` (movements), `boss_pack.py` (shared: poses in time, one sheet, 255 colours). `build_reader.py` needs about 20 minutes.
+- Small things, weapons, people: `build_quest_fx.py`. Words and numbers in the shared data files: `quests_data.py`. Design pages: `design_quests_pages.py`, `quest_scenes.py`.
+- A lambda in GDScript takes a local variable as it is at that moment: a spot that has to remove itself sits in an array (`spot[0]`).

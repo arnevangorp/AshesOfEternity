@@ -1,0 +1,213 @@
+[gd_resource type="SpriteFrames" load_steps=28 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/one_before/one_before.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="f_0_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_0_1"]
+atlas = ExtResource("1")
+region = Rect2(90, 0, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_0_2"]
+atlas = ExtResource("1")
+region = Rect2(180, 0, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_0_3"]
+atlas = ExtResource("1")
+region = Rect2(270, 0, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_0_4"]
+atlas = ExtResource("1")
+region = Rect2(360, 0, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_0_5"]
+atlas = ExtResource("1")
+region = Rect2(450, 0, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_1_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 61, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_1_1"]
+atlas = ExtResource("1")
+region = Rect2(90, 61, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_1_2"]
+atlas = ExtResource("1")
+region = Rect2(180, 61, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_1_3"]
+atlas = ExtResource("1")
+region = Rect2(270, 61, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_1_4"]
+atlas = ExtResource("1")
+region = Rect2(360, 61, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_1_5"]
+atlas = ExtResource("1")
+region = Rect2(450, 61, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_2_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 122, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_2_1"]
+atlas = ExtResource("1")
+region = Rect2(90, 122, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_2_2"]
+atlas = ExtResource("1")
+region = Rect2(180, 122, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_2_3"]
+atlas = ExtResource("1")
+region = Rect2(270, 122, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_2_4"]
+atlas = ExtResource("1")
+region = Rect2(360, 122, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_3_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 183, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_3_1"]
+atlas = ExtResource("1")
+region = Rect2(90, 183, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_3_2"]
+atlas = ExtResource("1")
+region = Rect2(180, 183, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_4_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 244, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_4_1"]
+atlas = ExtResource("1")
+region = Rect2(90, 244, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_4_2"]
+atlas = ExtResource("1")
+region = Rect2(180, 244, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_4_3"]
+atlas = ExtResource("1")
+region = Rect2(270, 244, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_4_4"]
+atlas = ExtResource("1")
+region = Rect2(360, 244, 90, 61)
+
+[sub_resource type="AtlasTexture" id="f_4_5"]
+atlas = ExtResource("1")
+region = Rect2(450, 244, 90, 61)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_5")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 3.7
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_5")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_4")
+}],
+"loop": false,
+"name": &"attack_side",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_3_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_3_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_3_2")
+}],
+"loop": false,
+"name": &"hurt_side",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_4_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_4_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_4_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_4_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_4_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_4_5")
+}],
+"loop": false,
+"name": &"down_side",
+"speed": 6.0
+}]

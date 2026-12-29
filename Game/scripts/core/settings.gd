@@ -19,6 +19,7 @@ var damage_numbers := true
 
 
 func _ready() -> void:
+	get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF      # only who asks for it: the player, the enemies, what flies (glide)
 	for bus_name in ["Music", "SFX", "Weather"]:
 		if AudioServer.get_bus_index(bus_name) == -1:
 			AudioServer.add_bus()
@@ -39,6 +40,13 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and not web and (event.keycode == KEY_F11 or (event.keycode == KEY_ENTER and event.alt_pressed)):
 		get_viewport().set_input_as_handled()
 		set_option("fullscreen", not fullscreen)
+
+
+## Moves this one smoothly between two steps of the physics, so that it is even on every screen. Its children keep their place on it.
+static func glide(n: Node2D) -> void:
+	for c in n.get_children():
+		c.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	n.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 
 
 ## The maximize button of the window means: fill my screen.

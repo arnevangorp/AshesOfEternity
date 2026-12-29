@@ -224,12 +224,15 @@ static func nearest(places: Array, from: int, way: Vector2) -> int:
 	return best
 
 
+## A secret keeps its own colour, also when you have been there: dark = not found yet.
 func stone_of(n: Dictionary) -> Stone:
+	if n.kind == "secret":
+		return Stone.SECRET
 	if Game.is_done(n.id):
 		return Stone.DONE
 	if n.id == Game.next_level().get("id", ""):
 		return Stone.NOW
-	return Stone.BOSS if n.kind == "boss" else Stone.SECRET if n.kind == "secret" else Stone.CLOSED
+	return Stone.BOSS if n.kind == "boss" else Stone.CLOSED
 
 
 # --- drawing ----------------------------------------------------------------
@@ -295,7 +298,7 @@ func _stones(row: Dictionary, selected: bool) -> void:
 			var c: Color = tint[kind]
 			c.a = 0.35 + 0.15 * sin(_t * 3.0)
 			draw_texture_rect(GLOW, Rect2(at + Vector2(4, 7) - Vector2(16, 16), Vector2(32, 32)), false, c)
-		draw_texture_rect_region(_art.stones, Rect2(at, Vector2(9, 14)), Rect2(kind * 9, 0, 9, 14))
+		draw_texture_rect_region(_art.stones, Rect2(at, Vector2(9, 14)), Rect2(kind * 9, 0, 9, 14), Color(0.62, 0.55, 0.72) if kind == Stone.SECRET and not Game.is_done(n.id) else Color.WHITE)
 
 
 func _pointer(at: Vector2, color: Color) -> void:
@@ -392,13 +395,15 @@ func _draw_island() -> void:
 
 
 func card_line(n: Dictionary) -> String:
+	if Game.is_beta() and n.scene == "":
+		return Game.beta.later
 	if n.kind == "secret" and not Game.is_done(n.id):
 		return "Not found yet"
 	if not Game.is_reached(n):
 		return "Not reached yet"
 	if n.scene == "":
 		return note if note != "" else "This island comes later"
-	var part := "" if int(n.level) == 0 else ", place %d of %d" % [n.place, Game.places_of(n).size()]
+	var part := ", a secret of %s" % Game.level_row(n.near).name if n.has("near") else "" if int(n.level) == 0 else ", place %d of %d" % [n.place, Game.places_of(n).size()]
 	if n.id == here:
 		return "You are here" + part
 	return ("Go back there" if Game.is_done(n.id) else "Go there") + part

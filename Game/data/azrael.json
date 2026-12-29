@@ -1,0 +1,28 @@
+{
+ "_readme": "Azrael in the cave of the second place of 'Peace' (scripts/world/ash/azrael_guest.gd). progress.azrael: 1 = he told you who you are, 2 = you told the old wanderer.",
+ "name": "Azrael",
+ "sub": "The Right Hand of Death",
+ "music": "music_azrael",
+ "hello": [
+  "You walk loudly. The others did, too.",
+  "No, put that away. Not today. I'm only here to talk, and I'm not very good at it. I don't get much practice."
+ ],
+ "who": [
+  "My name is Azrael. I was the right hand of Death.",
+  "Yes. Death was somebody. Quiet. Very polite. Held everybody's hand at the end, and nobody ever had to hurry.",
+  "Then somebody broke Death, and the world forgot how to stop. You've seen it. The people who hurt and can't go. The king with the sword in him. The knight in there, who swept the same floor for four hundred years.",
+  "I was the only one left. So I look for somebody who can take over. And when I find a little bit of what was broken, I put it down beside a road. In the morning, near a village. With good boots.",
+  "You want to know who you are. You're the one beside the road.",
+  "You have no name, because I didn't have one to give you. And that's not your face. It's Death's. It's the only face I still remember, so I use it every time."
+ ],
+ "first_home": "The old one in the village has it too. He was the first. I never had the courage to tell him. You could do it. You're better with people than I am.",
+ "first_cave": "The old one with the hole in his side has it too. He was the first. I never had the courage to tell him. You could do it, when he's home again.",
+ "first_lost": "There's an old one who has it too. He was the first. He sits behind the falling lava, under the first bridge, and he thinks he forgot his own name. I never had the courage to tell him.",
+ "come": [
+  "There were many after him. They came further than he did. All the way to my island. And there I have to be sure, so I don't hold back. ... Every time I think: this one. And every time I'm the one who's left standing.",
+  "So this is what I came to say. Cross the water. Come to me. If you can't beat me, you can't carry what comes after me.",
+  "I'm ready for that day. I've been ready for a very long time. I'm only so tired of winning.",
+  "The mountain is quiet now. Walk a bit. It's a nice road, and there's nobody on it. I made sure."
+ ],
+ "left": "He left something behind."
+}

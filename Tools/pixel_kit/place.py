@@ -99,8 +99,8 @@ class Place:
         for _,X,Y,p,sh in sorted(s.props,key=lambda a:a[0]):
             h,w=p.shape[:2]
             if sh:
-                a=w*.5*sh; b=min(9,w*.13)+2; y0,y1,x0,x1=int(max(0,Y-b)),int(min(Hh,Y+b)),int(max(0,X-a)),int(min(W,X+a+4)); yy,xx=np.mgrid[y0:y1,x0:x1]; m=((xx-X-2)/a)**2+((yy-Y)/b)**2<1; t=o[y0:y1,x0:x1]; t[m,:3]=(t[m,:3]*.72+np.array((30,28,70))*.28*.7).astype(np.uint8)
-            paste(o,p,int(X-w/2),int(Y-h))
+                a=w*.5*sh; b=min(9,w*.13)+2; low=getattr(s,'low_shadows',False); b=min(3,w*.05)+2 if low else b; Y=Y-1 if low else Y; y0,y1,x0,x1=int(max(0,Y-b)),int(min(Hh,Y+b)),int(max(0,X-a)),int(min(W,X+a+4)); yy,xx=np.mgrid[y0:y1,x0:x1]; m=((xx-X-2)/a)**2+((yy-Y)/b)**2<1; t=o[y0:y1,x0:x1]; t[m,:3]=(t[m,:3]*.72+np.array((30,28,70))*.28*.7).astype(np.uint8)
+            paste(o,p,int(X-w/2),int(Y-h+(1 if sh and getattr(s,'low_shadows',False) else 0)))
         for x,y,r,c,a in s.lights: F.halo(o,x,y,r,np.array(c,float),a,5)
         for f in s.top: f(o)
         big=np.repeat(np.repeat(o,2,0),2,1)

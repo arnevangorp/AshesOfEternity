@@ -1,7 +1,10 @@
 extends Node
 ## Global state: input map, data tables, save file and scene changes.
 
-const SAVE_PATH := "user://save.json"
+## The beta has a save of its own, so it never touches the one of the full game.
+const SAVE_FULL := "user://save.json"
+const SAVE_BETA := "user://save_beta.json"
+var SAVE_PATH := SAVE_BETA if OS.has_feature("beta") else SAVE_FULL
 const MENU_SCENE := "res://scenes/ui/main_menu.tscn"
 const TEST_ROOM_SCENE := "res://scenes/world/test_room.tscn"
 const INTRO_SCENE := "res://scenes/ui/intro.tscn"
@@ -36,6 +39,8 @@ var islands: Array = []
 ## Quests (data/quests.json) and clothes (data/outfits.json).
 var quests: Dictionary = {}
 var outfits: Array = []
+## Only in the beta: where it ends, and what it says there.
+var beta: Dictionary = {}
 ## Story progress: what is saved. weapon ids carried, the one in hand, finished levels, HUD design.
 var progress: Dictionary = {}
 ## Marker where the player appears in the next place, for ways that are not the road. Empty = at the start.
@@ -47,7 +52,32 @@ func is_release() -> bool:
 	return OS.has_feature("island1")
 
 
+## The beta that goes round, on the website and as its own exe: only up to the first boss (data/beta.json).
+func is_beta() -> bool:
+	return OS.has_feature("beta")
+
+
+## Who played the beta goes on in the full game where the beta stopped. Never the other way round.
+func _take_over_save() -> void:
+	if not is_beta() and not FileAccess.file_exists(SAVE_PATH) and FileAccess.file_exists(SAVE_BETA):
+		DirAccess.copy_absolute(SAVE_BETA, SAVE_PATH)
+
+
+## The places behind the last one stay on the map, but the beta does not have them.
+func _end_of_beta() -> void:
+	beta = read_json("res://data/beta.json")
+	var there := true
+	for island: Dictionary in islands:
+		for n: Dictionary in island.nodes:
+			if not there or n.kind == "secret":
+				n.scene = ""
+			there = there and n.id != beta.last
+
+
 func _enter_tree() -> void:
+	_take_over_save()
+	if is_beta():
+		get_tree().root.title = "Ashes of Eternity (beta)"
 	_build_input_map()
 	var table: Dictionary = read_json("res://data/enemies.json")
 	regions = table.regions
@@ -63,6 +93,8 @@ func _enter_tree() -> void:
 	quests = read_json("res://data/quests.json")
 	outfits = read_json("res://data/outfits.json")
 	islands = read_json("res://data/world.json").islands
+	if is_beta():
+		_end_of_beta()
 	if FileAccess.file_exists("res://data/ending.json"):      # left out of the public version
 		var last: Dictionary = read_json("res://data/ending.json")
 		for row: Dictionary in last.enemies:
@@ -142,7 +174,7 @@ func _input(event: InputEvent) -> void:
 # --- save file -------------------------------------------------------------
 
 func fresh_progress() -> Dictionary:
-	return {"version": SAVE_VERSION, "weapons": ["sword_basic"], "weapon": "sword_basic", "completed": [], "hud_tier": 0, "outfits": ["traveler"], "outfit": "traveler", "room": {}, "potions": [3, 3], "tally": {}, "things": [], "kept": {}}
+	return {"version": SAVE_VERSION, "weapons": ["sword_basic"], "weapon": "sword_basic", "completed": [], "hud_tier": 0, "outfits": ["traveler"], "outfit": "traveler", "room": {}, "potions": [3, 3], "tally": {}, "things": [], "kept": {}, "drops": {}, "wanderer": 0, "ash_helm": false, "azrael": 0, "landing": 0, "letters": 0, "letter_a": 0, "letter_b": 0, "letter_c": 0, "letter_d": 0, "reader": "", "factory": "", "house": 0}
 
 
 func outfit(id: String) -> Dictionary:
@@ -150,6 +182,17 @@ func outfit(id: String) -> Dictionary:
 		if o.id == id:
 			return o
 	return outfits[0]
+
+
+## Two clothes change with the story: the Ashbound Armor gets its helmet, and the wanderer's garb loses its key ("more" in data/outfits.json).
+func dress_up() -> void:
+	for o: Dictionary in outfits:
+		if not o.has("more"):
+			continue
+		if not o.has("first"):
+			o.first = {"folder": o.folder, "text": o.text}
+		var on: bool = progress.get("ash_helm", false) if o.id == "ashbound" else int(progress.get("wanderer", 0)) >= 2
+		o.merge(o.more if on else o.first, true)
 
 
 func has_save() -> bool:
@@ -173,12 +216,28 @@ func save_progress() -> void:
 
 func new_game() -> void:
 	progress = fresh_progress()
+	dress_up()
 	save_progress()
 	change_scene(INTRO_SCENE)
 
 
+## You stopped in the middle of a long quest: Continue brings you back to that place. "" = go on with the story.
+func quest_place() -> String:
+	var id := String(progress.room.get("level", ""))
+	var busy := false
+	if not is_beta():
+		match id:
+			"garden", "old_house": busy = HouseQuest.is_on() and HouseQuest.step() < HouseQuest.Step.DONE
+			"lost_letters": busy = LettersQuest.is_on() and LettersQuest.step() < LettersQuest.Step.READ
+			"cold_floor": busy = LettersQuest.is_on() and not LettersQuest.delivered("b")
+	return "res://scenes/world/%s.tscn" % id if busy else ""
+
+
 func continue_game() -> void:
 	load_progress()
+	if quest_place() != "":
+		change_scene(quest_place())
+		return
 	var next := next_level()
 	if can_play(next):
 		change_scene(next.scene)
@@ -195,6 +254,7 @@ func load_progress() -> void:
 		progress.weapon = "star_asleep" if "star_asleep" in progress.weapons else progress.weapons[0]
 	if progress.outfit not in progress.outfits:      # stopped in the middle of a scene
 		progress.outfit = progress.outfits[-1]
+	dress_up()
 
 
 # --- order of the levels ----------------------------------------------------
@@ -213,6 +273,13 @@ func level_row(id: String) -> Dictionary:
 			if n.id == id:
 				return n
 	return {}
+
+
+func island_of(id: String) -> Dictionary:
+	for island: Dictionary in islands:
+		if island.nodes.any(func(n: Dictionary) -> bool: return n.id == id):
+			return island
+	return islands[0]
 
 
 func is_done(id: String) -> bool:
@@ -236,6 +303,15 @@ func level_after(id: String) -> Dictionary:
 	return {}
 
 
+## The one before it. Empty for the first.
+func level_before(id: String) -> Dictionary:
+	var all := story()
+	for i in range(1, all.size()):
+		if all[i].id == id:
+			return all[i - 1]
+	return {}
+
+
 ## Reached and really built.
 func can_play(n: Dictionary) -> bool:
 	return is_reached(n) and n.scene != ""
@@ -255,7 +331,7 @@ func is_reached(n: Dictionary) -> bool:
 
 ## An island opens when everything on the islands before it is finished.
 func is_island_open(island: Dictionary) -> bool:
-	if is_release() and island.id != "ironfang":
+	if is_beta() and island.id != "ironfang":
 		return false
 	var next := next_level()
 	return next.is_empty() or island.nodes.any(func(n: Dictionary) -> bool: return is_done(n.id) or n.id == next.id)

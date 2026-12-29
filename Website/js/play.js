@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); }, stage = $("stage"), canvas = $("game"), INFO = window.GAME_INFO || { files: {} };
+  if (window.DOWNLOAD_WINDOWS) { $("windows").href = window.DOWNLOAD_WINDOWS; $("windows").hidden = false; }
   var started = false, running = false, tip = 0, state = null;
 
   /* the game asks for a multiple of 640 x 360, so that every pixel is equally big */

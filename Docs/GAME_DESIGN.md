@@ -11,6 +11,23 @@ The figure is **Dray** (owner, 2026-12-25). Open: why there are still old people
 
 **The prophecy** (owner, told by the Sleeping Knight in the secret place of level 2): every thousand years a new form of Death comes to exist. The old one was struck down a thousand years ago. The knight kept the scythe for whoever would come. He does not say that it is the traveler, only that it may be.
 
+**The old wanderer** (owner, 2026-12-28; the last sentence is my addition, he said yes): he appeared beside the road by the first village a hundred years ago, just like you, with your face, and does not know who he is. He protected the village, went to the volcano, lost against Sylval and sat in the cave with a wound that cannot close. The Sleeping Knight looked at him once and said "not yet": he may have been the first try. Until volcano level 3 nobody says that out loud; there Azrael does.
+
+**Azrael** (owner approved the mix, 2026-12-28; seen for the first time in the film after the Magma Knight): he was always the right hand of Death. When Dray broke Death he was the only one left, and he looks for somebody who can carry the scythe. Every time he puts somebody down beside the road: no name, no memory, and the only face he remembers, the face Death had. That is why the traveler and the old wanderer have the same face. Many of them came further than the old wanderer and failed; they became the **Hollow Wanderers** of the Hollow Crossing. He is not evil, he is sorry, and he fights the traveler so that it does not happen again. Afterwards he kneels and shows the way; at the very end he walks beside the new Death. **Answered (owner, 2026-12-28): he says it himself**, in the cave of the volcano, level 3. He never says who broke Death (that is Dray, much later). He leaves his black cloak behind, and the player can tell the old wanderer.
+His look (chosen by the owner, 2026-12-28): a fallen angel, number 4 "My mix" with a **golden** halo: one whole wing, one torn to the bone, silver hair, a cloth over his eyes with light running out from under it, and a greatsword version of the Sword of Death ("very important"). In the game since 0.27.0, redrawn in the pixels of the ogres; the pictures are in `Docs/designs/azrael`, made by `Tools/pixel_kit/azrael_kit.py` and `design_azrael.py`.
+
+**The King of the Volcano** (looks and moves by the owner; the owner wants him serious, no jokes): he sits on the mountain to keep it down; when he stands up, it stands up too. Every sword raised against him melts, so he fights with his fists. One night he was angry that he could not die, and a village burned; he still hears them. When he falls, the mountain sleeps and his hands are cold for the first time.
+
+**The old Death** (0.31.0; the house is the owner's idea, the rest mine, shown to him): before he was Death he was a gardener. He has the face that all the travelers have. The one before him gave him a lantern. He knew the one who killed him from when that one was small ("you cried over a bird once"), had made tea for two, and wrote a letter to whoever would come after him. In the game nobody says that it was Dray. His scythe is with the Sleeping Knight, his lantern stood on the bench in his garden.
+
+**The crossing** (0.28.1, owner): Azrael brings you to his island himself, in a black boat. The ones before you (the Hollow Wanderers) are still there; they have your face.
+
+**Volcano, level 2** (owner, 2026-12-28; second round of designs in `Docs/designs/volcano_level2`, approved, in the game since 0.26.0): no quest. (1) The ruins: find the key of the volcano. (2) Inside the volcano: the Magma Knight, "the most beautiful boss fight so far". Halfway there is a film: his cape catches fire and becomes **wings** (owner wants wings in the second half); he flies then. After the fight a film: the volcano breaks out and we see Azrael for the first time; he looks over from his island and sees that there is another one trying. (3) Behind the door of the arena a cave system: the lava only follows you, **no streams and no special armor** (owner), and you come out of the cave at the point on the world map. Then the "Level 2 complete" screen (owner), and on to the first place of level 3. Only enemies the game already has. **After the eruption the island is damaged** (owner): one house of the burnt village is destroyed (the House of Paper Stars) and big glowing rocks lie everywhere, never on the road. **Who he is** (owner): the right hand of the King of the volcano island. He stands there to stop pests like the player from ever getting near his King. Mine: the King told him to be careful with the mountain, and when he stops being careful it breaks open; in the ruin of the house you find one paper star with 999 on it.
+
+**Wounds** (mine, approved): small wounds close and potions help you as always. A wound that should have ended somebody stays open forever; only the golden water closes it.
+
+**Volcano, level 3 "Peace"** (owner, 2026-12-28): no fight at all. (1) A road; people are shut in by stones after the eruption, you destroy the stones. (2) A straight road with a cave on the left: Azrael tells you who you are and that he is ready for the day you come to him, then you walk on and the level is done. You get his cloak, black like Death. "This is a boring level, but it is needed for the lore."
+
 ## Rules that must hold
 - Every level has a quest from somebody in need; the gate opens after you report back. In the infiltration level (2) nobody has to be visited again.
 - Armor sets are looks only and are hidden as easter eggs, the first one in the Old Ruins.
@@ -36,8 +53,8 @@ Not open world. **A level is three places** (owner, sixth session). The places f
 | # | Region | Boss in the enemy concept art |
 |---|---|---|
 | 1 | Ironfang Dominion | King Gorath |
-| 2 | Ashen Furnace | Magma Knight |
-| 3 | Hollow Crossing | Azrael |
+| 2 | Ashen Furnace | the King of the volcano (new, no art yet); the Magma Knight is his right hand and the boss of level 2 |
+| 3 | Hollow Crossing | Azrael (secret boss of level 1: Vorath, the first star; easter egg after him: The Unclaimed on the Forgotten Landing) |
 | 4 | Gilded Expanse / Eternal Island | The Immortal King |
 | 5 | Veil of Shadows | no enemy art yet |
 

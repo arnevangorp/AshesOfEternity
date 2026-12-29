@@ -63,13 +63,26 @@ func _physics_process(_delta: float) -> void:
 	if _called or not visual.visible or get("tied") == true:
 		return
 	var player: Player = get_tree().get_first_node_in_group("player")
-	if player == null or player.global_position.distance_to(global_position) > 120.0 or not Game.is_king_beaten():
+	if player == null or player.global_position.distance_to(global_position) > 120.0 or not Game.is_king_beaten() or Game.npcs[npc_id].get("call", "-") == "":
 		return
 	_called = true
 	Popup2D.spawn(get_parent(), position + Vector2(0, -64), Game.npcs[npc_id].get("call", "It's you!"), Color("ffd577"), 1.8)
 
 
 func interact(room: Node) -> void:
+	var landing: LandingQuest = room.get("landing")
+	if landing and landing.wants(self):
+		landing.talk(self)
+		return
+	for q: String in ["letters", "house"]:
+		var long_: Node = room.get(q)
+		if long_ and long_.wants(self):
+			long_.talk(self)
+			return
+	var secret: WandererQuest = room.get("wanderer")
+	if secret and secret.wants(self):
+		secret.talk(self)
+		return
 	var errands: Errands = room.get("errands")
 	if errands and errands.wants(self):
 		errands.talk(self)
@@ -84,6 +97,9 @@ func interact(room: Node) -> void:
 		quest.talk()
 		return
 	var info: Dictionary = Game.npcs[npc_id]
+	if info.get("echo", false):      # he only has the last words that you heard yourself
+		room.talk(self, [GameRoom.heard if GameRoom.heard != "" else info.lines[0]])
+		return
 	if quest and quest.is_saved() and info.has("thanks"):
 		room.talk(self, [info.thanks[_thanked % info.thanks.size()]])
 		_thanked += 1

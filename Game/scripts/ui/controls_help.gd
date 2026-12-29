@@ -5,7 +5,7 @@ extends Control
 const ROWS := [
 	[["move_up", "move_left", "move_down", "move_right"], "move (or arrow keys)"],
 	[["sprint"], "hold to sprint"],
-	[["attack"], "attack (or left click)"],
+	[["attack"], "attack (or click)", ["attack"], "hold: stronger blow"],
 	[["ability"], "fire gauntlet (or right click)"],
 	[["potion_health"], "healing potion", ["potion_mana"], "mana potion"],
 	[["next_weapon"], "change weapon", ["interact"], "interact"],
@@ -20,7 +20,7 @@ const ROWS := [
 const SHORT := [
 	[["move_up", "move_left", "move_down", "move_right"], "move (or arrow keys)"],
 	[["sprint"], "hold to sprint"],
-	[["attack"], "attack (or left click)"],
+	[["attack"], "attack (or click)", ["attack"], "hold: stronger blow"],
 	[["ability"], "special of some weapons"],
 	[["potion_health"], "healing potion", ["potion_mana"], "mana potion"],
 	[["next_weapon"], "change weapon", ["interact"], "interact"],

@@ -35,6 +35,15 @@ def handless(im):
     r,b=im[...,0].astype(int),im[...,2].astype(int); on=im[...,3]>0; top=np.where(on.any(1))[0][0]; sk=on&(r>150)&(r-b>22)&(np.arange(im.shape[0])[:,None]>top+21)
     if sk.any(): _,(iy,ix)=ndi.distance_transform_edt(~(on&~sk),return_indices=True); im=im.copy(); im[sk]=im[iy[sk],ix[sk]]
     return im
+def frames(made,W,H):
+    """the SpriteFrames file for these movements, one row each"""
+    FPS=dict(run=14,idle=4,walk=9,attack=10,cast=10,hurt=6,down=5)
+    subs=[]; anims=[]
+    for r,(name,n) in enumerate(made):
+        a=name.rsplit('_',1)[0]; subs+=[f'[sub_resource type="AtlasTexture" id="f_{r}_{i}"]\natlas = ExtResource("1")\nregion = Rect2({i*W}, {r*H}, {W}, {H})\n' for i in range(n)]
+        fr=', '.join('{\n"duration": 1.0,\n"texture": SubResource("f_%d_%d")\n}'%(r,i) for i in range(n))
+        anims.append('{\n"frames": [%s],\n"loop": %s,\n"name": &"%s",\n"speed": %.1f\n}'%(fr,'true' if a in('idle','walk','run') else 'false',name,FPS.get(a,10)))
+    return '[gd_resource type="SpriteFrames" load_steps=%d format=3]\n\n[ext_resource type="Texture2D" path="res://assets/characters/player/player.png" id="1"]\n\n%s\n[resource]\nanimations = [%s]\n'%(len(subs)+2,'\n'.join(subs),', '.join(anims))
 def write(folder,pictures):
     """runs the rig over four pictures and writes sheet, hand positions and frames in the player's layout"""
     from PIL import Image
@@ -44,17 +53,18 @@ def write(folder,pictures):
     old=CUT+'/D.pkl'; keep=open(old,'rb').read() if os.path.exists(old) else None
     pickle.dump(D,open(old,'wb')); import build_figs as bf; bf.D=D
     P=GAME+'/assets/characters/player'; out=GAME+'/assets/characters/'+folder; os.makedirs(out,exist_ok=True)
-    ref=json.load(open(P+'/player.json')); W,H=ref['frame']; names=list(ref['anchors']); sheet=np.zeros((H*len(names),W*8,4),np.uint8); row=0; tres=open(P+'/player_frames.tres').read(); fx,fy=ref['foot']
+    ref=json.load(open(P+'/player.json')); W,H=ref['frame']; ref['anchors']={}; made=[]; sheet=np.zeros((H*4*20,W*8,4),np.uint8); row=0; fx,fy=ref['foot']
     free=np.zeros_like(sheet); held={}        # the same movements once more without arms: they are drawn to the weapon while playing
     for v in('down','up','right','left'):
         f=bf.Fig('player_'+v); foot=(f.ox+f.w/2,f.ground)
         A2={n:[z for z in fr] for n,fr in bf.anims(f).items()}; keep_={k:f.parts.pop(k) for k in('armL','armR','armN') if k in f.parts}; B2=bf.anims(f); f.parts.update(keep_)
         for k,fr in bf.anims(f).items():
-            assert names[row]==f'{k}_{v}'
+            made.append((f'{k}_{v}',len(fr)))
             for c,(im,anc) in enumerate(fr): sheet[row*H:row*H+H,c*W:c*W+W]=im
             for c,(im,_) in enumerate(B2[k]): free[row*H:row*H+H,c*W:c*W+W]=handless(im)
             held[f'{k}_{v}']=[{q:[round(z[0]-foot[0],1),round(z[1]-foot[1],1)] for q,z in anc.items() if q[-1]=='s'} for im,anc in fr]
             ref['anchors'][f'{k}_{v}']=[{q:[round(z[0]-foot[0],1),round(z[1]-foot[1],1),z[2]] for q,z in anc.items() if q[-1]!='s'} for im,anc in fr]; row+=1
+    sheet,free=sheet[:row*H],free[:row*H]; tres=frames(made,W,H)
     Image.fromarray(sheet).save(out+'/player.png'); json.dump(ref,open(out+'/player.json','w'),separators=(',',':'))
     Image.fromarray(free).save(out+'/free.png'); folder=='player' and json.dump(held,open(out+'/shoulders.json','w'),separators=(',',':')); open(out+'/free_frames.tres','w').write(tres.replace('characters/player/player.png',f'characters/{folder}/free.png'))
     open(out+'/player_frames.tres','w').write(tres.replace('characters/player/player.png',f'characters/{folder}/player.png'))

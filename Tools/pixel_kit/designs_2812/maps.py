@@ -1,0 +1,7 @@
+"""The two maps with the way you walk and names on them."""
+import sys; sys.argv=['x','none']; import sheets as s
+O=s.O
+s.lab('/home/claude/v/a1.png',O+'5 Map 1 - route.jpg','Map 1: the burnt village',[(110,905,'You start here, by boat'),(500,646,'Somebody here needs you'),(1130,566,'High road, past the ruins'),(1030,880,'Low road, past the well'),(200,200,'Secret chest: Chain Sickle'),(330,366,'Short way back over the stones'),(1560,40,'Tunnel to the factory')],
+ [[(206,800),(260,776),(400,650),(470,606),(560,570),(720,520),(884,514),(990,512),(1220,506),(1350,500),(1452,460),(1484,420),(1484,320),(1486,300),(1636,290),(1748,290),(1748,170),(1790,146)],[(430,626),(520,716),(620,764),(760,800),(900,822),(1080,822),(1220,790),(1335,768),(1556,766),(1560,660),(1690,600),(1748,520),(1748,300)],[(650,530),(640,460),(646,300),(572,250),(560,150),(556,116),(470,100),(360,110),(270,140),(180,152)]],1)
+s.lab('/home/claude/v/a2.png',O+'7 Map 2 - route.jpg','Map 2: the factory',[(110,410,'You come out here'),(660,700,'Into the factory'),(1210,655,'Lever: stops the bucket'),(790,400,'Up the iron stairs'),(1010,215,'Lever: opens the way out'),(1450,240,'Out on the other side'),(1570,110,'End of the level'),(200,240,'Secret chest: Steel Gauntlets')],
+ [[(92,560),(90,610),(120,690),(210,760),(330,800),(460,822),(740,822),(720,760),(668,716),(660,600),(900,612),(1286,592)],[(650,570),(594,540),(594,330),(860,340),(1000,344),(1322,322),(1430,318),(1520,324),(1586,310),(1590,290)],[(594,322),(440,316),(340,322),(240,322),(170,318)]],1)

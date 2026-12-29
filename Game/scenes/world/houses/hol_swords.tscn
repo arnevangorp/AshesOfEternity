@@ -1,0 +1,106 @@
+[gd_scene load_steps=13 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/house_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_home/room_hol_swords.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/hearth.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/swords.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/bench.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/crate.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/ashpile.tscn" id="8"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(536, 142)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(64, 380)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(240, 62)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(80, 38)
+
+[node name="House" type="Node2D"]
+script = ExtResource("1")
+exit_point = Vector2(320, 302)
+y_sort_enabled = true
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 39)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(84, 198)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(556, 198)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(172, 357)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(468, 357)
+shape = SubResource("s3")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 369)
+shape = SubResource("s4")
+
+[node name="Hearth" parent="." instance=ExtResource("3")]
+position = Vector2(320, 120)
+
+[node name="Swords" parent="." instance=ExtResource("4")]
+position = Vector2(172, 176)
+
+[node name="SwordsLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(172, 180)
+find_id = "hol_swords_swords"
+label = "Look at the swords"
+text = "Sword after sword, all broken at the same spot. Whoever stands at the end of this road always hits the same way."
+gift = ""
+reach = 38.0
+
+[node name="Swords_2" parent="." instance=ExtResource("4")]
+position = Vector2(468, 176)
+
+[node name="Bench" parent="." instance=ExtResource("6")]
+position = Vector2(320, 240)
+
+[node name="BenchLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(320, 244)
+find_id = "hol_swords_bench"
+label = "Look at the desk"
+text = "A drawing of a man in a black cloak, with arrows and notes. \"He does what I do. So what do I never do?\""
+gift = ""
+reach = 38.0
+
+[node name="Crate" parent="." instance=ExtResource("7")]
+position = Vector2(152, 316)
+
+[node name="CrateLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(152, 320)
+find_id = "hol_swords_crate"
+label = "Look in the crate"
+text = "A healing potion, wrapped in a bandage. He knew what he was doing."
+gift = "health"
+reach = 38.0
+
+[node name="Ashpile" parent="." instance=ExtResource("8")]
+position = Vector2(432, 304)

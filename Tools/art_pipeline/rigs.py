@@ -52,3 +52,9 @@ rig('final_boss_down',bottom=86,head=P(35,14,53,14,53,31,35,31),pH=(44,31),halo=
 rig('final_boss_right',bottom=86,head=P(21,11,41,11,41,29,23,30),pH=(29,30),halo=P(0,0,41,0,41,11,27,11,19,30,0,44),**_fb)
 rig('final_boss_up',bottom=86,head=P(36,16,50,16,50,31,36,31),pH=(43,31),halo=P(8,0,76,0,76,44,62,44,58,22,49,16,37,16,29,24,8,36),**_fb)
 rig('final_boss_pose',kind='pose')   # replaces the strike frames of the front and side attack
+# ---- the blows of the player from the side ---------------------------------------
+# weight on the back foot, a step, the whole body over the front knee, hold, back.
+# (hip down, near foot, far foot, hips forward, back bent forward in degrees, head, lifted feet); pictures: wind-up, charged, over the top, hit, follow through, recover
+SIDE=dict(
+    heavy=[(3,-7,5,-2,-8,-3,(0,0)),(5,-8,5,-4,-13,-5,(0,0)),(1,-8,8,1,0,0,(0,3)),(4,-11,11,3,17,7,(0,0)),(6,-12,12,3,23,10,(0,0)),(3,-7,8,1,9,3,(0,0))],
+    light=[(1,-5,4,-1,-6,-3,(0,0)),(3,-6,5,-3,-10,-4,(0,0)),(1,-6,7,0,1,0,(0,2)),(2,-8,8,2,9,4,(0,0)),(3,-9,9,2,12,5,(0,0)),(1,-5,5,1,5,2,(0,0))])

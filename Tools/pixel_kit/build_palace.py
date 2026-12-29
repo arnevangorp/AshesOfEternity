@@ -44,6 +44,7 @@ ogre('Ring1',300,648,ring_,160,(1,0),[(300,648),(700,648)],'spear'); ogre('Ring2
 ogre('Beds1',400,510,beds,150,(-1,0),(),'raider'); ogre('Beds2',600,512,beds,150,(1,0),[(600,512),(490,512)],'spear'); ogre('Beds3',710,520,beds,140,(0,1),(),'brute')
 ogre('Feast1',690,240,feast,160,(1,0),(),'raider'); ogre('Feast2',950,240,feast,160,(-1,0),(),'brute'); ogre('Feast3',930,160,feast,150,(0,1),(),'spear'); ogre('Store1',400,214,store,150,(-1,0),(),'raider')
 ogre('East1',1080,280,east,160,(0,1),[(1080,280),(1080,370)],'palace'); ogre('Smith1',976,540,smith,150,(1,0),(),'raider'); ogre('Smith2',1090,528,smith,150,(-1,0),(),'brute')
-ogre('Road1',1000,652,road,165,(-1,0),[(1000,652),(1180,652)],'spear'); ogre('Stairs1',1350,650,road,170,(-1,.2),(),'palace'); ogre('Stairs2',1540,650,road,170,(-1,.2),(),'palace')
+ogre('Road1',1000,652,road,165,(-1,0),[(1000,652),(1180,652)],'spear'); ogre('Stairs1',1350,650,road,170,(-1,.2),(),'palace'); N_=S_.s.nodes; N_[-1]=N_[-1]+'leaves_outfit = "highorc"\n';      # his armor, always
+ogre('Stairs2',1540,650,road,170,(-1,.2),(),'palace')
 ogre('Arms1',1090,800,arm,150,(-1,0),[(1090,800),(940,800)],'spear'); ogre('Cellar1',1450,800,cel,150,(0,-1),(),'raider')
 S_.end('scenes/world/palace.tscn',70,826,70,'0.62, 0.55, 0.8, 1, 0.9, 0.62, 0.36, 1, 0.5, 0.45, 0.7, 1')

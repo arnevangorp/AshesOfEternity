@@ -1,0 +1,292 @@
+[gd_scene load_steps=35 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/lost_letters.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/keep/walltorch.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_0.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_1.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_2.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_3.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_4.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_5.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_6.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_7.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_8.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/environment/quests/heap_9.png" id="13"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="15"]
+[ext_resource type="Script" path="res://scripts/ui/petals.gd" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="18"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(156, 32)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(146.64, 32)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(193.44, 32)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(184.08, 32)
+
+[sub_resource type="RectangleShape2D" id="s5"]
+size = Vector2(109.2, 32)
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(115.44, 32)
+
+[sub_resource type="RectangleShape2D" id="s7"]
+size = Vector2(96.72, 32)
+
+[sub_resource type="RectangleShape2D" id="s8"]
+size = Vector2(99.84, 32)
+
+[sub_resource type="RectangleShape2D" id="s9"]
+size = Vector2(162.24, 32)
+
+[sub_resource type="RectangleShape2D" id="s10"]
+size = Vector2(152.88, 32)
+
+[sub_resource type="RectangleShape2D" id="s11"]
+size = Vector2(424, 120)
+
+[sub_resource type="RectangleShape2D" id="s12"]
+size = Vector2(72, 68)
+
+[sub_resource type="RectangleShape2D" id="s13"]
+size = Vector2(12, 600)
+
+[sub_resource type="RectangleShape2D" id="s14"]
+size = Vector2(920, 20)
+
+[sub_resource type="RectangleShape2D" id="s15"]
+size = Vector2(16, 600)
+
+[sub_resource type="RectangleShape2D" id="s16"]
+size = Vector2(920, 16)
+
+[node name="LostLetters" type="Node2D"]
+script = ExtResource("1")
+level_size = Vector2i(920, 600)
+level_id = "lost_letters"
+level_name = "The Room of Lost Letters"
+music = "music_keep"
+objective = ""
+fixed_weather = "none"
+
+[node name="Ground" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -20
+
+[node name="Decals" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Torch196" parent="World" instance=ExtResource("3")]
+position = Vector2(392, 116)
+
+[node name="Torch264" parent="World" instance=ExtResource("3")]
+position = Vector2(528, 116)
+
+[node name="Heap0" type="Sprite2D" parent="World"]
+texture = ExtResource("4")
+position = Vector2(68, 232)
+offset = Vector2(0, -29)
+scale = Vector2(2, 2)
+
+[node name="W1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(68, 216)
+shape = SubResource("s1")
+
+[node name="Heap1" type="Sprite2D" parent="World"]
+texture = ExtResource("5")
+position = Vector2(856, 244)
+offset = Vector2(0, -28)
+scale = Vector2(2, 2)
+
+[node name="W2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(856, 228)
+shape = SubResource("s2")
+
+[node name="Heap2" type="Sprite2D" parent="World"]
+texture = ExtResource("6")
+position = Vector2(84, 588)
+offset = Vector2(0, -31)
+scale = Vector2(2, 2)
+
+[node name="W3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(84, 572)
+shape = SubResource("s3")
+
+[node name="Heap3" type="Sprite2D" parent="World"]
+texture = ExtResource("7")
+position = Vector2(840, 584)
+offset = Vector2(0, -30)
+scale = Vector2(2, 2)
+
+[node name="W4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(840, 568)
+shape = SubResource("s4")
+
+[node name="Heap4" type="Sprite2D" parent="World"]
+texture = ExtResource("8")
+position = Vector2(224, 168)
+offset = Vector2(0, -19)
+scale = Vector2(2, 2)
+
+[node name="W5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(224, 152)
+shape = SubResource("s5")
+
+[node name="Heap5" type="Sprite2D" parent="World"]
+texture = ExtResource("9")
+position = Vector2(696, 172)
+offset = Vector2(0, -20)
+scale = Vector2(2, 2)
+
+[node name="W6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(696, 156)
+shape = SubResource("s6")
+
+[node name="Heap6" type="Sprite2D" parent="World"]
+texture = ExtResource("10")
+position = Vector2(40, 392)
+offset = Vector2(0, -16)
+scale = Vector2(2, 2)
+
+[node name="W7" type="CollisionShape2D" parent="Walls"]
+position = Vector2(40, 376)
+shape = SubResource("s7")
+
+[node name="Heap7" type="Sprite2D" parent="World"]
+texture = ExtResource("11")
+position = Vector2(876, 408)
+offset = Vector2(0, -17)
+scale = Vector2(2, 2)
+
+[node name="W8" type="CollisionShape2D" parent="Walls"]
+position = Vector2(876, 392)
+shape = SubResource("s8")
+
+[node name="Heap8" type="Sprite2D" parent="World"]
+texture = ExtResource("12")
+position = Vector2(320, 596)
+offset = Vector2(0, -18)
+scale = Vector2(2, 2)
+
+[node name="W9" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 580)
+shape = SubResource("s9")
+
+[node name="Heap9" type="Sprite2D" parent="World"]
+texture = ExtResource("13")
+position = Vector2(612, 596)
+offset = Vector2(0, -17)
+scale = Vector2(2, 2)
+
+[node name="W10" type="CollisionShape2D" parent="Walls"]
+position = Vector2(612, 580)
+shape = SubResource("s10")
+
+[node name="W11" type="CollisionShape2D" parent="Walls"]
+position = Vector2(212, 60)
+shape = SubResource("s11")
+
+[node name="W12" type="CollisionShape2D" parent="Walls"]
+position = Vector2(708, 60)
+shape = SubResource("s11")
+
+[node name="W13" type="CollisionShape2D" parent="Walls"]
+position = Vector2(460, 34)
+shape = SubResource("s12")
+
+[node name="W14" type="CollisionShape2D" parent="Walls"]
+position = Vector2(6, 300)
+shape = SubResource("s13")
+
+[node name="W15" type="CollisionShape2D" parent="Walls"]
+position = Vector2(914, 300)
+shape = SubResource("s13")
+
+[node name="W16" type="CollisionShape2D" parent="Walls"]
+position = Vector2(460, 590)
+shape = SubResource("s14")
+
+[node name="Stairs" type="Marker2D" parent="World"]
+position = Vector2(460, 132)
+
+[node name="BossStart" type="Marker2D" parent="World"]
+position = Vector2(460, 216)
+
+[node name="BossSpot" type="Marker2D" parent="World"]
+position = Vector2(460, 376)
+
+[node name="BlockSpot" type="Marker2D" parent="World"]
+position = Vector2(460, 120)
+
+[node name="ShelfText" type="Node2D" parent="World"]
+script = ExtResource("14")
+position = Vector2(140, 132)
+find_id = "ll_shelf"
+label = "Look at the shelves"
+text = "Every letter is sorted. Not by name. By how sad it is."
+reach = 42.0
+
+[node name="ShelfText2" type="Node2D" parent="World"]
+script = ExtResource("14")
+position = Vector2(760, 132)
+find_id = "ll_shelf2"
+label = "Look at the shelves"
+text = "\"Happy ones.\" There are eleven. The paper is soft at the corners from being read."
+reach = 42.0
+
+[node name="HeapText" type="Node2D" parent="World"]
+script = ExtResource("14")
+position = Vector2(240, 192)
+find_id = "ll_heap"
+label = "Look at the letters"
+text = "Every one was opened with a clean cut, and folded back exactly the way it was."
+reach = 42.0
+
+[node name="W17" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-8, 300)
+shape = SubResource("s15")
+
+[node name="W18" type="CollisionShape2D" parent="Walls"]
+position = Vector2(928, 300)
+shape = SubResource("s15")
+
+[node name="W19" type="CollisionShape2D" parent="Walls"]
+position = Vector2(460, -8)
+shape = SubResource("s16")
+
+[node name="W20" type="CollisionShape2D" parent="Walls"]
+position = Vector2(460, 608)
+shape = SubResource("s16")
+
+[node name="Player" parent="World" instance=ExtResource("15")]
+position = Vector2(460, 144)
+
+[node name="Petals" type="Node2D" parent="."]
+script = ExtResource("16")
+count = 34
+area = Vector2(920, 600)
+z_index = 30
+colors = PackedColorArray(0.98, 0.92, 0.8, 1, 0.9, 0.82, 0.78, 1, 1, 0.9, 0.7, 1)
+
+[node name="Hud" parent="." instance=ExtResource("17")]
+
+[node name="Menus" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="PauseMenu" parent="Menus" instance=ExtResource("18")]

@@ -1,0 +1,210 @@
+[gd_scene load_steps=24 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollowstar/room.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollowstar/room_dark.png" id="3"]
+[ext_resource type="Script" path="res://scripts/world/hollow/first_star.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/world/pedestal_health.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/world/pedestal_mana.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/world/hollow/cosmos.gd" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollowstar/cosmos.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollowstar/cosmos_2.png" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/actors/hollow/vorath.tscn" id="10"]
+[ext_resource type="Script" path="res://scripts/world/hollow/vorath_fight.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player.tscn" id="12"]
+[ext_resource type="Script" path="res://scripts/ui/petals.gd" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="15"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(1664, 532)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(172, 1152)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(1664, 12)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(232, 124)
+
+[sub_resource type="RectangleShape2D" id="s5"]
+size = Vector2(72, 16)
+
+[sub_resource type="RectangleShape2D" id="s6"]
+size = Vector2(22, 16)
+
+[sub_resource type="RectangleShape2D" id="s7"]
+size = Vector2(46, 16)
+
+[sub_resource type="RectangleShape2D" id="s8"]
+size = Vector2(72, 24)
+
+[node name="HollowStar" type="Node2D"]
+script = ExtResource("1")
+level_id = "hollow_secret"
+level_name = "The First Star"
+level_size = Vector2i(1664, 1152)
+music = ""
+fixed_weather = "none"
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -20
+
+[node name="Room" type="Sprite2D" parent="Ground"]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+
+[node name="RoomDark" type="Sprite2D" parent="Ground"]
+texture = ExtResource("3")
+centered = false
+scale = Vector2(2, 2)
+modulate = Color(1, 1, 1, 0)
+
+[node name="Decals" type="Node2D" parent="."]
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(832, 250)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(86, 576)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1578, 576)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(832, 1146)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(832, 634)
+shape = SubResource("s4")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(532, 714)
+shape = SubResource("s5")
+
+[node name="Wall7" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1128, 714)
+shape = SubResource("s5")
+
+[node name="Wall8" type="CollisionShape2D" parent="Walls"]
+position = Vector2(308, 592)
+shape = SubResource("s6")
+
+[node name="Wall9" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1356, 592)
+shape = SubResource("s6")
+
+[node name="Wall10" type="CollisionShape2D" parent="Walls"]
+position = Vector2(330, 940)
+shape = SubResource("s7")
+
+[node name="Wall11" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1304, 944)
+shape = SubResource("s6")
+
+[node name="Wall12" type="CollisionShape2D" parent="Walls"]
+position = Vector2(172, 1070)
+shape = SubResource("s8")
+
+[node name="Wall13" type="CollisionShape2D" parent="Walls"]
+position = Vector2(232, 1090)
+shape = SubResource("s8")
+
+[node name="Wall14" type="CollisionShape2D" parent="Walls"]
+position = Vector2(292, 1110)
+shape = SubResource("s8")
+
+[node name="Wall15" type="CollisionShape2D" parent="Walls"]
+position = Vector2(352, 1130)
+shape = SubResource("s8")
+
+[node name="Wall16" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1492, 1070)
+shape = SubResource("s8")
+
+[node name="Wall17" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1432, 1090)
+shape = SubResource("s8")
+
+[node name="Wall18" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1372, 1110)
+shape = SubResource("s8")
+
+[node name="Wall19" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1312, 1130)
+shape = SubResource("s8")
+
+[node name="BossStart" type="Marker2D" parent="World"]
+position = Vector2(832, 860)
+
+[node name="DoorSpot" type="Marker2D" parent="World"]
+position = Vector2(832, 1040)
+
+[node name="Star" type="Node2D" parent="World"]
+script = ExtResource("4")
+position = Vector2(832, 716)
+
+[node name="PotionLeft" parent="World" instance=ExtResource("5")]
+position = Vector2(502, 840)
+
+[node name="PotionRight" parent="World" instance=ExtResource("6")]
+position = Vector2(1162, 840)
+
+[node name="Cosmos" type="Node2D" parent="."]
+script = ExtResource("7")
+position = Vector2(9000, 1000)
+
+[node name="First" type="Sprite2D" parent="Cosmos"]
+texture = ExtResource("8")
+scale = Vector2(2, 2)
+position = Vector2(0, -36)
+z_index = -15
+
+[node name="Second" type="Sprite2D" parent="Cosmos"]
+texture = ExtResource("9")
+scale = Vector2(2, 2)
+position = Vector2(0, -36)
+z_index = -15
+
+[node name="Vorath" parent="World" instance=ExtResource("10")]
+position = Vector2(9090, 1020)
+passive = true
+
+[node name="BossFight" type="Node" parent="."]
+script = ExtResource("11")
+boss = NodePath("../World/Vorath")
+star = NodePath("../World/Star")
+cosmos = NodePath("../Cosmos")
+room_dark = NodePath("../Ground/RoomDark")
+talk_id = "vorath"
+
+[node name="Player" parent="World" instance=ExtResource("12")]
+position = Vector2(832, 1030)
+
+[node name="Petals" type="Node2D" parent="."]
+script = ExtResource("13")
+count = 46
+area = Vector2(1664, 1152)
+z_index = 30
+colors = PackedColorArray(0.72, 0.62, 0.95, 1, 0.55, 0.95, 0.88, 1, 0.9, 0.8, 1, 1)
+
+[node name="Hud" parent="." instance=ExtResource("14")]
+
+[node name="Menus" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="PauseMenu" parent="Menus" instance=ExtResource("15")]

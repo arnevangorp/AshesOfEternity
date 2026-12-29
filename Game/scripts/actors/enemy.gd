@@ -13,6 +13,8 @@ const GLOW := {"fire": Color("f07a3a"), "soul": Color("7cd0dc"), "light": Color(
 @export var enemy_id := "ogre_raider"
 ## Passive enemies stand still (line-up view, AI switched off).
 @export var passive := false
+## Armor (data/outfits.json) that this one leaves behind for sure. Only for one certain enemy. See Drops.
+@export var leaves_outfit := ""
 
 var data: Dictionary = {}
 var health := 1.0
@@ -36,6 +38,10 @@ var _blasts: Array[WeakRef] = []
 var air := 0.0
 ## Seconds it is still held by vines: it cannot walk away, but it can hit what stands next to it.
 var held := 0.0
+## Held by the people in the black of the Staff of Shadows, not by vines: no vines are drawn.
+var in_dark := false
+## Asleep in the light of the Last Lantern (then held as well).
+var asleep := false
 ## How far away the enemy notices the player. Levels use this, the test room leaves it wide open.
 @export var sight := 100000.0
 
@@ -74,6 +80,7 @@ func _ready() -> void:
 	add_to_group("hittable")
 	_play("idle")
 	visual.frame = randi() % 4
+	Settings.glide(self)
 
 
 func is_boss() -> bool:
@@ -88,10 +95,12 @@ func _physics_process(delta: float) -> void:
 	_knock = _knock.move_toward(Vector2.ZERO, 600.0 * delta)
 	velocity = Vector2.ZERO
 	var player: Player = get_tree().get_first_node_in_group("player")
+	if asleep and state != State.DOWN:
+		state = State.IDLE
 	match state:
 		State.IDLE:
 			_play("idle")
-			if not passive and _can_see(player):
+			if not passive and not asleep and _can_see(player):
 				state = State.CHASE
 		State.CHASE:
 			if passive or not _can_see(player):
@@ -116,6 +125,8 @@ func _physics_process(delta: float) -> void:
 			var f := 0 if _time < 0.16 else 1 if _time < 0.36 else 2 + int(fmod(_time, 2.0) > 1.0)
 			_hold("down", f)
 	held = maxf(0.0, held - delta)
+	in_dark = in_dark and held > 0.0
+	asleep = asleep and held > 0.0
 	if held > 0.0:
 		velocity = Vector2.ZERO
 	velocity += _knock
@@ -283,6 +294,7 @@ func _incapacitate() -> void:
 	remove_from_group("hittable")
 	weapon.visible = false
 	Audio.play("incapacitated")
+	Drops.roll(self)
 	went_down.emit(self)
 
 
@@ -340,7 +352,7 @@ func _draw() -> void:
 
 
 func _draw_overlay() -> void:
-	if held > 0.0 and state != State.DOWN:
+	if held > 0.0 and not in_dark and not asleep and state != State.DOWN:
 		for i in 3:
 			var at := Vector2((i - 1) * radius * 0.8, 6 if i == 1 else 2)
 			overlay.draw_texture_rect_region(Vines.TEX, Rect2(at - Vector2(Vines.CELL.x / 2.0, Vines.CELL.y), Vines.CELL), Rect2((2 + int(_time * 5.0 + i) % 2) * Vines.CELL.x, 0, Vines.CELL.x, Vines.CELL.y))

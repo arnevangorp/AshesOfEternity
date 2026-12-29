@@ -1,0 +1,107 @@
+[gd_scene load_steps=14 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/house_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_home/room_hol_count.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/hearth.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/table.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/stool.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/bed.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/drawers.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/pot.tscn" id="9"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(536, 142)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(64, 380)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(240, 62)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(80, 38)
+
+[node name="House" type="Node2D"]
+script = ExtResource("1")
+exit_point = Vector2(320, 302)
+y_sort_enabled = true
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 39)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(84, 198)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(556, 198)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(172, 357)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(468, 357)
+shape = SubResource("s3")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 369)
+shape = SubResource("s4")
+
+[node name="Hearth" parent="." instance=ExtResource("3")]
+position = Vector2(320, 120)
+
+[node name="Table" parent="." instance=ExtResource("4")]
+position = Vector2(320, 248)
+
+[node name="TableLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(320, 252)
+find_id = "hol_count_table"
+label = "Look at the table"
+text = "A piece of chalk, worn down to a crumb. Next to it a box of new chalk. Next to that, eleven more boxes."
+gift = ""
+reach = 38.0
+
+[node name="Stool" parent="." instance=ExtResource("6")]
+position = Vector2(396, 240)
+
+[node name="Bed" parent="." instance=ExtResource("7")]
+position = Vector2(152, 216)
+
+[node name="BedLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(152, 196)
+find_id = "hol_count_bed"
+label = "Look at the bed"
+text = "He sleeps on the side of the wall. So he can count in the dark, with his fingers."
+gift = ""
+reach = 52.0
+
+[node name="Drawers" parent="." instance=ExtResource("8")]
+position = Vector2(488, 160)
+
+[node name="DrawersLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(488, 164)
+find_id = "hol_count_drawers"
+label = "Look in the drawers"
+text = "A mana potion, and a list of names. It is the same name, four hundred times."
+gift = "mana"
+reach = 38.0
+
+[node name="Pot" parent="." instance=ExtResource("9")]
+position = Vector2(504, 316)

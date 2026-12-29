@@ -5,8 +5,14 @@ extends Node2D
 
 ## Where the player stands after coming in.
 @export var exit_point := Vector2(320, 320)
+## How big the place is that the camera may show, and where you look when you come in (you leave the other way).
+@export var area := Vector2(640, 360)
+@export var look := Vector2.UP
 
 
 func wants_out(player: Player) -> bool:
 	var d := player.global_position - global_position - exit_point
-	return absf(d.x) < 28.0 and d.y > 14.0 and Input.is_action_pressed("move_down")
+	var way := -look
+	if absf(d.cross(way)) > 28.0 or d.dot(way) < 14.0:
+		return false
+	return Input.get_vector("move_left", "move_right", "move_up", "move_down").dot(way) > 0.5

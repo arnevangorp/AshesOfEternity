@@ -1,0 +1,19 @@
+"""Volcano, level 3 "Peace", place 1: the road. The plan comes from design_peace1.py. Run build_ash6.py first (rocks, cave_out); this writes scenes/world/ashen_6.tscn over it."""
+import design_peace1 as D1; from ash_level import *; from design_peace1 import *
+def more(s): reserve(s,424,812,28,34,'LilyFont'); reserve(s,244,886,28,40,'Cinder')
+def own_ground(K,name):
+    big=lambda a:np.repeat(np.repeat(a,2,0),2,1); Image.fromarray(big(AK.A_['path'].copy())).save(f'{GAME}/{K.pic.dir}/terrain_path.png'); old=list(WATER); WATER[:]=AP.SEA; A=TR.atlas(TR.water(),.16,51,TR.s_water); WATER[:]=old; Image.fromarray(A).save(f'{GAME}/{K.pic.dir}/terrain_sea.png'); f=f'{GAME}/{K.pic.dir}/{name}_tiles.tres'; z=open(f).read()
+    for n in('path','sea'): z=z.replace(f'res://assets/environment/ash/terrain_{n}.png',f'res://{K.pic.dir}/terrain_{n}.png')
+    open(f,'w').write(z)
+if __name__=='__main__':
+    p=D1.plan(); Ash.more=more; D1.air=lambda o:None; D1.furnish(p); [print('  !',t) for t in p.trouble]; K=AshKit(p,'ashpeace'); PP=lambda n:f'res://{K.dir}/{n}.tscn'; own_ground(K,'ashpeace')
+    p.rec=[r for r in p.rec if not(r[0]=='put' and isinstance(r[1],str) and r[1] in('boulder_3_0','boulder_3_1','boulder_2_2') and any(abs(r[2]/SN-x)<30 and -4<r[3]/SN-y<34 for x,y in SPOTS.values()))]      # the piles in front of the caves are things of their own
+    S_=AshScene(K,'Ashen6',level_id=J('ashen_6'),level_name=J('Peace'),music=J('music_ash'),objective=J(''),fixed_weather=J('none')); arch=lambda w:[(-w,-10,34,18),(w,-10,34,18)]; foot=lambda i:[(0,-10-i%5,int(DK.SIZES[i][0]*1.5),22-3*i)]
+    S_.lava(extra_open=doorway(1660,150)|doorway(70,816),skip={'shut','mouth_','lavagate'}); S_.boxes({**{f'boulder_{i}_{k}':foot(i) for i in range(5) for k in range(3)},'gate_a':arch(58),'gate_b':arch(46),'hole':[(0,-16,84,32)],**{f'lily_{i}':[] for i in range(4)}},no_shadow=tuple(f'lily_{i}' for i in range(4)))
+    a,b=trim(D1.shut_gate()),D1.open_gate(); h=max(a.shape[0],b.shape[0]); w=max(a.shape[1],b.shape[1]); fit=lambda o:(lambda z:(paste(z,o,(w-o.shape[1])//2,h-o.shape[0]),z)[1])(cv(w,h)); K.thing('peacegate','PeaceGate',[fit(a),fit(b)],WS+'ash/peace_gate.gd',(('PostWest',-92,-12,56,24),('PostEast',92,-12,56,24),('Back',0,-78,120,20),('Door',0,-12,132,30)))
+    m=trim(D1.hole(1.)); K.pic.add('mouth',m,False); q=Scene(); hh=m.shape[0]; q.n('CaveOut','StaticBody2D',None,collision_layer=1,collision_mask=0); q.n('Sprite','Sprite2D',texture=q.e(TX,K.pic.path('mouth')),scale=X2,position=Ve(0,-hh)); [q.n(n,'CollisionShape2D',position=Ve(x,y),shape=q.r('RectangleShape2D',size=Ve(u,v))) for n,x,y,u,v in(('PostWest',-112,-14,70,28),('PostEast',112,-14,70,28),('Back',0,-70,150,20))]; q.save(f'{K.dir}/mouth.tscn')
+    S_.things(); inst,look,N=S_.inst,S_.look,S_.s.n; inst('CaveOut',PP('mouth'),70,800); inst('Gate',PP('peacegate'),1660,130); inst('LilyFont',W_+'lily_font.tscn',424,812); inst('Cinder','res://scenes/actors/npc.tscn',244,886,npc_id=J('npc_cinder_road'))
+    for n,(x,y) in SPOTS.items(): X_,Y_=G(x,y+30); N('Stones'+n,'StaticBody2D',parent='World',script=S_.s.e(SC,WS+'ash/stone_pile.gd'),collision_layer=1,collision_mask=0,npc_id=J('npc_'+dict(Twins='imps').get(n,n.lower())),position=Ve(X_,Y_))
+    N('Quest','Node',script=S_.s.e(SC,WS+'quest.gd'),quest_id=J('peace'))
+    for n,x,y,id_,l,t,r in (('MonoText',420,712,'peace_mono','Look at the stone','A cold light runs through it, like a line somebody forgot to finish. It hums a little. It is the same note as your sword, or almost.',46),('LakeText',1300,846,'peace_lake','Look at the water','Water! On a volcano! It is warm, and it has collected the whole sky.',60),('ArchText',900,806,'peace_arch','Look at the arch','"THE KING KEEPS US WARM." Under it somebody has written, this morning by the look of it: "TOO WARM."',44)): look(n,x,y,id_,l,t,r)
+    S_.end('scenes/world/ashen_6.tscn',150,850,90,HOT,False)

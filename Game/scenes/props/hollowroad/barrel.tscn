@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollowroad/barrel.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(24, 16)
+
+[node name="Barrel" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+shadow = "round"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("s1")

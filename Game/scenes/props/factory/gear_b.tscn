@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/ash/machine.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/factory/gear_b.png" id="2"]
+
+[node name="GearB" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 0
+collision_mask = 0
+rate = 11.0
+loop = 5
+part = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+hframes = 5
+scale = Vector2(2, 2)
+position = Vector2(0, -42)

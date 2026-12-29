@@ -28,7 +28,7 @@ func _ready() -> void:
 		_fills.append({"health": load("res://assets/ui/hud/hud_t%d_health.png" % i), "mana": load("res://assets/ui/hud/hud_t%d_mana.png" % i)})
 	_icons = {
 		"health": load("res://assets/items/potion_health.png"), "mana": load("res://assets/items/potion_mana.png"),
-		"gauntlet": load("res://assets/weapons/fire_gauntlet_icon.png"), "spikes": _spike_icon(), "vines": load("res://assets/effects/vine_icon.png"), "souls": load("res://assets/effects/soul_icon.png"), "black_hole": load("res://assets/effects/hole_icon.png"),
+		"gauntlet": load("res://assets/weapons/fire_gauntlet_icon.png"), "spikes": _spike_icon(), "vines": load("res://assets/effects/vine_icon.png"), "souls": load("res://assets/effects/soul_icon.png"), "black_hole": load("res://assets/effects/hole_icon.png"), "lava": load("res://assets/effects/lava_icon.png"), "water": load("res://assets/effects/water_icon.png"), "open_ground": load("res://assets/effects/shadow_icon.png"), "seal": load("res://assets/effects/seal_icon.png"), "lily_light": load("res://assets/effects/lily_icon.png"),
 	}
 	canvas.draw.connect(_draw_hud)
 

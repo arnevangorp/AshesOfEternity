@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/ash/rock_gate.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/ashslope/boulder_1_0.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/ashslope/boulder_2_1.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/ashslope/boulder_1_2.png" id="4"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(110, 60)
+
+[node name="RockGate" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Rock0" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+scale = Vector2(2, 2)
+position = Vector2(-20, -97)
+
+[node name="Shape0" type="CollisionShape2D" parent="."]
+position = Vector2(-20, -54)
+shape = SubResource("s1")
+
+[node name="Rock1" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+scale = Vector2(2, 2)
+position = Vector2(14, -29)
+
+[node name="Door" type="CollisionShape2D" parent="."]
+position = Vector2(14, -2)
+shape = SubResource("s1")
+
+[node name="Rock2" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+scale = Vector2(2, 2)
+position = Vector2(-6, 12)
+
+[node name="Shape2" type="CollisionShape2D" parent="."]
+position = Vector2(-6, 50)
+shape = SubResource("s1")

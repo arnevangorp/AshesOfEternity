@@ -1,8 +1,70 @@
 [
- {"id": "traveler", "name": "Traveler's Clothes", "folder": "player", "text": "The clothes you woke up in."},
- {"id": "ironfang", "name": "Ironfang Armor", "folder": "player_ironfang", "text": "Left behind by an ogre hunter. Only looks."},
- {"id": "lily", "name": "Cloak of the Lilies", "folder": "player_lily", "text": "Pale cloth, a thousand years old, without a single hole. Only looks."},
- {"id": "king", "name": "The King's Cloak", "folder": "player_king", "text": "He wore it for six hundred years. It is warm, and far too heavy. Only looks."},
- {"id": "wanderer", "name": "The Wanderer's Garb", "folder": "player_wanderer", "text": "He protected the village before you. Nobody knows what the long key on his belt was for. Only looks."},
- {"id": "cosmic", "name": "The Cosmic Cloak", "folder": "player_cosmic", "text": "A piece of the night, with the stars still in it. Not yours yet."}
+ {
+  "id": "traveler",
+  "name": "Traveler's Clothes",
+  "folder": "player",
+  "text": "The clothes you woke up in."
+ },
+ {
+  "id": "ironfang",
+  "name": "Ironfang Armor",
+  "folder": "player_ironfang",
+  "text": "Left behind by an ogre hunter. Only looks."
+ },
+ {
+  "id": "lily",
+  "name": "Cloak of the Lilies",
+  "folder": "player_lily",
+  "text": "Pale cloth, a thousand years old, without a single hole. Only looks."
+ },
+ {
+  "id": "king",
+  "name": "The King's Cloak",
+  "folder": "player_king",
+  "text": "He wore it for six hundred years. It is warm, and far too heavy. Only looks."
+ },
+ {
+  "id": "highorc",
+  "name": "Armor of the High Orcs",
+  "folder": "player_highorc",
+  "text": "A throne guard wore it. Still far too wide. Only looks."
+ },
+ {
+  "id": "ashbound",
+  "name": "Ashbound Armor",
+  "folder": "player_ashbound",
+  "text": "The plates are still warm. So is the cape, at the edges. Only looks.",
+  "more": {
+   "folder": "player_ashhelm",
+   "text": "With the helmet of the old wanderer. Lava is only a warm bath in it."
+  }
+ },
+ {
+  "id": "wanderer",
+  "name": "The Wanderer's Garb",
+  "folder": "player_wanderer",
+  "text": "He protected the village before you. Nobody knows what the long key on his belt was for. Only looks.",
+  "more": {
+   "folder": "player_wanderer_nokey",
+   "text": "He protected the village before you. The long key on his belt has found its lock. Only looks."
+  }
+ },
+ {
+  "id": "cosmic",
+  "name": "The Cosmic Cloak",
+  "folder": "player_cosmic",
+  "text": "A piece of the night, with the stars still in it. Vorath wore it since the beginning. Only looks."
+ },
+ {
+  "id": "olddeath",
+  "name": "Clothes of the Old Death",
+  "folder": "player_olddeath",
+  "text": "He wore them on his last evening. There is still a bit of garden in the pockets. Only looks."
+ },
+ {
+  "id": "blackcloak",
+  "name": "The Cloak of Death",
+  "folder": "player_blackcloak",
+  "text": "Black, and very light. It was never Azrael's. Only looks."
+ }
 ]

@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/prop.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/kingcastle/oven_1.png" id="2"]
+[ext_resource type="Script" path="res://scripts/world/mill_sails.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/fire_glow.gd" id="4"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(180, 28)
+
+[node name="Oven1" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+hframes = 6
+scale = Vector2(2, 2)
+position = Vector2(0, -150)
+script = ExtResource("3")
+speed = 8.0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
+shape = SubResource("s1")
+
+[node name="Fire" type="Node2D" parent="."]
+script = ExtResource("4")
+position = Vector2(0, -46)
+scale = Vector2(2.4, 2.4)

@@ -9,6 +9,8 @@ var _want := 0.0
 var _title := ""
 var _sub := ""
 var _show := 0.0      # seconds the name stays
+var _line := ""
+var _stay := 0.0      # the same for what somebody says
 
 
 func _init() -> void:
@@ -26,7 +28,14 @@ func title(text: String, sub: String, stay := 2.6) -> void:
 	_show = stay
 
 
+## One line in the lower bar, without a key press.
+func say(text: String, stay: float) -> void:
+	_line = text
+	_stay = stay
+
+
 func _process(delta: float) -> void:
+	_stay = maxf(0.0, _stay - delta)
 	_on = move_toward(_on, _want, delta * 2.6)
 	_show = maxf(0.0, _show - delta)
 	visible = _on > 0.0 or _show > 0.0
@@ -37,6 +46,9 @@ func _draw() -> void:
 	var h := roundf(HIGH * smoothstep(0.0, 1.0, _on))
 	draw_rect(Rect2(0, 0, 640, h), Color("120e1c"))
 	draw_rect(Rect2(0, 360 - h, 640, h), Color("120e1c"))
+	if _stay > 0.0:
+		var wide := UiKit.HEADING.get_string_size(_line, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+		draw_string(UiKit.HEADING, Vector2(roundf(320.0 - wide / 2.0), 347), _line, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("f4e8dc", clampf(_stay * 3.0, 0.0, 1.0)))
 	if _show <= 0.0:
 		return
 	var a := clampf(_show * 2.0, 0.0, 1.0)

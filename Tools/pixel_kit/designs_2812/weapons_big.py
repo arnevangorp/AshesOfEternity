@@ -1,0 +1,4 @@
+import sys,re,pickle; sys.path.insert(0,'/home/claude/proj/Tools/art_pipeline'); src=open('/home/claude/proj/Tools/art_pipeline/build_items.py').read(); src=src[:src.index('# name: key, box')]; exec(src)
+G={}
+for n,k,b,h in(('chain_sickle','1a3f',(20,25,92,195),76),('quarterstaff','1a3f',(144,12,164,210),100),('knight_sword','1a3f',(205,25,253,195),76),('shield','1a3f',(253,75,315,175),46),('steel_gauntlets','1a3f',(345,72,442,167),52),('fire_gauntlet','5b13',(312,38,466,254),80),('greatsword_molten','9926',(264,0,364,304),100),('molten_chunky','9926',(264,0,364,304),62)): G[n]=cutbox(k,b,h,full=(n=='fire_gauntlet')); print(n,G[n].shape)
+a,b=G['knight_sword'],G['shield']; o=np.zeros((a.shape[0],a.shape[1]+b.shape[1]+4,4),np.uint8); o[:,:a.shape[1]]=a; o[24:24+b.shape[0],a.shape[1]+4:]=b; G['knight_sword']=o; pickle.dump(G,open('/home/claude/v/weap.pkl','wb'))

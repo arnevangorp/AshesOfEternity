@@ -1,0 +1,115 @@
+[gd_scene load_steps=16 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/house_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/ash_home/room_ash_lock.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/hearth.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/bed.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/bchair.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/table.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/stool.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/drawers.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/ashpile.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/props/ash_home/pot.tscn" id="11"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(536, 142)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(64, 380)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(240, 62)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(80, 38)
+
+[node name="House" type="Node2D"]
+script = ExtResource("1")
+exit_point = Vector2(320, 302)
+y_sort_enabled = true
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 39)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(84, 198)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(556, 198)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(172, 357)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(468, 357)
+shape = SubResource("s3")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 369)
+shape = SubResource("s4")
+
+[node name="Hearth" parent="." instance=ExtResource("3")]
+position = Vector2(320, 120)
+
+[node name="Bed" parent="." instance=ExtResource("4")]
+position = Vector2(152, 216)
+
+[node name="BedLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(152, 196)
+find_id = "ash_lock_bed"
+label = "Look at the bed"
+text = "Neatly made. On the pillow lies a note: \"Keep the bolt shut, whatever it says. It is only the wind. It is only the wind.\""
+gift = ""
+reach = 52.0
+
+[node name="Bchair" parent="." instance=ExtResource("6")]
+position = Vector2(240, 188)
+
+[node name="Table" parent="." instance=ExtResource("7")]
+position = Vector2(388, 256)
+
+[node name="Stool" parent="." instance=ExtResource("8")]
+position = Vector2(464, 248)
+
+[node name="Drawers" parent="." instance=ExtResource("9")]
+position = Vector2(152, 292)
+
+[node name="DrawersLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(152, 296)
+find_id = "ash_lock_drawers"
+label = "Look in the drawers"
+text = "A mana potion and a hammer. The hammer was for the bolt. The potion was for the nerves."
+gift = "mana"
+reach = 38.0
+
+[node name="Ashpile" parent="." instance=ExtResource("10")]
+position = Vector2(484, 168)
+
+[node name="Pot" parent="." instance=ExtResource("11")]
+position = Vector2(504, 316)
+
+[node name="DoorLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(474, 116)
+find_id = "ash_lock_door"
+label = "Look at the small door"
+text = "A heavy bolt, on this side. You listen. Something behind it breathes out, very slowly. Then it says, politely: \"Is it safe yet?\""
+gift = ""
+reach = 38.0

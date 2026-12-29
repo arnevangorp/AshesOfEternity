@@ -1,0 +1,115 @@
+{
+ "_readme": "Easter egg mission after Vorath, see scripts/world/hollow/landing_quest.gd. people: npc -> step from which on he says it. stay = keeps talking about it (after = one line at a time), all others say it once.",
+ "stay": ["npc_knots", "npc_orla", "npc_chief"],
+ "people": {
+  "npc_knots": {
+   "none": [
+    "Careful. You are standing on a river. ... No. Under you. That used to be water.",
+    "This was a green island. Like the one of the ogres. We had apple trees. I had an apple tree.",
+    "When somebody died, here or over there, they put him in a little boat, with flowers. The river brought him past this bridge, and on to the land of Death. And he was always waiting for them.",
+    "I stood here. I made one knot for every boat, so that somebody had seen it go by. It is a long rope.",
+    "Then the shadows took his land, and the river started to burn. No more boats. No more dead, either. Everybody was so happy. And I still had the rope in my hands.",
+    "The last knot is three hundred years old. That boat came from the ogre island. Nobody knew yet. She went by very quietly, and I took off my hat.",
+    "But if nobody was waiting any more, where did she go? I think about that at night. ... Ask the chief over there. She came from his village."
+   ],
+   "chief": ["There is still a boat? With a bottom in it? ... Then go. I will stand here. Somebody has to see you go by."],
+   "beaten": ["You came back. Nobody has ever come back past this bridge. I don't know what to do with my rope now."],
+   "home": [
+    "She is home? The last one?",
+    "Wait. Hold this end. ... No, not so tight. There.",
+    "One less. In three hundred years, that is the first time it gets shorter."
+   ]
+  },
+  "npc_oldwanderer": {
+   "none": ["I dreamed about a boat again. A little one, with flowers in it. There's a man on the big bridge in The Burnt Village who ties knots in a rope. He'd know. He never tells me anything, but people talk to you."],
+   "chief": ["You're going to look for the boats? I waited for them once, I think. On a beach, with a blanket. I don't remember who the blanket was for."],
+   "beaten": ["You went there. You smell of the sea, and of old flowers. ... Was there a blanket? No. Never mind."],
+   "home": ["I saw her at the well this morning. She has flowers in her hand and she won't put them down. I didn't ask. I brought her a cup of tea and I didn't ask."]
+  },
+  "npc_you_fisher": {
+   "none": [
+    "I waited on this shore with the others. For the little boats. One day they stopped. We thought: nobody dies any more. What good news.",
+    "They came past a big bridge first, on the island that burns. Somebody still stands there. When it is clear I can see his hat."
+   ],
+   "beaten": ["So they were all still out there. ... I sat here the whole time. I could have looked the other way, once."]
+  },
+  "npc_you_sitter": {
+   "none": ["Some of us used to stand on the beach with blankets, for the ones in the boats. Then came a morning without a boat. Then came the rest of the mornings."],
+   "beaten": ["How many were there? You did not count? ... No. No, that is all right. I think I would not have counted either."]
+  },
+  "npc_chief": {
+   "river": [
+    "The river? Who told you about the river? ... The man with the rope. Yes. He would still be there.",
+    "It is true. We sent them that way. You wash them. You put on the white linen, and flowers in the boat. And then you let go. That is all of it. You let go.",
+    "One boat had already left when we heard about Death. We never knew where it ended.",
+    "There is one boat left on this island. It lies at Last Hearth, under the leaves. The boatman brought them to the river with it. He says it still knows the way.",
+    "Who was in it? ... No. I don't want to talk about who was in it. Go and look. Somebody should have done that a long time ago."
+   ],
+   "beaten": ["You have been there. I can see it. ... No. Don't tell me yet. Let me sit down first."],
+   "home": ["She says I have to fix the roof. Three hundred years, and she starts with the roof. ... I am so happy about that roof."]
+  },
+  "npc_boatman_camp": {
+   "chief": [
+    "The boat? Take it. I rowed them out with it, you know. The whole village, one by one. I was good at it. I never splashed.",
+    "There was always somebody waiting for them. One night there was nobody. I left them there anyway. I have not slept well since.",
+    "It asks where you want to go now. Don't say it out loud. Just think of them, and it goes."
+   ],
+   "beaten": ["It brought you back! It has never brought anybody back. ... Did you see them? Were they angry with me?"],
+   "home": ["She walked past me. She said good morning. ... I took off my hat, and I forgot to put it on again."]
+  },
+  "npc_old_man": {
+   "home": ["So now there are two of us with a wife who came back. I told the chief we should start a club. He cried, so I think that's a yes."]
+  },
+  "npc_orla": {
+   "orla": ["I am ready. I have been ready for three hundred years. Is it far?"],
+   "home": ["Everything is so loud here. The well, the chickens. Say something, chicken. ... Isn't that wonderful?"]
+  }
+ },
+ "after": {
+  "npc_knotsnone": ["Ask the chief. I only make the knots."],
+  "npc_knotschief": ["Go on. I have my hat in my hand already."],
+  "npc_knotsbeaten": ["Bring them home, if you can. I can untie, too. I never had to."],
+  "npc_knotshome": ["One less. I counted again. It is still one less.", "Azrael will come for the others, one day. When somebody can be Death again. Then I untie the whole thing, and then I sit down under my tree.", "She waved at me. From a boat that went the wrong way. I have never seen that."],
+  "npc_orlahome": ["I kept my eyes shut the whole time, and I still know every plank of that boat.", "He talks in his sleep now. He says goodbye. I pinch him, and then he stops.", "I put the flowers in the well. They float.", "Those others over there. They held each other so tight. I was afraid of them, and they were only cold."],
+  "npc_chieforla": ["Did you find it, the boat?"],
+  "npc_chiefriver": ["At Last Hearth, under the leaves. ... Be careful with it."],
+  "npc_chiefchief": ["At Last Hearth, under the leaves. ... Be careful with it."],
+  "npc_chiefbeaten": ["Was it cold there? ... No. Don't tell me."],
+  "npc_chiefhome": ["She still puts salt in everything. I had forgotten. How could I forget that?", "I pushed that boat with these hands. Now she holds them, and says that they are cold. They are not cold.", "I am the chief. I should have a word for you. I looked for one all night. I don't have it.", "I'm at the well. If you need me. If you need us."]
+ },
+ "quest": "Find the boat at Last Hearth.",
+ "boat": "Look at the boat",
+ "where": "Where do you want to go?",
+ "where_note": "It moves a little, all by itself.",
+ "arrive": "So many boats.",
+ "back": "Row back to Last Hearth",
+ "bring": "Take her home",
+ "staff_left": "Something still stands in the black, where it lay. It hums. You should not leave it here with them.",
+ "look": "Look at her",
+ "nobody": "The woman",
+ "wake": [
+  "Is it morning?",
+  "... You are not him. You don't have a sickle. And you are much too young.",
+  "I kept my eyes shut. That is how you do it, isn't it? I did not want to be bad at it.",
+  "First there was the river, and then there was no river. I heard the others cry. Then they all went and lay down together, and I was afraid of them. So I lay very still.",
+  "How long was it? ... No. Tell me when I am standing."
+ ],
+ "up": [
+  "Nobody can die any more? Not one person?",
+  "Then what was all this for? I had new linen.",
+  "Would you bring me home? There is a man there who is going to say that he is not crying."
+ ],
+ "home": "Bring her home. She waits beside the boat.",
+ "sail": ["I have never been in it sitting up. You can see so much."],
+ "scene": [
+  ["chief", "Ah, it's you. Did you find it? The b..."],
+  ["chief", "..."],
+  ["chief", "Orla."],
+  ["orla", "You put the flowers on the wrong side."],
+  ["chief", "I know. I couldn't see. I was crying."],
+  ["orla", "I heard you say goodbye. I couldn't move. I heard all of it.", "You talked for so long. You said you would fix the roof."],
+  ["chief", "I pushed you off. With these hands. And the next morning a rider came, and he said that nobody can die any more.", "One day. It was one day, Orla."],
+  ["orla", "Then you were one day early. You were always too early for everything."],
+  ["orla", "Come here. You look terrible."]
+ ]
+}

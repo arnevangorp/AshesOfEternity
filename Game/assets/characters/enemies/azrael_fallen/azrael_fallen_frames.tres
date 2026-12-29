@@ -1,0 +1,231 @@
+[gd_resource type="SpriteFrames" load_steps=32 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/azrael_fallen/azrael_fallen.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="f_0_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_1"]
+atlas = ExtResource("1")
+region = Rect2(175, 0, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_2"]
+atlas = ExtResource("1")
+region = Rect2(350, 0, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_3"]
+atlas = ExtResource("1")
+region = Rect2(525, 0, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_4"]
+atlas = ExtResource("1")
+region = Rect2(700, 0, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_5"]
+atlas = ExtResource("1")
+region = Rect2(875, 0, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_6"]
+atlas = ExtResource("1")
+region = Rect2(0, 125, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_7"]
+atlas = ExtResource("1")
+region = Rect2(175, 125, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_8"]
+atlas = ExtResource("1")
+region = Rect2(350, 125, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_9"]
+atlas = ExtResource("1")
+region = Rect2(525, 125, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_10"]
+atlas = ExtResource("1")
+region = Rect2(700, 125, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_0_11"]
+atlas = ExtResource("1")
+region = Rect2(875, 125, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 250, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_1"]
+atlas = ExtResource("1")
+region = Rect2(175, 250, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_2"]
+atlas = ExtResource("1")
+region = Rect2(350, 250, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_3"]
+atlas = ExtResource("1")
+region = Rect2(525, 250, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_4"]
+atlas = ExtResource("1")
+region = Rect2(700, 250, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_5"]
+atlas = ExtResource("1")
+region = Rect2(875, 250, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_6"]
+atlas = ExtResource("1")
+region = Rect2(0, 375, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_1_7"]
+atlas = ExtResource("1")
+region = Rect2(175, 375, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_0"]
+atlas = ExtResource("1")
+region = Rect2(350, 375, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_1"]
+atlas = ExtResource("1")
+region = Rect2(525, 375, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_2"]
+atlas = ExtResource("1")
+region = Rect2(700, 375, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_3"]
+atlas = ExtResource("1")
+region = Rect2(875, 375, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_4"]
+atlas = ExtResource("1")
+region = Rect2(0, 500, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_5"]
+atlas = ExtResource("1")
+region = Rect2(175, 500, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_6"]
+atlas = ExtResource("1")
+region = Rect2(350, 500, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_7"]
+atlas = ExtResource("1")
+region = Rect2(525, 500, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_8"]
+atlas = ExtResource("1")
+region = Rect2(700, 500, 175, 125)
+
+[sub_resource type="AtlasTexture" id="f_2_9"]
+atlas = ExtResource("1")
+region = Rect2(875, 500, 175, 125)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_11")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_7")
+}],
+"loop": false,
+"name": &"spread_side",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_9")
+}],
+"loop": true,
+"name": &"fly_side",
+"speed": 13.0
+}]

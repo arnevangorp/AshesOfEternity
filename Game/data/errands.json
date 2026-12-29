@@ -369,7 +369,7 @@
    "fight": "Beat the Eternal Sentinel.",
    "take": "Take the golden stone.",
    "title": "Eternal Sentinel",
-   "sub": "it came a long way for one stone",
+   "sub": "Guardian of the Golden Stone",
    "shield": "His helpers keep him safe. Stop them first.",
    "hint": "Men digging for gold, that's the gold cave. But if it fell that deep and came up by itself, I wouldn't look on the high floors. Right at the bottom, at the far end."
   },
@@ -456,11 +456,5 @@
   "Sit down. You know what I heard?"
  ],
  "ask_inn": "Stuck? The innkeeper hears everything.",
- "note_wrong": "The wheels turn back. That was not his round.",
- "thanks": {
-  "title": "Thank you for playing the beta",
-  "text": "Ironfang is finished. The other islands are still under the clouds.\nTell us on Discord what you liked, and where you got stuck.",
-  "discord": "Join the Discord",
-  "stay": "Keep walking around"
- }
+ "note_wrong": "The wheels turn back. That was not his round."
 }

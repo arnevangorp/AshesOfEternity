@@ -311,7 +311,7 @@
  "lily_knight": {
   "name": "The Sleeping Knight",
   "title": "The Sleeping Knight",
-  "sub": "Keeper of the Lilies",
+  "sub": "The Last Vigil",
   "music": "music_knight",
   "meet": [
    "You opened the door. So the flames called, and you actually came. I'd started to think they were calling the wrong address.",
@@ -567,7 +567,7 @@
  "throne_keeper": {
   "name": "Morr",
   "title": "Morr",
-  "sub": "Who Keeps the Chair Warm",
+  "sub": "The Hollow Crown",
   "music": "music_morr",
   "meet": [
    "Kneel before the ... oh, never mind. Stay on your feet. I'm so tired of that bit.",
@@ -693,8 +693,8 @@
  "king": {
   "name": "Gorath",
   "title": "Gorath",
-  "sub": "the Unyielding",
-  "sub_burning": "who cannot end",
+  "sub": "The Unyielding",
+  "sub_burning": "King Without End",
   "music": "music_gorath",
   "meet": [
    "I heard you at the first gate. I thought: he'll turn around. They always turn around. Then the bars went down, and I thought: oh no. Now I have to get up.",
@@ -1029,6 +1029,507 @@
    "I walked into my own kitchen this morning. Six hundred years, and he never moved my cup.",
    "People here don't dare to ask me what it was like. It was nothing. That's all. Honestly? It was the best sleep I've ever had.",
    "He holds my hand when he thinks I'm asleep. I'm never asleep. I've slept enough."
+  ]
+ },
+ "npc_cinder": {
+  "name": "Mother Cinder",
+  "lines": [
+   "Careful, dear, the ground's hot."
+  ],
+  "call": "Mind your feet, dear!"
+ },
+ "npc_ferro": {
+  "name": "Old Ferro",
+  "lines": [
+   "Can't stop. Working."
+  ],
+  "call": "Out of the way, coal coming!"
+ },
+ "npc_ilse": {
+  "name": "Ilse",
+  "call": "You're walking the wrong way!",
+  "lines": [
+   "Everybody runs away from the smoke and you walk towards it. I like that. I don't understand it, but I like it.",
+   "My lamp burns cold. That's why it's still mine. The factory only takes the warm ones.",
+   "I light the way for people who leave. Nobody has left in a while. I've started to light the way for the lizards."
+  ],
+  "thanks": [
+   "Three little fires, walking behind you like ducks! I haven't laughed like that since the roof fell in.",
+   "It's warm by Cinder's hearth again. I held my hands over it and then I had to look at the sky for a moment. The smoke, you know. In the eyes."
+  ]
+ },
+ "npc_aurelio": {
+  "name": "Lord Aurelio",
+  "call": "You there! Are you from the office?",
+  "lines": [
+   "I own this factory. I think. There was a paper once. It burned. Everything here does.",
+   "I ordered it to stop, you know. In the first year. It turns out you can own a thing and it still doesn't listen to you.",
+   "What do we make here? Good question. Excellent question. I've been meaning to ask somebody."
+  ],
+  "thanks": [
+   "It stopped. Two hundred years I shouted at it, and you pulled a lever. ... Was it always there, the lever?",
+   "I looked in the storehouse. We made spoons. All this, for spoons. There's one for everybody in the world. Twice."
+  ]
+ },
+ "sylval": {
+  "name": "Sylval",
+  "title": "Sylval",
+  "sub": "The Burning Wind",
+  "music": "music_sylval",
+  "meet": [
+   "You're slow. That door has been open for six breaths. I counted. I always count.",
+   "The King gave me this bowl. \"Watch this for a moment, Sylval.\" A moment! That was three hundred years ago. I've been watching it very fast.",
+   "The other one blinked. He's still outside, isn't he? I hear him scratch the wall at night. I never go out. If I stop to talk, I start to think.",
+   "So. Don't blink."
+  ],
+  "again": [
+   "Again! Good. Good, good. I was getting bored. Don't blink this time."
+  ],
+  "beaten": [
+   "Oh. ... Oh, that's what sitting feels like.",
+   "My legs have been running for three hundred years. I think they were ahead of me the whole time.",
+   "Take the sword. It runs, too. And take the bowl. A moment's over when somebody comes to say so. That was you."
+  ],
+  "after": [
+   "Go on without me. I'm sitting. I'm very good at it, look.",
+   "I counted to a thousand just now. Slowly! It's a completely different number.",
+   "Tell the other one ... tell him he didn't blink that badly."
+  ],
+  "take": "His sword stands in the ground. Take it.",
+  "go": "The bowl behind him still shines.",
+  "barred": "The fire is in the way"
+ },
+ "npc_oldwanderer_sit": {
+  "name": "The Old Wanderer",
+  "lines": [
+   "Mind the step."
+  ],
+  "call": "Mind the step!"
+ },
+ "npc_oldwanderer": {
+  "name": "The Old Wanderer",
+  "lines": [
+   "Good evening. It is evening, isn't it?"
+  ],
+  "call": "There you are!"
+ },
+ "volcano_king": {
+  "name": "The King of the Volcano",
+  "title": "The King of the Volcano",
+  "sub": "Breaker of Swords",
+  "sub_burning": "The Living Eruption",
+  "music": "music_volcano",
+  "meet": [
+   "You came up all those stairs. So you mean it.",
+   "Every sword that was raised against me has melted. I stopped counting the hands that held them.",
+   "Four hundred years I have sat on this mountain to keep it down. When I stand up, it stands up with me. That is the price.",
+   "My knight kept the whole world away from me, so that I would never have to stand. You broke him. And now I am standing.",
+   "Turn around, or raise your weapon. I will not say it twice."
+  ],
+  "again": [
+   "You came back. Then raise your weapon."
+  ],
+  "change": [
+   "\"Four hundred years I have held it down.\"",
+   "\"Now I let go.\""
+  ],
+  "beaten": [
+   "... It is quiet. The mountain is asleep. And I am not holding it.",
+   "My hands are cold. I had forgotten how that feels.",
+   "I could not die, and I could not rest. For one single night I was angry about that. A village burned for it. I still hear them.",
+   "Somebody with black wings is waiting for you at the water. He has taken many across. I never saw one of them come back.",
+   "The door beside my throne goes down to the shore. Go. And if you ever find the end of all this, remember that I am still here."
+  ],
+  "after": [
+   "All my life I have touched stone. Today I felt it.",
+   "Tell my knight that he can stop now. He has done enough.",
+   "Go. He has waited long enough."
+  ],
+  "take": "",
+  "go": "The door beside the throne goes down to the water.",
+  "barred": "The King of the Volcano is still standing"
+ },
+ "magma_lord": {
+  "name": "The Magma Knight",
+  "title": "The Magma Knight",
+  "sub": "Shield of the Volcano",
+  "sub_burning": "Wings of Ash",
+  "music": "music_magma",
+  "meet": [
+   "Stop. Shoes.",
+   "... You didn't wipe them. They never do. I sweep this hall every morning, you know. On my knees. In armour.",
+   "I'm the Right Hand of the King of this mountain. He rules, and I keep the pests away from him. Moths. Salesmen. Heroes. Heroes are the worst, they come back.",
+   "For four hundred years nobody has got between me and him. You won't even get between me and the door.",
+   "So. Which one are you?"
+  ],
+  "again": [
+   "You came back. I told you. Heroes are the worst."
+  ],
+  "change": [
+   "\"Enough.\"",
+   "\"The King said: be careful with the mountain.\"",
+   "\"The King isn't here.\""
+  ],
+  "beaten": [
+   "... Oh. Oh no. Do you hear that? That's the mountain. I promised him I wouldn't.",
+   "Four hundred years I kept everything away from him. And now I'm the one who woke him up.",
+   "The door's open. Go. I'm not letting you through, I just can't stand up. That's a difference! Tell him that, if you see him.",
+   "RUN, you silly pest!"
+  ],
+  "after": [
+   "Why are you still here? RUN!",
+   "I'm fine. I live in lava. YOU don't. Go!"
+  ],
+  "take": "",
+  "go": "The mountain is breaking open. Out, through the door in the north-east!",
+  "barred": "The door does not move. The Right Hand of the King stands in the hall"
+ },
+ "npc_cinder_road": {
+  "name": "Mother Cinder",
+  "body": "npc_cinder",
+  "lines": [
+   "There you are, dear! In one piece, and hardly burnt. Well. Hardly.",
+   "The whole mountain came down on our heads! At breakfast I counted the plates, and there were five too many. Five people. They're somewhere behind these stones.",
+   "You have to hit them. The stones, dear, not the people. You can hear them if you come close.",
+   "I tried it myself with the soup spoon. It's a good spoon, but it isn't that good."
+  ],
+  "thanks": [
+   "Five plates, five people. I'll have to put more water in the soup. Isn't that wonderful?",
+   "Go on, dear. It's quiet that way. I don't think anybody will hit you there. You could use an afternoon like that."
+  ],
+  "call": "There you are!"
+ },
+ "npc_berta": {
+  "name": "Berta",
+  "calls": [
+   "Hello? Is that the door?",
+   "I smell smoke!",
+   "Mind the shelf!"
+  ],
+  "hello": [
+   "Is somebody there? Good! Don't come in, there's no room. There's me, and there's the oven, and the oven was here first.",
+   "Hit it a bit lower! That's what I tell everybody about everything."
+  ],
+  "freed": [
+   "Oh, fresh air! It smells terrible. I missed it.",
+   "I only went in to get the bread out. Then the mountain sat down in front of the door. Two loaves I ate. It took me one day to get hungry and two minutes to feel guilty.",
+   "Here I am. You're thin. Everybody who saves people is thin, I've noticed."
+  ],
+  "lines": [
+   "I'm going to bake again. Outside, this time.",
+   "The oven's still in there. It doesn't mind."
+  ]
+ },
+ "npc_anselm": {
+  "name": "Anselm",
+  "calls": [
+   "... finally, quiet.",
+   "No, no. I'm fine.",
+   "Is it still today?"
+  ],
+  "hello": [
+   "Go away, I'm enjoying the silence. ... Are you still there? Don't go away.",
+   "Forty years I've asked them for some peace and quiet. I got it yesterday. All of it at once."
+  ],
+  "freed": [
+   "Well. That was quiet.",
+   "Do you know what you hear, after a day? Yourself. I'm not very interesting. I told myself the same story four times, and I didn't laugh once.",
+   "I'm going to sit next to somebody loud now. Berta, maybe. She hums."
+  ],
+  "lines": [
+   "Listen to that! Somebody's arguing. Lovely.",
+   "I used to say I like nobody. It turns out I like them a little further away than Berta does."
+  ]
+ },
+ "npc_tam": {
+  "name": "Tam",
+  "calls": [
+   "Nearly there!",
+   "Dig, dig, dig ...",
+   "Hello, daylight?"
+  ],
+  "hello": [
+   "Don't worry, I'm digging you out! ... Wait. Which one of us is inside?",
+   "I've dug eleven metres already! I must be nearly out. It's getting warmer."
+  ],
+  "freed": [
+   "Daylight! From THAT side?",
+   "I dug for a day and a half. Into the mountain. It did get warmer, and I thought: that's the sun.",
+   "In the factory they always told us which way to dig. I'll have to get used to choosing."
+  ],
+  "lines": [
+   "Eleven metres. If anybody needs a very long cellar, I have one.",
+   "I keep digging in my sleep. My wife's side of the bed is a hole now."
+  ]
+ },
+ "npc_lina": {
+  "name": "Lina",
+  "calls": [
+   "Shh, it's asleep.",
+   "We're in here!",
+   "Careful, it bites!"
+  ],
+  "hello": [
+   "Can you do it softly? There's a fire lizard in here with me, and it has just fallen asleep on my feet.",
+   "It was scared too. It didn't bite me once. Well, once."
+  ],
+  "freed": [
+   "Thank you. ... No, let it go, it's all right. Look, it's running home.",
+   "It came in after me when the stones fell. We looked at each other for an hour, and then it put its head on my knee. It was shaking.",
+   "I've been afraid of them my whole life. Now I know they snore."
+  ],
+  "lines": [
+   "It came back this morning, with two others. I think I'm a place now.",
+   "Everybody's only a monster until you're shut in together."
+  ]
+ },
+ "npc_imps": {
+  "name": "Pim and Pam",
+  "calls": [
+   "Shh! He'll hear you!",
+   "We're not here!",
+   "Find somebody else!"
+  ],
+  "hello": [
+   "Go away, we're hiding! We've been hiding since yesterday. We're WINNING.",
+   "Nobody has found us! Not even Mama! It's the best place ever."
+  ],
+  "freed": [
+   "Awww. You found us.",
+   "We hid when the mountain went boom. Then the stones came and it was even better! Nobody could see us at all.",
+   "Then it was dark, and Pam said she wasn't scared, so I wasn't either. ... Is Mama very angry? Did she cry? You can say it."
+  ],
+  "lines": [
+   "Now you hide! No, somewhere we can see you.",
+   "Mama held us for an hour. We couldn't breathe. It was fine."
+  ]
+ },
+ "npc_you_keeper": {
+  "name": "The Lantern Keeper",
+  "lines": [
+   "Mind the lanterns."
+  ],
+  "call": ""
+ },
+ "npc_you_fisher": {
+  "name": "The Fisher",
+  "call": "",
+  "lines": [
+   "I am not fishing. I look at my face in the water. It is still the same one. I check every day.",
+   "He brought you too, then. In the boat. Did he say it? \"The others came this way.\" He says it so softly. As if it was not his fault.",
+   "I turned around at the first step. Everybody else went up. I am the only one of us who is still dry.",
+   "You want to know if I am ashamed. No. I have tea, and I have a roof. Most of it."
+  ],
+  "thanks": [
+   "All the lanterns are burning. I can see my face at night now. ... I am not sure I wanted that.",
+   "If you come back down, there is a cup for you. It has been clean for a very long time."
+  ]
+ },
+ "npc_you_echo": {
+  "name": "The Echo",
+  "call": "",
+  "lines": [
+   "..."
+  ],
+  "echo": true
+ },
+ "npc_you_false": {
+  "name": "The Real One",
+  "call": "",
+  "lines": [
+   "You look just like me. Stop that. I was here first.",
+   "Say something that only I would know. ... See? You do not know it. So you are not me.",
+   "Azrael told me I was the one. He looked me in the eye when he said it. He looked very tired.",
+   "I have a scar on my left hand from the bread knife. ... Show me your hand. ... No. Put it away. Put it away."
+  ],
+  "thanks": [
+   "The light is on again. It makes it harder, you know. In the dark I am the only one.",
+   "Go up, then. When he asks who you are, say you are not me. I would like that."
+  ]
+ },
+ "npc_you_sitter": {
+  "name": "The Counter",
+  "call": "",
+  "lines": [
+   "Four hundred and eleven. You are four hundred and twelve. Sit down. It takes a while.",
+   "I counted the steps of the road once. Then I counted who went up it. Then who came back. That last one was quick.",
+   "My beard started when I stopped. I thought: when it reaches the ground, I will go up. It has been on the ground for a long time.",
+   "There is one at the end of the road who never sat down. Do not talk to him about resting."
+  ],
+  "thanks": [
+   "Five lanterns. I heard you light them. Click, click. I had forgotten that things can go up as well as down.",
+   "Four hundred and twelve. I will leave a little space after your line. Just in case."
+  ]
+ },
+ "one_before": {
+  "name": "The One Before You",
+  "title": "The One Before You",
+  "sub": "Four Hundred and Eleven",
+  "music": "music_mirror",
+  "meet": [
+   "Another one.",
+   "He sends them faster now. He does not even wait for the last one to stop breathing.",
+   "I walked this road with that same face. I believed every word he said. I lit the lanterns too. Everybody lights the lanterns.",
+   "I won, once. I stood in front of him with this cloak on my shoulders. And I saw how tired he was, and I waited. One second. That was all he needed.",
+   "So I stand here now, and I keep the weak ones away from him. That is the kindest thing I can still do.",
+   "Look at you. You are not worth his time."
+  ],
+  "again": [
+   "You stood up again. So did I, the first hundred times."
+  ],
+  "beaten": [
+   "... Oh. So that is how it looks from the outside.",
+   "You did not wait. I saw it. There was a moment, and you did not wait for me.",
+   "I called you weak. I was talking to myself. I do that a lot up here.",
+   "You are worth it. Go. He has been waiting so long for one of us to win.",
+   "And if he looks tired: hit him anyway. That is what he is asking you."
+  ],
+  "after": [
+   "Go on. I will hold the road until you are through.",
+   "I never wanted to be the last one. I wanted to be the one before the last.",
+   "There was a sword in the wall down there, when I came. Somebody had taken it out. I always wondered who dared to put it back."
+  ],
+  "take": "",
+  "go": "The gate behind him is open. Go through.",
+  "barred": "He stands in the way"
+ },
+ "vorath": {
+  "name": "Vorath",
+  "title": "Vorath",
+  "sub": "The First Star",
+  "sub_sky": "The Swallowed Sky",
+  "music": "music_star",
+  "meet": [
+   "You are small. They are always so small.",
+   "This was the first light there ever was. I ate it. After that I was not hungry for a very long time.",
+   "Somebody stood here before you. He was afraid, and he asked me for a little. So I gave him a little.",
+   "He cried when I put it into his hands. Then he went home and broke something that was never his.",
+   "I do not give any more. Whoever wants the rest has to take it out of me.",
+   "The sword you put in my door is one of my teeth. Show me that you can hold it."
+  ],
+  "again": [
+   "Still here. Good. The dark is long."
+  ],
+  "change": [
+   "\"That was the light.\"",
+   "\"Now see what I kept it from.\""
+  ],
+  "beaten": [
+   "... Quiet. For the first time since the beginning, it is quiet in me.",
+   "He took a little, and he became a monster. You take everything, and you only look sad.",
+   "Then it is yours. The sword that ate the star, and the night that I wore.",
+   "If you ever stand in front of the one who was afraid: do not tell him that you met me. He will know. He will see it on your shoulders.",
+   "Now close the door behind you. I would like to sleep."
+  ],
+  "after": [
+   "...",
+   "The night fits you better than it did me."
+  ],
+  "take": "",
+  "go": "The star is quiet. Walk into the light to go back.",
+  "barred": ""
+ },
+ "npc_knots": {
+  "name": "The Knot-Keeper",
+  "call": "",
+  "lines": [
+   "Careful. You are standing on a river."
+  ]
+ },
+ "npc_orla": {
+  "name": "Orla",
+  "call": "",
+  "lines": [
+   "Everything is so loud here."
+  ]
+ },
+ "unclaimed": {
+  "name": "The Unclaimed",
+  "title": "The Unclaimed",
+  "sub": "Nobody Came For Them",
+  "sub_awake": "They Are Awake",
+  "music": "music_unclaimed",
+  "faces": [
+   "Is it our turn?",
+   "Is it our turn?",
+   "It is so cold.",
+   "Is that him?"
+  ],
+  "take": "They sleep. Something still stands in the black.",
+  "go": "Up the stairs lies one more. A little boat, with flowers.",
+  "barred": ""
+ },
+ "npc_gardener": {
+  "name": "The Gardener",
+  "call": "",
+  "lines": [
+   "Wipe your feet."
+  ]
+ },
+ "npc_old_death": {
+  "name": "The Old Death",
+  "call": "",
+  "lines": [
+   "Sit down."
+  ]
+ },
+ "npc_tomas": {
+  "name": "Tomas",
+  "call": "",
+  "lines": [
+   "..."
+  ]
+ },
+ "npc_mother_field": {
+  "name": "Bread Woman",
+  "body": "npc_grandmother",
+  "call": "",
+  "lines": [
+   "..."
+  ]
+ },
+ "npc_wanderer_garden": {
+  "name": "The Old Wanderer",
+  "body": "npc_oldwanderer",
+  "call": "",
+  "lines": [
+   "..."
+  ]
+ },
+ "npc_orla_garden": {
+  "name": "Orla",
+  "body": "npc_orla",
+  "call": "",
+  "lines": [
+   "..."
+  ]
+ },
+ "npc_night_a": {
+  "name": "Somebody",
+  "call": "",
+  "lines": [
+   "..."
+  ]
+ },
+ "npc_night_b": {
+  "name": "Somebody",
+  "call": "",
+  "lines": [
+   "..."
+  ]
+ },
+ "npc_night_c": {
+  "name": "Somebody",
+  "call": "",
+  "lines": [
+   "..."
+  ]
+ },
+ "npc_night_d": {
+  "name": "Somebody",
+  "call": "",
+  "lines": [
+   "..."
   ]
  }
 }

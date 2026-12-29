@@ -1,0 +1,105 @@
+[gd_resource type="SpriteFrames" load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/npcs/npc_tomas/npc_tomas.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="f_0_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_0_1"]
+atlas = ExtResource("1")
+region = Rect2(33, 0, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_0_2"]
+atlas = ExtResource("1")
+region = Rect2(66, 0, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_0_3"]
+atlas = ExtResource("1")
+region = Rect2(99, 0, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_1_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 55, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_1_1"]
+atlas = ExtResource("1")
+region = Rect2(33, 55, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_1_2"]
+atlas = ExtResource("1")
+region = Rect2(66, 55, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_1_3"]
+atlas = ExtResource("1")
+region = Rect2(99, 55, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_2_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 110, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_2_1"]
+atlas = ExtResource("1")
+region = Rect2(33, 110, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_2_2"]
+atlas = ExtResource("1")
+region = Rect2(66, 110, 33, 55)
+
+[sub_resource type="AtlasTexture" id="f_2_3"]
+atlas = ExtResource("1")
+region = Rect2(99, 110, 33, 55)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_0_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_0_3")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 4.3
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_1_3")
+}],
+"loop": true,
+"name": &"talk_side",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f_2_3")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 7.0
+}]

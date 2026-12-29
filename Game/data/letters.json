@@ -1,0 +1,354 @@
+{
+ "_readme": "The Last Letters, see scripts/world/quests/letters_quest.gd. paper = what stands in a letter. Everything else: who says what in which step.",
+ "title": "The Last Letters",
+ "note": {
+  "head": "The Last Letters",
+  "a": "Two brothers in the Field of the Great Sword",
+  "a1": "Find their mother. She brings the bread on the King's Bridge",
+  "a2": "Beat the ogres in the Field of the Great Sword",
+  "b": "Lord Aurelio, at the Factory",
+  "b1": "Go down the hatch near Lord Aurelio, at the Factory",
+  "b2": "Bring the paper to Lord Aurelio",
+  "c": "The King of the Volcano",
+  "c1": "The King needs black ink. Fill a bottle at the dark lake in The Still Water, on the volcano island",
+  "c2": "Bring the ink to the King of the Volcano",
+  "c3": "Bring the King's answer to Mother Cinder, in The Burnt Village",
+  "d": "Somebody on the Long Road. He hums.",
+  "e": "One letter is missing. Somebody signed for it at The Horned Fortress.",
+  "f": "Bring the empty bag back to Emil."
+ },
+ "emil": {
+  "ask": [
+   "... Oh. It's you. No, I'm not walking today. I'm standing still.",
+   "I always said: if I stand still, I might open one. Well. My shoelace broke, this morning. I stood still.",
+   "It was already half open. The glue is six hundred years old. It said: \"I am still waiting.\" That's all it said. Six hundred years, and I had it in my bag the whole time.",
+   "I can't bring them. I ring the bell at the big gate, and an ogre takes them, and I say thank you. You walked straight through that gate.",
+   "Take the bag. There are four in it. The fifth pocket is empty, somebody signed for that one long ago.",
+   "Don't read them unless they ask you to. Please. ... And wipe your feet, if they have a door."
+  ],
+  "wait": [
+   "Did you find them? ... Don't tell me what was in it. Only tell me what their face did.",
+   "I walked my round without the bag. I kept falling over to one side.",
+   "I lie in bed and I hear them lying there. In the bag. I know that's not possible."
+  ],
+  "missing": [
+   "All four! What did they say? No. Don't tell me. ... Tell me tomorrow.",
+   "But the fifth pocket. An ogre with a big sack signed for it, at the fortress with the horns. He has nice handwriting. For an ogre. For anybody.",
+   "He never brought it to anyone, did he? I always wondered. He said thank you every time, and he looked so happy."
+  ],
+  "home": [
+   "You're back. Is it ... may I?",
+   "Empty. ... Wait. Let me turn it around. ... No, nothing falls out. It's really empty.",
+   "And there was one for you as well! Sixty years I walk past people and say there's nothing for them. There was something for you, all that time.",
+   "I think I'll sit down now. ... Oh. That's nice. Is that what everybody does, all day?",
+   "What do people do, when they're done? ... No, don't tell me. I'd like to find out."
+  ],
+  "keep": "And he keeps the others? Good. Somebody should read them.",
+  "share": "He sent me a list, you know. Of everybody who never got theirs. In that handwriting. We're going to walk the round together. He carries the sack.",
+  "after": [
+   "I sat on the bench until it was dark. Then I sat there a bit longer.",
+   "People say good morning to me now, and I don't have to say there's nothing.",
+   "I wrote a letter, yesterday. To myself. I'm going to be so surprised."
+  ]
+ },
+ "brothers": {
+  "give": "Give them the letter",
+  "ask": [
+   "A letter? For us? ... Nobody writes to us. Everybody who can write is lying here.",
+   "My eyes are bad. And he can't read, he only pretends. Go on, you do it. Loud. So that he hears it too."
+  ],
+  "paper": [
+   "To my two boys,",
+   "They say everybody at the big sword is under the ground by now. I don't believe them. I'd have felt it.",
+   "I took work at the castle bridge, so that I am close. I bring the bread there every morning. When the wind is right I can almost see your field.",
+   "I don't dare to come and look. As long as I don't look, you are both fine.",
+   "Did you two make up? You always make up.",
+   "Mum"
+  ],
+  "after": [
+   "...",
+   "She's on the bridge. She's been on the bridge. That's what, half a day from here?",
+   "Hey! HEY! Did you hear that? ... He heard it. He's crying. I can tell from the way he's looking at the sky.",
+   "Tell her to come. No, tell her we look awful, and then tell her to come."
+  ],
+  "stay": [
+   "Is she coming? Do I look all right? Don't answer that.",
+   "He's combing his hair with a spear. Four hundred years he doesn't care, and now this."
+  ],
+  "mother": [
+   "There you are, love! Bread? ... What do you mean, my boys? What about my boys?",
+   "They read it. They're ... both of them? They're both there? They were there the WHOLE time?",
+   "Three hundred years I walked past that field. I put my hand next to my eyes, so that I couldn't see it by accident.",
+   "I'm coming. I'm coming right now. But there are ogres on that field again, I heard them this morning. I've got a bread knife. It's not a very good one.",
+   "Go ahead of me, will you? Make some room. I'll be right behind you. I only have to put my good shawl on."
+  ],
+  "mother_stay": [
+   "I'm coming, I'm coming! Is the field clear? I'm looking for my good shawl. I'm wearing it. Of course I'm wearing it."
+  ],
+  "ogres": "Ogres! They are between the brothers and the road. Beat them.",
+  "scene": [
+   [
+    "mother",
+    "Which one of you left the gate open?"
+   ],
+   [
+    "one",
+    "... Mum?"
+   ],
+   [
+    "mother",
+    "Look at you. Look at the two of you. Four hundred years, and nobody thought of brushing his hair."
+   ],
+   [
+    "two",
+    "He started it."
+   ],
+   [
+    "one",
+    "I did NOT start it."
+   ],
+   [
+    "mother",
+    "I brought bread. It's from this morning. ... It's from every morning. I always made two too many."
+   ],
+   [
+    "one",
+    "We thought you had forgotten us."
+   ],
+   [
+    "mother",
+    "I set the table for you. Every day. Move over. No, both of you. I want to sit in the middle."
+   ]
+  ],
+  "done": "One letter less in the bag.",
+  "later_one": [
+   "She falls asleep between us. We don't move until she wakes up. My leg is completely dead. It's wonderful."
+  ],
+  "later_two": [
+   "She asked who started it. The war, she meant. We both said: him."
+  ],
+  "later_mother": [
+   "I still go to the bridge in the morning. But now I walk back this way.",
+   "He snores, that one. I'd forgotten that. How could I forget that?"
+  ]
+ },
+ "aurelio": {
+  "ask": [
+   "A letter? From the office? I knew it! Two hundred years I ask them, and ... oh. It's old. It's from my father.",
+   "Hold my gloves. Read it to me, I don't have my glasses. I never had glasses. I just don't want to read it alone."
+  ],
+  "paper": [
+   "My son,",
+   "I have to tell you something about the factory, and you will be angry.",
+   "It is not ours. It was never ours. The people who built it paid for it with their own hands, one brick each. I only held the money for them. I was going to tell everybody. Then I had a good chair, and a big hat.",
+   "The real paper lies below, on the cold floor, where the first oven stands. I put out the fire there myself, so that nobody would go and look.",
+   "You decide. I never could.",
+   "Your father"
+  ],
+  "after": [
+   "...",
+   "I have shouted at people about that factory. I fined a man for sitting down.",
+   "There is a hatch, over there. I always told everybody it was a drain. Would you ... I can't go down there. I'd put the light out again."
+  ],
+  "stay": [
+   "The hatch is a bit further up the road. It's cold down there. It wasn't always.",
+   "If the paper says it's mine after all, then ... no. It won't say that."
+  ],
+  "back": [
+   "You have it. It has everybody's name on it. Look, that's Ferro's handwriting. He made a little drawing of a brick.",
+   "So it was never mine. ... Do you know, I feel a lot lighter. And a lot smaller. Mostly smaller.",
+   "You went and got it. So you tell me. What do I do with it?"
+  ],
+  "choose": "The paper of the factory",
+  "choose_note": "Every brick has a name on it.",
+  "burn": "Burn it, and start again",
+  "give": "Give it back to Ferro",
+  "burned": [
+   "Then nobody owns it. Not me, not them, not a piece of paper. ... It burns well. It's the first warm thing that ever came out of that cellar.",
+   "Good. Now it's only a building. I think I'll plant something in it."
+  ],
+  "given": [
+   "To Ferro. Yes. Of course. He'll say he has no time for it. He'll say it while he's reading it, for the fourth time.",
+   "I'll bring it to him myself. I'll take off the hat."
+  ],
+  "done": "One letter less in the bag.",
+  "later_burn": [
+   "I put a pot with a plant in the big hall. It died. Then it came back. Everything does here."
+  ],
+  "later_give": [
+   "Ferro offered me a job. Sweeping. I start on Monday. I'm so nervous."
+  ]
+ },
+ "ferro_give": [
+  "He gave me a paper. With my own drawing on it. I was nine, when I made that.",
+  "I sat down for a minute. The whole factory went quiet. I thought: so that's what it sounds like."
+ ],
+ "hatch_b": {
+  "prompt": "Climb down to the cold floor",
+  "up": "Climb up",
+  "first": "It is freezing in here. Something big is standing between the ovens.",
+  "furnace": "The First Oven",
+  "cabinet": "Take the paper out of the drawer",
+  "not_yet": "Not while that thing is walking around.",
+  "took": "A paper with four hundred names on it. Bring it to Lord Aurelio."
+ },
+ "king": {
+  "prompt": "Give him the letter",
+  "ask": [
+   "... You again. Did you come to hit me? Go ahead. My hands are cold.",
+   "For me? Nobody writes to me. The people who knew how to write lived in the village.",
+   "Read it. I would burn it. ... No. No, I wouldn't. Not any more. Give it to me."
+  ],
+  "paper": [
+   "To the one on the mountain,",
+   "My name is Cinder. You burned my house. You burned eleven houses. It was a Tuesday.",
+   "I was so angry with you for a hundred years. It kept me warm. Then one morning I was peeling potatoes and I noticed I had not been angry since breakfast.",
+   "I can see you from my window, at night. You never lie down. You are holding that mountain, aren't you?",
+   "I don't forgive you. I'm telling you that so that you know I mean the rest. It is cold up there. You could come down for soup.",
+   "Mother Cinder"
+  ],
+  "after": [
+   "... It was a Tuesday. Yes.",
+   "I still hear them. I know all eleven doors. I know which one squeaked.",
+   "I want to write back. I have never held paper. It always burned. ... Look. It doesn't burn.",
+   "But I have no ink. There is a lake on this island, on the quiet road. The Still Water. It is so black that you can write with it. Fill a bottle there, and bring it to me."
+  ],
+  "stay": [
+   "The black lake, in The Still Water. Fill a bottle and bring it to me. I have the paper here. I am holding it very carefully."
+  ],
+  "ink_prompt": "Fill a bottle with black water",
+  "ink_here": "The lake here is black. Fill a bottle for the King.",
+  "ink": "The water doesn't want to leave. Then it does. Bring it to the King.",
+  "give_ink": "Give him the ink",
+  "write": [
+   "Good. It is very black.",
+   "How do I start? \"Dear\"? Am I allowed to say \"dear\"?",
+   "... Somebody is at the door. It is them. They come when I think of that night. Do not let them take the paper. I need a moment."
+  ],
+  "wave": "He is writing. Keep the burnt ones away from him!",
+  "lines": [
+   "\"Dear Cinder.\" ... He crosses out \"Dear\". He writes it again.",
+   "\"It was a Tuesday. The door of number four squeaked.\"",
+   "\"I was angry because I could not die. That is not a reason.\"",
+   "\"I do not ask you to forgive me. I only want you to know that I know their names.\"",
+   "\"Is it potato soup?\""
+  ],
+  "end": [
+   "There. That is all of it. It took me two hundred years, and it is five lines.",
+   "They are quiet now. Did you see that? They stopped when I wrote down the names.",
+   "Bring it to her. And if she burns it ... then I would like to know if it was warm."
+  ],
+  "later": [
+   "I fixed a step today. On the stairs. In case somebody comes up."
+  ]
+ },
+ "cinder": {
+  "back": [
+   "From HIM? Give it here, dear. ... He has terrible handwriting.",
+   "..."
+  ],
+  "paper": [
+   "Dear Cinder,",
+   "It was a Tuesday. The door of number four squeaked.",
+   "I was angry because I could not die. That is not a reason.",
+   "I do not ask you to forgive me. I only want you to know that I know their names. All of them. I wrote them on the back.",
+   "Is it potato soup?"
+  ],
+  "after": [
+   "He got them all. Even the baby. We never told anybody what the baby was called.",
+   "...",
+   "Yes, it's potato soup. What else would it be. Go on, dear, I have to peel.",
+   "Tell nobody I'm using the good pan."
+  ],
+  "later": [
+   "There are two bowls on the table today. Don't look at them like that. I'm just used to cooking too much."
+  ]
+ },
+ "road": {
+  "hear": "You hear somebody humming.",
+  "prompt": "Read the letter to him",
+  "wrong": [
+   "He is not the one who hums."
+  ],
+  "right": "He stops humming.",
+  "paper": [
+   "Tomas,",
+   "The neighbours say you all went to the third island, to wait for Death there. Because you couldn't wait at home.",
+   "I'm not angry. I only want to say: you always hum when you are scared. You did it at our wedding. You did it when the baby came. You think nobody hears it.",
+   "So if you are scared now, wherever you are: I hear it.",
+   "Your wife, Liese"
+  ],
+  "guard": "The others heard it too. Protect him!",
+  "after": [
+   "... Tomas.",
+   "That's my name. Say it again. Please say it again.",
+   "I walked up this road, and somewhere on the way I put my name down, and then I couldn't find the spot any more.",
+   "Is she ... no. Everybody is still alive, aren't they? That's the whole trouble. Then she's still at home. She's still at home!",
+   "I'm going to sit by the water, where the light is. I want to think of what to write. She'll laugh at my spelling."
+  ],
+  "later": [
+   "\"Dear Liese.\" That's as far as I've got. But it's a good start, isn't it?",
+   "I still hum. Now I do it on purpose. I hope the wind is right."
+  ],
+  "done": "One letter less in the bag."
+ },
+ "hatch_e": {
+  "locked": "The hatch is locked from below. You hear paper.",
+  "prompt": "Go down to the Room of Lost Letters",
+  "up": "Go back up"
+ },
+ "reader": {
+  "meet": [
+   "Shh. I'm in the middle of a sentence.",
+   "... \"and the cat still sleeps on your side of the bed.\" Oh, that's a good one. That's a very good one.",
+   "You're from the post office. You want them back. They always wanted them back, in the beginning.",
+   "I couldn't read. I sat at that gate for three hundred years, and nobody ever said one word to me, except: sign here. So I learned it. From these.",
+   "They're the only ones who talk to me. You can't have them. YOU CAN'T HAVE THEM."
+  ],
+  "again": [
+   "You again. I had just found my page."
+  ],
+  "title": "The Reader",
+  "sub": "Return to Sender",
+  "sub2": "Every Single Word",
+  "half": [
+   "I know them all by heart! ALL of them! Do you want to hear?"
+  ],
+  "beaten": [
+   "Stop. Please stop. You're standing on somebody's birthday.",
+   "I never burned one. I want you to know that. I folded them back, the way they were.",
+   "There's one I never opened. No name on it. I held it against the light once, and it looked back at me. I think it's for you. I think it was always for you.",
+   "... Can I keep the others?"
+  ],
+  "choose": "\"Can I keep the others?\"",
+  "choose_note": "He has read every one of them a thousand times.",
+  "keep": "Keep them",
+  "share": "They still belong to somebody",
+  "keep_say": [
+   "Really? ... I'll read them out loud. In turns. So that nobody feels left out."
+  ],
+  "share_say": [
+   "... I know. I always knew that. I know where all of them live, you see. It's on the front.",
+   "Tell the man with the bag that I can carry a lot. He always said thank you to me. Every time."
+  ],
+  "later_keep": [
+   "\"The snow is up to the window, and I thought of you.\" ... Sit down, if you want. This is a long one."
+  ],
+  "later_share": [
+   "I'm sorting them. By street. We start with the happy ones, he says. There are eleven."
+  ],
+  "read_prompt": "Open the letter without a name",
+  "go": "There is a key in the letter. Bring the empty bag back to Emil.",
+  "staff_left": "Something is still lying there."
+ },
+ "last": [
+  "To whoever comes after me,",
+  "If you read this, I was right about tonight. I had hoped I was wrong.",
+  "They will tell you that you have to be hard. You don't. Most of them are only scared. Sit down with them first, and don't look at the clock.",
+  "I had a house once. Nobody knows about it. It stands behind the water, where the biggest sword stands in the ground. The key is in this letter. Water the lilies, if there are any left.",
+  "Somebody is coming by later. I think I know why. I have put the kettle on anyway.",
+  "I am sorry that it is you."
+ ],
+ "started": "The Last Letters. Four letters for four people. Esc shows who they are for.",
+ "closing": "%s  fold it up"
+}

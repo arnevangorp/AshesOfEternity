@@ -37,7 +37,7 @@ def rug(w,h,c):
     for x in range(12,w-10,11): [rect(o,x-k,h//2-3+abs(0)+k-0,x+k+1,h//2-2+k,c[3]) for k in range(4)]; [rect(o,x-k,h//2+4-k,x+k+1,h//2+5-k,c[3]) for k in range(3)]
     for y in range(0,h,2): dot(o,0,y,LINEN[2]); dot(o,w-1,y,LINEN[2])
     return o
-def room(kind=0):
+def room(kind=0,fire=True):
     """returns the picture (320 x 180 big pixels) and things that stand in it"""
     c=[CLOTH,WATER[:4],LEAF[:4],THATCH[:4]][kind]; R=np.zeros((180,320,3),np.uint8); R[:]=H('1a1836'); X0=(320-RW)//2; Y0=12+WL; Y1=Y0+RH; q=rnd(kind+5); L=[]
     for y in range(180): R[y,:]=mix(np.array(H('151430'),float),H('2a2250'),y/180*.8)
@@ -70,6 +70,6 @@ def room(kind=0):
     if kind==3: P('shelf_a',shelf(1),26,14); P('drawers',drawers(),RW-20,24); P('hay_small',hay(.7),22,RH-8); P('hay_small',hay(.7),46,RH-5); P('crate',crate(16),RW-32,RH-6); P('crate',crate(16),RW-14,RH-8); P('crate',crate(16),RW-14,RH-24); P('barrel',barrel(),RW-14,58); P('barrel',barrel(),12,60)
     # firelight in steps
     fy,fx=np.mgrid[0:180,0:320]; d=np.hypot(fx-(X0+RW//2),(fy-Y0-6)*1.25); inside=(fx>=X0)&(fx<X0+RW)&(fy>=Y0-WL)&(fy<Y1)
-    for r_,a in((70,.10),(48,.12),(28,.16)): m=inside&(d<r_); t[m,:3]=mix(t[m,:3].astype(float),FIRE[2],a)
+    for r_,a in((70,.10),(48,.12),(28,.16)) if fire else (): m=inside&(d<r_); t[m,:3]=mix(t[m,:3].astype(float),FIRE[2],a)
     far=inside&(d>104); t[far,:3]=mix(t[far,:3].astype(float),(60,44,110),.16)
     return t,L,(X0,Y0,Y1)

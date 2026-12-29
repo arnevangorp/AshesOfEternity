@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/key_post.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_glow.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/ashruin/sunkey.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(42, 16)
+
+[node name="SunKey" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+find_id = "sun_key"
+label = "Take the key of the volcano"
+
+[node name="Glow" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -70)
+scale = Vector2(1.5, 1.5)
+modulate = Color(1, 0.72, 0.36, 0.4)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+hframes = 2
+scale = Vector2(2, 2)
+position = Vector2(0, -57)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -9)
+shape = SubResource("s1")

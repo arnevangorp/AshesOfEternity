@@ -29,7 +29,7 @@ def make(n):
         for i,(im,_) in enumerate(fr): im=tidy(im); sh[r*H:(r+1)*H,i*W:(i+1)*W]=im; S_.append(f'[sub_resource type="AtlasTexture" id="f_{r}_{i}"]\natlas = ExtResource("1")\nregion = Rect2({i*W}, {r*H}, {W}, {H})\n'); F.append('{\n"duration": 1.0,\n"texture": SubResource("f_%d_%d")\n}'%(r,i))
         T.append('{\n"frames": [%s],\n"loop": %s,\n"name": &"%s_side",\n"speed": %.1f\n}'%(', '.join(F),'true' if m in('idle','walk') else 'false',m,FPS[m]))
     id_=n+'_simple'; o=f'{GAME}/assets/characters/enemies/{id_}'; os.makedirs(o,exist_ok=True); Image.fromarray(sh).save(f'{o}/{id_}.png')
-    json.dump(dict(id=id_,frame=[W,H],foot=[int(f.ox+f.w/2),int(f.ground)],body=[f.w*2,f.h*2],hover=f.r.get('hover',0)*2,directions=['side'],pixel=2,anchors=an),open(f'{o}/{id_}.json','w'),separators=(',',':'))
+    json.dump(dict(id=id_,frame=[W,H],foot=[int(f.ox+f.w/2),int(f.ground)],body=[f.w*2,f.h*2],hover=f.r.get('hover',0)*2,directions=['side'],pixel=2,fall=2,anchors=an),open(f'{o}/{id_}.json','w'),separators=(',',':'))
     open(f'{o}/{id_}_frames.tres','w').write('[gd_resource type="SpriteFrames" load_steps=%d format=3]\n\n[ext_resource type="Texture2D" path="res://assets/characters/enemies/%s/%s.png" id="1"]\n\n%s\n[resource]\nanimations = [%s]\n'%(len(S_)+2,id_,id_,'\n'.join(S_),', '.join(T))); print(n,W,H); return sh
 if __name__=='__main__':
     for n in sys.argv[1:]:

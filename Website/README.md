@@ -21,7 +21,7 @@ GitHub Pages can only show the top folder of a repository, or a folder called `d
 
 After a few minutes the site is online. Your own domain goes in the same place, under *Custom domain*.
 
-No file here is bigger than 20 MB.
+No file here is bigger than 11 MB.
 
 ## Try it on this computer
 Double-click `start-local.bat`. The pages also open by double-clicking `index.html`, but then the game itself cannot start.
@@ -38,7 +38,8 @@ Double-click `start-local.bat`. The pages also open by double-clicking `index.ht
 | `js/life.js` | what moves: people, ogres, fire, clouds, petals, and the things that fly out |
 | `js/` | how the pages work |
 | `assets/` | pictures and fonts, made from the files of the game |
-| `game/` | the browser version of the game (only island 1) |
+| `game/` | the beta in the browser (level 1, up to the first boss) |
+| `data/download.js` | the address of the beta for Windows. Empty = no button on the page Play. The `.exe` is too big for Cloudflare, so put it in a *Release* on GitHub and write that address here |
 
 ## Change the lore
 Open `lang/en.js`, find the line, for example `vargun: ["Vargun, Warden of the Ironfang", "He guards the keep..."]`, change the text between the quotes and save. Do the same in the other languages; a line you delete there appears in English.
@@ -50,5 +51,5 @@ The names are in `credits.html`, the sentences are in `lang/en.js` (lines that s
 Add one line in `data/codex.js` and one line with the same id in `lang/en.js`.
 
 ## A new version of the game
-In the project folder: `python Tools/website/build_release.py <path to Godot>`. It writes the files in `game/` again. New pictures: `python Tools/website/build_site_assets.py`.
+In the project folder: `python Tools/website/build_release.py <path to Godot> beta`. It writes the files in `game/` and the beta for Windows (`Builds/Beta`) again. With `main` it only makes the main game; the website stays as it is. New pictures: `python Tools/website/build_site_assets.py`.
 Then upload the changed files to GitHub.

@@ -55,6 +55,10 @@ func _physics_process(delta: float) -> void:
 		var total := visual.sprite_frames.get_frame_count("down_" + facing)
 		var f := int(_time * 12.0)
 		_hold("down", f if f < fall else fall + int((_time - fall / 12.0) * 4.0) % (total - fall))
+	elif asleep:
+		act = ""
+		state = State.IDLE
+		_play("idle")
 	elif act != "":
 		if call("_move_" + act, player, delta):
 			_finish()
@@ -76,6 +80,8 @@ func _physics_process(delta: float) -> void:
 		_think(player, to.length(), delta)
 		velocity += _separation()
 	held = maxf(0.0, held - delta)
+	in_dark = in_dark and held > 0.0
+	asleep = asleep and held > 0.0
 	if held > 0.0 and air < 1.0:
 		velocity = Vector2.ZERO
 	velocity += _knock * (1.0 if act == "" or state == State.DOWN else 0.3)

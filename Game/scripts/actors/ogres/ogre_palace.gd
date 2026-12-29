@@ -74,7 +74,7 @@ func take_hit(amount: float, knock := Vector2.ZERO) -> bool:
 	# knock points away from the attacker, so a frontal hit pushes against the facing direction
 	if act == "guard" and act_time > 0.12 and knock.normalized().dot(_dir) < -0.2:
 		var player: Player = get_tree().get_first_node_in_group("player")
-		if player and player.state == Player.State.ATTACK and player.weapon_data().get("heavy", false):
+		if player and player.state == Player.State.ATTACK and (player.weapon_data().get("heavy", false) or player.is_full_blow()):
 			Popup2D.spawn(get_parent(), position + Vector2(0, -104), "guard broken", Color("f6e08a"))
 			_finish()
 			_cool["guard"] = 5.0

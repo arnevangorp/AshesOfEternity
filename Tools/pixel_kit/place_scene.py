@@ -16,7 +16,7 @@ class Kit:
         """a thing with its own script: sheet of frames, boxes = (node name, x, y, w, h)"""
         w,h=s.sheet(name,frames); q=Scene(); q.n(node,'StaticBody2D',None,script=q.e(SC,script),collision_layer=1,collision_mask=0,**k)
         if glow: q.n('Glow','Sprite2D',texture=q.e(TX,'res://assets/effects/fx_glow.png'),position=Ve(*glow[:2]),scale=Ve(glow[2],glow[2]),modulate=glow[3])
-        q.n('Sprite','Sprite2D',texture=q.e(TX,s.R+name+'.png'),hframes=len(frames),scale=X2,position=Ve(0,-h)); [q.n(n,'CollisionShape2D',position=Ve(x,y),shape=q.r('RectangleShape2D',size=Ve(a,b))) for n,x,y,a,b in boxes]; q.save(f'{s.dir}/{name}.tscn')
+        q.n('Sprite','Sprite2D',texture=q.e(TX,s.pic.path(name)),hframes=len(frames),scale=X2,position=Ve(0,-h)); [q.n(n,'CollisionShape2D',position=Ve(x,y),shape=q.r('RectangleShape2D',size=Ve(a,b))) for n,x,y,a,b in boxes]; q.save(f'{s.dir}/{name}.tscn')
 class LevelScene:
     def __init__(s,kit,node,**k):
         s.k=kit; s.p=kit.p; s.s=Scene(); s.cnt={}; s.nt=0; s.s.n(node,'Node2D',None,script=s.s.e(SC,WS+'level.gd'),level_size=f'Vector2i({PX}, {PY})',**k)
@@ -45,11 +45,11 @@ class LevelScene:
         Vo[:,0]=Vo[:,-1]=False; Vo[0]=Vo[-1]=False; s.Vo=Vo
         N('Edge','TileMapLayer',parent='Ground',tile_set=TS,tile_map_data=terrain_cells(~Vo,2),self_modulate='Color(1, 1, 1, 0)'); N('Decals','Node2D',z_index=-10); N('Walls','StaticBody2D',collision_layer=1,collision_mask=0); N('World','Node2D',y_sort_enabled='true')
         for i,(x,y,w,h) in enumerate(((-8,PY/2,16,PY),(PX+8,PY/2,16,PY),(PX/2,-8,PX,16),(PX/2,PY+8,PX,16))): N(f'Edge{i+1}','CollisionShape2D',parent='Walls',position=Ve(x,y),shape=s.s.r('RectangleShape2D',size=Ve(w,h)))
-    def wall(s,line,r=7):
+    def wall(s,line,r=7,parent='Walls'):
         """solid line through game points"""
         for p,q in zip(line,line[1:]):
             p,q=np.array(p,float),np.array(q,float); L=float(np.hypot(*(q-p)))
-            if L>1: s.cnt['F']=s.cnt.get('F',0)+1; c=(p+q)/2; s.s.n(f'Fence{s.cnt["F"]}','CollisionShape2D',parent='Walls',position=Ve(round(c[0],1),round(c[1],1)),rotation=f'{math.atan2(q[1]-p[1],q[0]-p[0])+math.pi/2:.4f}',shape=s.s.r('CapsuleShape2D',radius=f'{r:.1f}',height=f'{round((L+2*r)/4)*4:.1f}'))
+            if L>1: s.cnt['F']=s.cnt.get('F',0)+1; c=(p+q)/2; s.s.n(f'Fence{s.cnt["F"]}','CollisionShape2D',parent=parent,position=Ve(round(c[0],1),round(c[1],1)),rotation=f'{math.atan2(q[1]-p[1],q[0]-p[0])+math.pi/2:.4f}',shape=s.s.r('CapsuleShape2D',radius=f'{r:.1f}',height=f'{round((L+2*r)/4)*4:.1f}'))
     def fill(s,skip=(),under=()):
         """everything the plan put down. skip = names that get their own scene, under = pictures that lie at the bottom, as (picture, x, y)"""
         p,N,P,e=s.p,s.s.n,s.k.pic,s.s.e; N('Forest','Node2D',parent='World',y_sort_enabled='true'); N('Fences','Node2D',parent='World',y_sort_enabled='true')

@@ -4,6 +4,12 @@ shader_type canvas_item;
 uniform float flash : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 flash_color : source_color = vec4(1.0, 0.95, 0.96, 1.0);
 uniform float stars = 0.0;
+// how many pixels of the picture are under the lava, from the feet
+uniform float sunk = 0.0;
+varying float height;
+void vertex() {
+	height = -VERTEX.y;
+}
 void fragment() {
 	if (stars > 0.5) {
 		vec3 code = floor(texture(TEXTURE, UV).rgb * 255.0 + 0.5);
@@ -20,4 +26,10 @@ void fragment() {
 		}
 	}
 	COLOR.rgb = mix(COLOR.rgb, flash_color.rgb, flash);
+	if (sunk > 0.0) {
+		if (height < sunk) {
+			discard;
+		}
+		COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.62, 0.24), clamp(1.0 - (height - sunk) / 5.0, 0.0, 1.0) * 0.8);
+	}
 }

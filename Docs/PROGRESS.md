@@ -1,7 +1,249 @@
 # Progress
 
-Last updated: 2026-12-27. Version 0.19.0 (Ironfang finished; the .exe and the website have the same version; the separate boss program stays 0.12.3).
+Last updated: 2026-12-29. Version 0.32.1 (Ironfang, the volcano, level 1 of the undead island, the easter egg mission "The Forgotten Landing" and the two long quests in the main game; the beta stays 0.22.0; the separate boss program stays 0.12.3). Next: the owner plays the easter egg mission; then level 2 of the undead island.
 Working method agreed with the owner: **finish one chapter at a time, Ironfang (ogres) first. New places: draw a design, show it, build it only after a yes (levels 3 and 4 were built directly, with his permission). Check waterfalls and stairs twice: `Plan.verify()` does it for every place. Concept art is an example, never cut pieces out of it. No black outlines.**
+
+## Where we stop, and the tone from now on (owner, 2026-12-29)
+The two long quests are finished and closed. From level 2 of the undead island on the game becomes **darker and more about death**: no more funny lines. Next step: a design for level 2 of the undead island, shown to the owner before anything is built.
+
+## 0.32.1 (2026-12-29): the clothes of the old Death
+Owner: "the purple armor the old death had in the 4th room looks nice. after finishing the battle and talking with azrael you can go back in and in the 4th room you can find his old clothes". They lie folded on the stool where he sat, his boots beside it (`HouseQuest._old_clothes`). New outfit `olddeath` ("Clothes of the Old Death", only looks), the same colours as `npc_old_death` in every movement (`build_olddeath_clothes.py`). Azrael gives the hint. `tests/quests` PART=9.
+
+## 0.32.0 (2026-12-29): The Last Shadow in the style of the others, Azrael in the morning
+Owner: "okay nice actually amazing quest. best in the game. ... the last shadow detail is very different then the other enemies. make them in the same style" and "i want azrael to show himself here, he is surprised on what a figure you are becoming, you could become the one. make it feel heartwarming".
+- **The Last Shadow** is new, from pieces of the owner's own pixel drawings (`oldshadow2.py`): the hood, mantle, belt and keys of Death's robe (the one you wear at the end of the game, so he really wears the robe of Death), the gown and sleeve of the undead drawing, the torn cape of the Magma Knight, the scythe of the weapon drawing. All movements, times and hits stayed the same. The first, smooth version stays in `oldshadow.py`.
+- **Azrael** (`azrael_morning.gd`, words in `data/house.json` "azrael"): when the Shadow is gone and the sun is up he comes down to the bench with the two cups. He stays there when you take the lantern; the next time only a feather lies on the bench and both cups are empty. My words. His place after the fight is my reading of "here".
+- **Continue** brings you back to the place of a long quest when you stopped in the middle of it (`Game.quest_place`).
+- The owner's save was put in the hallway after the third room; the save from before is `save_after_0.31.2.json` beside it.
+- `tests/quests` PART=7.
+
+## 0.31.2 (2026-12-29): the black ink is clear
+Owner: "i don't understand the black ink part". The King said "the water at the cave", which could also be the cold cave, and only one spot at the lake worked. Now the King and the Esc list name the place and what to do, a line comes up when you walk into The Still Water, a bottle floats at the shore and the whole shore works. The other hints of the letters start with what you do. `tests/quests` PART=6.
+
+## 0.31.1 (2026-12-29): quest list beside the Esc menu
+Owner's picture: the quest list lay over the menu, because a long goal made the menu wider. Now both stand in one row (`pause_menu.gd`), the list has its own box and a long goal goes to the next line. `tests/menu_list` checks that they never touch.
+
+## 0.31.0 (2026-12-29): two really long quests
+Owner: "i want more quest ... none of them are really long". Out of three ideas he chose the letters and the house, with one change of his own: the last letter gives the address of the house, a lovely secret place with a house that is almost destroyed, flowers outside and vines on it. Design approved ("actually amazing done"), then: "make it visible that there are more rooms".
+**1. The Last Letters** (`letters_quest.gd`, `data/letters.json`). Starts at Emil in the village when King Gorath is beaten. Four letters in any order, while you go on with the islands:
+- the two brothers in the sword field: their mother is the Bread Woman on the King's Bridge; beat five ogres, she comes to them and stays;
+- Lord Aurelio: a hatch at the factory leads to **the Cold Floor** (`cold_floor`), the First Oven stands there; then you choose: burn the paper, or give the factory to Ferro;
+- the King of the Volcano, from Mother Cinder: he wants to write back, ink from the Still Water, keep the burnt ones away for 46 seconds, bring his answer to her;
+- the Long Road: six quiet wanderers, one of them hums. The others attack when you read to them. Protect him three times: he is Tomas again, and sits at the shore from then on.
+- The fifth letter: a hatch in the Horned Fortress leads to **the Room of Lost Letters** (`lost_letters`). Boss **The Reader** (1080 health): stamp with wax that stays, sack all around, rows of letters with a gap, lines he reads out loud. You choose whether he may keep the letters. **Stamp** (legendary, 33 damage, special: a wax seal that holds everybody on it 4 seconds, 60 mana).
+**2. The House of the Old Death** (`house_quest.gd`, `data/house.json`). Starts when you have read the last letter. At the big waterfall in the corner of the Field of the Great Sword you can hold up the key.
+- **The Garden That Stayed** (`garden`): not on the map. His broken house has two floors; you look into the rooms.
+- **His House** (`old_house`): inside it is whole. A hallway with four doors, a sign beside each: The Morning (find three things), The First Night (bring four people to the door), The Long Years (keep ten candles burning, 52 seconds), The Last Evening (somebody comes; you only see a shadow).
+- The garden at night: boss **The Last Shadow** (1300 health), from the owner's picture of the Cloak of Death: harvest, beds that turn black, souls that follow you, one step, and in the second half the night without a moon. Then it is morning. **Last Lantern** (legendary, 29 damage, special: light in which normal enemies sleep and you heal, 60 mana).
+- Afterwards you can rest on the bench (everything full), the Old Wanderer sits there, and Orla if she is home.
+- The Esc menu shows on the left who is still waiting for what.
+- **My additions to the story, shown to the owner:** the old Death was a gardener and has your face; he knew the one who killed him and had made tea for him. Nobody says a name (it is Dray).
+- My choices: names, words, numbers, music (`music_garden`; `music_shadow` is the same melody at night; `music_reader`), what the people say afterwards.
+- `tests/quests`: PART=1 the letters, 2 the house, 3 attacks in pictures, 4 can everything be dodged, 5 the weapons. `tests/scout` takes pictures of places, `tests/probe` tells where you can stand.
+- Beta not built again; its presets leave the new places and bosses out.
+
+## 0.30.1 (2026-12-29): running looks smooth
+Owner: "the run runs a little low on fps, can you make the game run more smooth?" Measured: the scripts need about 2 ms for a picture in the big places, so it was hardly the computer. What was wrong: (1) while you run the player jumped one pixel back and forth against the screen, because he and the camera were rounded apart from each other (`SteadyCamera` puts the picture right before it is drawn); (2) everything moved 60 times a second, also on a faster screen (physics interpolation, only for the player, enemies, arrows and thrown things: `Settings.glide`); (3) small hitches: sounds were read from the disk again, and Vorath and The Unclaimed changed 800 pictures in the middle of the fight. Drawing rings is 6 times faster.
+`tests/shake` shows it: his place on the screen in every picture of a run, also with `--fixed-fps 144`. `tests/cost` measures which scripts cost time.
+
+## 0.30.0 (2026-12-29): easter egg mission "The Forgotten Landing"
+Owner's idea, design approved ("looks better, you can start implementing, make his attacks smooth, the shadow staff only after defeating him"). Only after Vorath, and nothing on the map tells about it.
+1. **The river**: the Knot-Keeper on the big bridge of The Burnt Village. The Old Wanderer, the Fisher and the Counter hint at him.
+2. **The chief** of the first village: new goal "Find the boat at Last Hearth".
+3. **The boat** at Last Hearth asks where to go: The Gold Cave, ? ? ?, Stay here.
+4. **The Forgotten Landing** (`landing`): a heap of broken boats that stands up. **The Unclaimed** ("Nobody Came For Them" / "They Are Awake"), 1050 health. First half: sweep, both fists with a ring that has a gap, arms out of the black, a thrown boat, down and up, the lantern that makes people stand up. Half way the faces open their eyes (in the place itself, no painted film). Second half: the same faster, three fists, two boats, a cry with circles of arms, he drags himself over you. After four (five) attacks his lantern falls: hits count 1.45 times. He is not beaten like the others: he falls apart into sleeping people.
+5. **Staff of Shadows** (legendary, 27 damage): stands in the black only after the fight. Special **Open Ground**: 60 mana, 4.5 seconds, black around you, the shadows hold every enemy in it (not bosses) and hit for 30. Nobody can knock it out of your hands while you do it.
+6. **The woman on the hill**: you bring her to the chief. Her name (Orla) is only shown when he says it. She is his wife. From then on she stands at the well, and everybody who was part of it has new words.
+- **Look of the boss**: two tries were turned down (drawn by hand: too smooth, then black outlines). What worked: pieces cut out of the owner's own undead drawings, put together in the shape of the first design (`unclaimed_cut.py`). **Same lesson as with the Magma Knight and Vorath: start from his drawings.**
+- **Can it be dodged?** `tests/landing` PART=3: every attack in both halves has at least three ways out from every place. PART=1 plays the whole story.
+- My choices: the names, all the words, the numbers, the music (`music_orla` is a lullaby, `music_unclaimed` the same song sung by all of them), no painted film for this boss.
+- Beta not built again; its presets leave the new files out.
+
+## 0.29.3 (2026-12-29): Vorath a little harder
+The owner beat him at the first try: "can be made a little harder". Health 1240 to 1500, every hit about a fifth heavier, shorter pauses between attacks, he rests after five (second half six) attacks and shorter, walks faster, at half you are filled up to 2 healing and 1 mana potion (was 3 and 2). How long an attack shows itself did not change, so everything can still be dodged.
+
+## 0.29.2 (2026-12-29): the cutscenes of Vorath in the style of Gorath
+Owner: "the cutscene needs to be in the same style that Gorath was made". Painted again from nothing with the tools of the Gorath films: `Tools/pixel_kit/vorath_paint.py` (he from the front, after the owner's drawing) and `build_star_film.py` (ten scenes in layers, `films/fs*`), times and words in `star_shots.py`. `first_star`: you walk to the star, his hand closes around it, a mask opens its eyes, he rises before a black sun, the sword breaks the floor, he roars with his name. `star_breaks`: he kneels, the mask cracks, bursts, he roars with his second name. For a new boss film: this style, not animated drawings. The drawn-out version of 0.29.1 is not used any more. `build_star_film.py gif` makes a gif.
+
+## 0.29.1 (2026-12-28): the cutscenes of Vorath really move
+Owner: "the still image in the cutscene ain't it". Both films (`first_star`, `star_breaks`) are drawn picture by picture now (`build_star_film.py`, 445 pictures): his cloak, hair, arm, fingers, head and jaw are pieces that bend and turn, the hole in his sword turns, his eyes light up when he sees you, he roars. One sheet per shot, `films/fs1` to `fs4`. `build_star_film.py gif` makes a gif with the words.
+
+## 0.29.0 (2026-12-28): the undead island (Hollow Crossing), level 1
+Designs approved by the owner ("good enough"), pictures in `Docs/designs/undead_level1/` ("4 The boss - new look" is the one that was built; "4 The boss - Vorath" and the film "5" show his first look). His conditions: many different attacks, a cutscene before the boss, an animation in which the sword and the armor become the real ones, arms and legs checked, a clear path from place 1 to place 2, the insides of the houses, no attack that you cannot run away from.
+1. **The Shore** (`hollow_1`): five older ones of you to talk to, mission: beat the undead at five places and light the lanterns. A big gate shows the way to place 2.
+2. **The Long Road** (`hollow_2`): five fights on one road, a chest (The Unlit Blade), at the end **The One Before You**: you in the black cloak, with your own weapon and your own moves. He says you are not worth the time of Azrael, and takes it back afterwards. Then "Level 1 complete".
+3. 20 rooms inside the houses of both places.
+4. **The secret** (`hollow_star`): halfway up the long road there is a slab with the shape of a sword cut into it. The Sleeping Star fits. Behind it the room with the first star. Touch it: film `first_star`, then you stand in the cosmos in front of **Vorath** (The First Star / The Swallowed Sky).
+5. **Vorath**, 1240 health (1500 since 0.29.3). First half: three cuts whose lines burst, light thrown from the sword, a thrust, rings with a gap, a black hole, three doors, constellations, stars that hunt you, everything slides to one side. Half way: film `star_breaks`. Second half: all of that faster, and four quick cuts, five others of him, planets, falling out of the sky three times, the black sun (stand behind a stone), and at 10% his last star (19 seconds, nobody can hit him, then he has nothing left). He rests after four or five attacks: hits count 1.45 times then.
+6. **Reward**: the Sleeping Star becomes the real **Star Eater** (46 damage, stronger hole) and you get the **Cosmic Cloak** (`StarGift`).
+- **Can it be dodged?** `tests/hollow` PART=7: every attack from four places, ten ways to run and one player who looks where he goes. All of them have a way out from every place. The rings and the four quick cuts did not in the first version; they are slower now. In the last star the test player is hit 1 to 4 times.
+- **Dray**: Vorath says somebody stood there before you who was afraid and asked for a little of his power. No name. That is where Dray got it (owner: only small foreshadowing).
+- My choices: his name and all the words, the numbers, the chest, the names of the enemies, the music (`music_hollow`, `music_mirror`, `music_star`).
+- Beta not built again; its presets leave the new files out.
+
+## 0.28.2 (2026-12-28): the secret on the map is the Wanderer's Cave again
+Owner: "make the secret back to the wanderer cave again, but put it more to level 1". The pink stone on the map of the volcano is the Wanderer's Cave again, right next to The Burnt Village (level 1), and its card says "a secret of The Burnt Village" (`near` in `data/world.json`). The empty hidden place `ashen_hidden` is gone. Secrets keep their pink stone when you have been there; a dark one is not found yet.
+
+## 0.28.1 (2026-12-28): the boat with Azrael, nicknames, the arms of the King
+- **End of the volcano** (owner): behind the door next to the throne a film (`crossing`, 78 seconds, `build_boat_film.py`, words in `king_shots.py`). Azrael waits in a black boat, you cross the sea together, he tells more of the story, and on his island (Hollow Crossing) he says "I hope to see you again" and flies away. Then the "Level 4 complete" screen. New for the story: the ones before you came in the same boat; he beat them, they cannot die, so they walk on his island; Death was broken by one man who was afraid (no name, Dray stays a secret). On the beach stand many people with your face.
+- **Nicknames** (owner: every boss a cool one): Vargun Warden of the Ironfang; The Sleeping Knight, The Last Vigil; Morr, The Hollow Crown; Gorath, The Unyielding / King Without End; Eternal Sentinel, Guardian of the Golden Stone; Sylval, The Burning Wind; The Magma Knight, Shield of the Volcano / Wings of Ash; The King of the Volcano, Breaker of Swords / The Living Eruption. Azrael and Dray keep theirs. The website still has the old ones for Morr.
+- **The King is serious now** (owner: too many jokes). All his words are new, and so are the things you read in his castle.
+- **His arms** (owner): the stones on his back are a real arm now, with an elbow and a fist of rock that hits; the other arm keeps its thickness; his arms swing when he walks and runs. No arm or leg turns the wrong way in any of the 1743 pictures (`build_volcano_king.py check`). The moments of his attacks are the same.
+- `found_things` "at_the_door" = start in front of the boss, also when you have not met him yet (used for the save of the owner).
+
+## 0.28.0 (2026-12-28): the volcano, level 4, the last one of the island
+Design approved by the owner (`Docs/designs/volcano_level4`, "begin"). His conditions: arms and legs of the boss never in unnatural positions; start again in front of the boss door; **he cannot jump, so no attack that cannot be dodged by running**.
+1. **The Long Stairs** (`ashen_8`): opening film (the camera goes up along the stairs to the castle), then four huge flights and five landings, 37 enemies, fight or run. The gate goes up by itself when you come close. A chest behind the bridge on the right (Ember Spear).
+2. **The Castle of the King** (`ashen_boss`): the biggest place so far, no mission. Hall, balcony, long hallway, beds, forge, stores, armoury (chest with the Forge Hammer), map room, training room, the arena. 42 enemies.
+3. **The secret**: at the left end of the long hallway a rock with frost on it. Five blows and it breaks. Behind it the **Cold Cave** (`cold_cave`) with **The Axe of the Cold Sea** (`water_axe`): two hands, special = a stream of water (texture of the ogre island) that pushes small enemies away. Against the King it does 1.7 times the damage, only in his second half, and nothing special is seen on him.
+4. **The King of the Volcano**: 760 health, fast fists. First half: seven fists, one step to your back, open hands (hit him then and he throws you), the charge (into the wall = dizzy). Second half (film: kneels, hand up, the volcano, lava over him, explosion): arms of lava out of the floor, two burning punches and an uppercut, burning rain, the sun with three safe roads. He rests after every four or five attacks. No eyes. Afterwards the door beside the throne is open: Level 4 complete, "The next island comes later".
+- **Can it be dodged?** `tests/king` (PART=5) lets a player who only runs start at six places and run in ten ways, 0.35 seconds after every attack begins. Every attack has at least four ways out from every place. The first version of the fists and of the burning punches had places without a way out; he now pulls his arm back slower and turns less.
+- **Magma Knight**: the ring of his landing was faster than you can run (230 against 205). Now 165, and a bit shorter.
+- My choices: all the words of the King, the two chests, the gate that opens by itself, the door with the evening behind it, the music (`music_volcano`: the drums hit like his fists, six quick ones and a hard one; `music_castle`).
+- Beta not built again; its presets leave the new files out.
+
+## 0.27.2 (2026-12-28)
+- Map of the volcano: the stone next to the lava on the right is a hidden place again (`ashen_hidden`), kept for a later mission of the owner ("a cool one"). The Wanderer's Cave has its own stone next to the Burnt Village.
+- The Cloak of Death has a lighter edge, so he can be seen in dark places.
+
+## 0.27.1 (2026-12-28): the Cloak of Death, drawn again
+The owner liked level 3 but not the cloak. He chose number A ("A is good") from three new drawings (`Docs/designs/cloak_of_death/Cloak_of_Death_choices.png`): a pointed hood with nobody in it, cloth in folds over the shoulders, a robe to the ground, and one long torn cape that always moves in the wind. All movements are new. The inventory shows this cloak as one big picture with the whole cape.
+
+## 0.27.0 (2026-12-28): the volcano, level 3, "Peace"
+Idea and three pictures of the owner (`ConceptArt/Volcano_level6_peace_path.png`, `Volcano_level7_peace_cave.png`, `Cloak_of_death.png`), built directly with his permission. A whole level without a fight, needed for the story.
+1. **Peace** (`ashen_6`): the eruption shut five people in behind stones (Berta, Anselm, Tam, Lina, Pim and Pam). You hear them, you can talk to the stones, and you break the stones with any weapon. When all five are free they push the big rock out of the arch.
+2. **The Still Water** (`ashen_7`): a straight road between still lakes, on the left a cave with one beam of light. **Azrael** stands there. He tells you who you are (see GAME_DESIGN), says that he is ready for the day you come to him, and flies away. **The Cloak of Death** falls down after him (outfit `blackcloak`, full black, faceless hood). Picking it up opens the last gate. Then: Level 3 complete.
+- **Azrael in the pixels of the ogres** (owner: "in the style of Gorath and the King, and I mean it"): `azrael_ogre.py`, from the owner's drawing and the approved mix.
+- **The old wanderer** hears it from you when you go back to the first village (`truth` and `lore_after` in `data/wanderer.json`, `progress.azrael`).
+- The place Below the Crater is gone, its spot is Peace now. The King of the volcano is level 4 (`ashen_8`, `ashen_boss`).
+- My choices: the five people, all the words, the big rock in the arch, the closed door that waits for you to meet him, the five humming stones.
+- Tests: `tests/peace` 28 of 28, `back` 41, `wanderer` 40. The beta was not built again; its presets leave the new files out.
+
+## 0.26.1 (2026-12-28): the Magma Knight in the pixels of the ogres, a new fight, the end screen
+- Owner after playing: far too much detail, he has to look like the ogres; the attacks are not smooth and the moveset is bad; the end of the level needs the same screen as the other levels.
+- **Look** (approved, after three tries that he turned down): made from the owner's own drawing in the same way as Gorath, 1 pixel = 2 game pixels, no crown (he is not the King), burning horns, red cape without holes, the lava greatsword from the weapon drawings. Wings: those of the owner's winged guardian, turned into fire. **Lesson: for a character start from the owner's drawing, do not draw a new one.**
+- **Movement**: 704 pictures, 30 a second in the swings, the blade leaves a trail of fire, the cape follows a little later than the body.
+- **Moves**: three cuts in a row, a stab along a line on the floor, a leap that ends in the floor, the stone rings; with wings also a spin that follows you, burning feathers from the wings, and the flight. After 3 attacks (4 with wings) and after every spin he is out of breath.
+- **Level 2 complete** screen after the escape (owner), then on to `ashen_6`.
+
+## 0.26.0 (2026-12-28): the volcano, level 2
+Three places in the main game, one after the other. No mission.
+1. **The Ruins of the Sun** (`ashen_3`): the gate of the volcano is locked, the key lies top left behind a Magma Golem. Chest: **Knight's Sword and Shield** (stand still and look at the enemy: the shield stops the blow).
+2. **Inside the Volcano** (`ashen_4`): **the Magma Knight, Right Hand of the King**. Lore of the owner: he stands there to keep pests like the player away from the King of the volcano. First half: a blow with three cracks, a wide sweep, the stone rings of the floor catch fire. Half beaten: a film in the arena itself, his cape burns and becomes **wings**. Second half: five cracks, double sweep, he flies (only his shadow follows you, burning feathers fall) and comes down on you, the outer ring keeps burning. After three attacks he leans on his sword and takes more damage. The next try skips the long film.
+   Afterwards the film "eruption": the mountain breaks open, **the first look at Azrael**, and then the door is open.
+3. **The Way Out** (`ashen_5`): the lava follows you through the whole cave, stones fall from the roof. No streams, no armor needed (owner). Two chests: **Quarterstaff** (hits everybody around you) and **Fire Gauntlet** (very fast, throws fire). Out of the cave comes the first place of level 3, **Below the Crater** (`ashen_6`); its road is still blocked by hot rocks.
+- **The island is damaged afterwards**: rocks in the village, the factory and the ruins, never on a road, and the House of Paper Stars is a ruin (one star with 999 is left). Visible when you go back.
+- Music: `music_magma`, `music_escape`, `music_azrael`.
+- My choices: all the words, the numbers of the fight, the three weapons, the speed of the lava, the star.
+- The last place of the island is now called The King of the Volcano (was Magma Knight).
+- Tests: `tests/volcano2` (everything can be reached, key and gate, both halves of the fight with both films, the escape at a little less than sprinting speed, the damage), `ashen` 153 of 153, `back` 41 of 41. **Not checked: how hard the fight and the escape are when you really play, and the music by ear.** The beta was not built again; its presets leave the new files out.
+
+## Volcano, level 2: the designs (approved 2026-12-28)
+- Pictures in `Docs/designs/volcano_level2`: three maps with routes, the Magma Knight, the fight as a GIF, the film, and the spot where level 3 begins.
+- Drawn by `design_ash3.py` (ruins), `design_ash4.py` (arena), `design_ash5.py` (escape), `design_ash6.py` (outside), `magma_boss.py`, `magma_fight.py`, `magma_gif.py`, `magma_film.py` (the change to the second half), `design_eruption.py`, `damage_kit.py` and `design_after.py` (rocks, the destroyed house), `design_level2_pages.py`, in that order. After `ConceptArt/Volcano_level3.png`, `_level4.png` and `Volcano_level5_place.png`.
+- Azrael's new look: `Docs/designs/azrael/4 My mix.png` (approved).
+
+## 0.25.1 (2026-12-28): better lava stream
+- Owner: the stream of the Molten Greatsword has no dark outline any more and more detail: fine pixels, a net of bright veins that runs along, cooling skin, bubbles and drops, and an edge that glows on the ground. It fades instead of turning dark. Sylval's stream is the same one.
+
+## 0.25.0 (2026-12-28): the secret quest of the old wanderer
+Idea of the owner, design shown and approved (`Docs/designs/secret`). Nothing on the screen tells about it.
+1. Mother Cinder has her three fires back and you wear **The Wanderer's Garb**: the key on your belt glows. She tells about the wanderer who looked like you, a hundred years ago.
+2. On the first bridge under the lavafall the key flies out of its holder, into the lava. The garb has no key any more (`player_wanderer_nokey`).
+3. **The Ashbound Helm** hangs in a dead tree on the same map (`World/HelmTree`, south-east, below the road). It belongs to the Ashbound Armor by itself (owner), nothing extra to choose (`player_ashhelm`). Armor and helmet together: **you can walk through lava, everywhere on the volcano**, a bit slower, up to your knees.
+4. Jump off that bridge: **The Wanderer's Cave** (`ashen_secret`, the hidden place of the island): lava lake, his camp, the days he scratched in the wall, the gate with your key in it, and him beside it, hurt. Small wounds close, the ones that should have ended you do not.
+5. Behind the gate **Sylval, Who Cannot Stand Still**: a small, very fast knight (owner). Dash with a glowing line, three cuts, a stream of lava that the pillars stop; after two or three attacks he rests and takes half as much damage again. Half beaten: two dashes, two streams. The Magma Knight stays the boss of the island.
+6. He gives you the **Molten Greatsword** (special: a stream of lava). The bowl behind him holds the last golden water: it heals the wanderer.
+7. The wanderer goes home, in front of his house in the first village. He gives you the **Sword of Death** (special: one ghost; the scythe at the end still calls eight) and talks about himself: he was perhaps the first try, but nobody says so. Five people in the village and Mother Cinder talk about him once.
+8. In the Lily Grave stands an empty chest from the start: that is where he found the sword.
+- Own music for Sylval (`music_sylval`), no samples.
+- My choices: all the words, his name behind the comma, the numbers of the fight, lava walking on the whole island.
+- Tests: `tests/wanderer` 40 of 40 (the quest from the first word to the sword, with pictures), `ashen` 153 of 153, `back` 41, `mission` 38, `charge` 41. **Not checked: how hard Sylval is when you really play, and the music by ear.** The beta was not built again; its presets leave the new files out.
+
+## 0.24.2 (2026-12-28): no invisible walls on the volcano
+- The owner found a healing potion in the burnt village (`PotionEast`) that could not be reached. Moved, and all ground on both maps that looks open is open now (`plain_ground()` in `ash_level.py`): it grows from the roads to every place of the same height without rock, tree, thing, lava or cliff. Not behind gates and shrines.
+- `tests/ashen` now uses the real distance at which you can take something.
+
+## 0.24.1 (2026-12-28): the two armors
+- **Armor of the High Orcs** (approved): always from the left one of the two high orcs at the stairs to the throne (`World/Stairs1` in the palace). **Ashbound Armor**: always from the Ashbound Warrior left of the factory (`World/Ash1` in `ashen_2`). The owner found the first drawing of it too big: shoulders, cape, collar and waist are narrower now.
+- Both only change how you look, all movements (`build_drop_armor.py`, arms in `build_arms.py`). In an old save the light waits on the body.
+- Tests: `tests/ashen` 153 of 153.
+
+## 0.24.0 (2026-12-28): rooms and things that enemies leave behind
+- **All six houses of the burnt village have an inside** (`ash_homes.py`): Five Plates, the Bolt, Mother Cinder, the Lost Stove, Paper Stars, the Boots. Every hearth is cold; they all burn once the three little fires are home.
+- **Weapons can drop** (owner: about 5%): Ember Spear from the Ember Spearman, Forge Hammer from the Factory Worker. A small blue light on the body shows it (`drop_light.gd`, `drops.gd`, `drop` in `data/enemies.json`). It stays there until you take it, also after leaving (`progress.drops`). What you carry already does not drop again.
+- Armor drops: `leaves_outfit` on one certain enemy (see 0.24.1).
+- Tests: `tests/ashen` 149 of 149.
+
+## 0.23.1 (2026-12-28): after his first look
+- **Inventory scrolls**: from weapon 13 on there was no cell for it. Keys, mouse wheel and a bar beside the cells (`top`, `_scroll()` in `inventory.gd`).
+- **Bridges of the factory**: iron (`bridge_iron()` in `factory_kit.py`) instead of wood and stone, and the lava runs straight under them. Before, it came in at an angle.
+- **Magma balls** a fifth smaller.
+
+## 0.23.0 (2026-12-28): the volcano, level 1
+- **Two places after Gorath's Palace**: The Burnt Village (`ashen_1`) and The Factory (`ashen_2`). Only in the main game. The island opens on the map when the palace is done; Continue goes there. The missions on the first island stay open (map).
+- **Mission 1**: Mother Cinder's three hearth fires ran away. They run from you, get tired, and walk behind you once you have them (`runaway_fire.gd`, quest kind `fires`). Back at the hearth the fire in the tunnel steps aside.
+- **Mission 2**: Old Ferro cannot put his basket down as long as the factory runs. Lever 1 (hall) stops the bucket and with it the fire on the gallery, lever 2 (gallery) stops everything and opens the shutter and the gate (`factory.gd`, `machine.gd`).
+- **Seven enemies** with own moves (`scripts/actors/ash/`): Magma Ball (bursts, then it is a cold stone), Fire Lizard (circles, lunges), Factory Worker (hammer), Ember Spearman (two stabs, spin), Ashbound Warrior (claw, fire, burning steps), Magma Golem (fists, rocks), Living Furnace (breath of fire; counts double while the door is open). All of them kneel, nobody dies. Small fires on the ground: `ground_fire.gd`.
+- **Weapons**: Chain Sickle (chest map 1: the blade flies out, small enemies are pulled to you), Steel Gauntlets (chest map 2: very fast, two hits per blow).
+- People: Mother Cinder, Ilse, Old Ferro, Lord Aurelio. Music: `music_ash`, `music_factory` (`build_ash_music.py`).
+- Tests: `tests/ashen` 107 of 107 (every enemy, person, chest and potion can be reached, both missions from the first word to the way out, visiting again), `mission` 38 of 38, `back` 41 of 41. Not checked: balance, and how it feels to play. The beta was not built again.
+
+## Volcano, level 1: the designs (approved 2026-12-28)
+- Pictures: `Docs/designs/volcano/`. Drawn after `Volcano_level1.png`, `Volcano_level2.png`, `Volacno/` and `Weapons/Volcano/`.
+- **Map 1, the burnt village** (`design_ash1.py`), **map 2, the factory** (`design_ash2.py`, `factory_kit.py`): outside, in at the front, over two floors, out on the other side. No boss in this level (owner). The ground, lava, basalt and trees are in `ash_kit.py`; it turns the palettes of the older kits into ash.
+- **Enemies**: Magma Ball, Fire Lizard, Factory Worker (small, they run: owner), Ember Spearman, Ashbound Warrior, Magma Golem, Living Furnace; boss of the island: Magma Knight. Lizard, worker and spearman come from the two maps (`designs_2812/foes.py`).
+- **Second round (same day), after his remarks:** weapons are approved. Spearman, worker and lizard are now built from parts of his own Ashbound, Golem and Furnace drawings (`designs_2812/family.py`; run it after `foes.py`), so all enemies look like one family. Maps laid out again on terraces (`ash_place.py`): lava runs from the crater over real falls to the lake, houses have their own path, start = pier with the boat (map 1) and a dark tunnel (map 2). `Ash.item()` complains when things stand in each other, on lava, on a cliff or on the road. The factory is cut into the mountain: gallery as high as the terraces, hall as high as the yard.
+- **Weapons**: Chain Sickle (chest map 1), Steel Gauntlets (chest map 2), Quarterstaff, Knight's Sword and Shield, Fire Gauntlet, Molten Greatsword (boss).
+
+## 0.22.0 (2026-12-27): the beta and the main game apart
+- **Beta** = level 1 (Village, Old Ruins, Warden's Keep) up to the first boss, then "Thank you for playing the beta" with the Discord. As `Builds/Beta/AshesOfEternity_Beta.exe` and on the website. All movements, charged blows and sleeves of 0.20 and 0.21 are in it.
+- **Main game** = everything, `Builds/Release/AshesOfEternity.exe`. No thank you for the beta any more, also not after the last mission. From now on new islands go only in here.
+- The later places are on the map of the beta as "Not in the beta"; their files are not in it (browser game 9.4 MB instead of 20.8).
+- Own save for the beta. The main game goes on with it when it has no save yet.
+- Website: texts say what the beta is, ten languages; a hidden button for the Windows beta (`Website/data/download.js`).
+- Checked in both exported versions: opening, all three places, Warden beaten, end screen, menu, map. Not played by hand from start to end.
+
+## 0.21.3 (2026-12-27): sleeves
+- **Sleeves with folds, a cuff, a bracer with straps and separate fingers**, own colours for each of the eight clothes: `arm.png` is now 20 x 7 (along x across, light side on top), made by `Tools/pixel_kit/build_arms.py`.
+- **The arm lies under the weapon**, only the fingers close over the handle (`_near_arm`, `_draw_fingers()`).
+
+## 0.21.2 (2026-12-27): his arms
+- **Arms on a weapon are drawn as arms**: round shoulder, sleeve that gets narrower, elbow, bracer, hand, with light from above and before him (`_draw_arm()` in `player.gd`). Before, a small strip of pixels was turned and stretched, which looked warped from the side. The colours still come from `arm.png` of each outfit.
+- Greatsword, hammers and axes from the side: both arms up in the wind-up, nearly straight in the hit.
+
+## 0.21.1 (2026-12-27): real poses for the blows
+- **The bending of 0.21.0 is gone.** It pushed the picture sideways, which looked like rubber, and he never stood straight. Now he stands, walks and runs as before.
+- **New movements `heavy` and `light`**, drawn by the puppet of the art pipeline from every side, for all eight clothes: wind-up on the back foot, charged, over the top, hit with a real step and a bent front knee, follow through, recover. Numbers: `SIDE` in `Tools/art_pipeline/rigs.py`; the feet are put on the ground by `plant()` in `build_figs.py`. Clothes are painted on a straight back and then bent (`pixel_kit/lean_kit.py`). Build: `Tools/pixel_kit/build_arms.py all`. The old movements are the same to the pixel.
+- **Arms and weapon** follow `BLOWS` in `player.gd`, five moments each. Timing after what pixel artists advise (slynyrd.com, Pixelblog 9 and 56): long wind-up, very fast blow, long hold. The last moment stops when you walk or strike again.
+- **The streak lies on the path of the blade** (`swing_trail.gd`) and no longer goes through the ground.
+- The blow of the hammers is the same as that of the greatswords now (no hop). Twin axes and the bow keep their old pictures.
+- Tests: `tests/charge` 41 of 41, `tests/mission` 38 of 38. Not checked: how it feels to play.
+
+## 0.21.0 (2026-12-27): charged blows, and his whole body in it
+- **Charged blows, with every weapon**: hold the attack button. He keeps the weapon up, it starts to glow, and after about a second a flash and a clear tone say that it is full. Letting go strikes; after 0.9 seconds more he strikes by himself. Full = 2.2 times the damage, 10 pixels more reach, a harder push, a bigger hole in the ground, and it breaks the guard of the big ogres with every weapon. A full arrow flies faster and goes through. Walking is slow meanwhile, turning is allowed, and being hit breaks it off. `CHARGE_*` and `_hold_on()` in `player.gd`, sounds `gather` and `ready`.
+- After seven blows without ever charging one line tells about it. Also in the list of controls and on the website, ten languages.
+- The greatswords reach 8 pixels further, because he now bends into the blow.
+- Tests: `tests/charge` (damage, half, full, broken off), `tests/mission` 38 of 38. The charge also looked at in Chrome. Not checked: how it feels, whether the bosses are now too easy.
+
+## 0.20.2 (2026-12-27)
+- **Sprinting with a greatsword on the shoulder: both hands on the grip** (this replaces the one hand of 0.20.0). From the side the fingers of the far hand close over the handle, also when standing, walking and striking.
+
+## 0.20.1 (2026-12-27): walking back
+- **You can walk back to every place**: off the picture along the road where you came in, and in the palace up into the wooden door. You then stand in front of the gate of the place before, and can walk on again. Nothing is forgotten on either side: ogres stay on their knees, tasks stay where they were. From the Lily Grave you come back at the boat. Code: `WAYS_BACK` in `level.gd`, `Game.level_before()`.
+- `tests/back` walks every way back and forth: 41 of 41.
+
+## 0.20.0 (2026-12-27): heavier blows
+- **Sprinting with a greatsword**: it lies on his right shoulder (`CARRY` in `player.gd`).
+- **Every weapon has its own blow** (`"blow"` in `data/weapons.json`, movements in `BLOWS`): slash (swords), chop (Battle Axe, Spiked Mace), slam (greatswords), crush (War Hammer, Stone Maul, with a small hop), sweep (halberd, scythe, two hands), thrust (spear). The weapon turns all the way instead of jumping between four positions, and he steps forward with the blow.
+- **Heavy weapons break the ground** (`ground_break.gd`): a hole with cracks, plates pushed up around it, pieces and dust. The colours come from the tile that was hit, so it is grass with earth under it, stone, wood, carpet or water rings. `"breaks"` says how hard. It is only for the eyes, it does no damage.
+- **Own colours and loose bits** (`"look"`, `"spark"`, `weapon_spark.gd`): leaves from the moss weapons, stars from the purple swords, ash from the scythe, sparks when a blow lands. The twin axes show two cuts. The bow kicks back a little.
+- Damage, reach and the total time of a blow are the same as before. Heavy weapons stick for 0.035 seconds when they hit.
+- Checked: pictures of every weapon, `tests/mission` 38 of 38. Looked at on path, grass and palace carpet; for house floors only the kind and colours. Not checked: how it feels to play, water, the speed in a browser or on a slow computer.
+
+## 0.19.1 (2026-12-27)
+- **Arms on the weapon**: seen from the side the elbow hangs low and to the back, it only points forward when he lifts the weapon over his head. The hands are a little closer to the body, so the arm bends.
+- **The sharp side goes first**: the Battle Axe, the War Hammer and the second hand axe were held back to front. Facing up or down, every weapon with one edge (also halberd and scythe) was turned the wrong way. `_turn_edge()` and `EDGE_LEFT` in `player.gd`; a new weapon picture has its edge on the right, or goes in that list.
 
 ## 0.19.0 (2026-12-27): beta, ready to go online
 - **After the last mission: "Thank you for playing the beta"**, with a button to the Discord (https://discord.gg/mspCU63H3) and one to keep walking around (`_thank()` in `errands.gd`, words in `data/errands.json`). The main menu has "Discord" too. The address stands once in the game: `Game.DISCORD`.

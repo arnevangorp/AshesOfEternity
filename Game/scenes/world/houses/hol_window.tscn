@@ -1,0 +1,90 @@
+[gd_scene load_steps=12 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/house_room.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_home/room_hol_window.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/hearth.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/bchair.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/world/searchable.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/drawers.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/props/hollow_home/ashpile.tscn" id="7"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(536, 142)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(64, 380)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(240, 62)
+
+[sub_resource type="RectangleShape2D" id="s4"]
+size = Vector2(80, 38)
+
+[node name="House" type="Node2D"]
+script = ExtResource("1")
+exit_point = Vector2(320, 302)
+y_sort_enabled = true
+
+[node name="Room" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(2, 2)
+z_index = -10
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 39)
+shape = SubResource("s1")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(84, 198)
+shape = SubResource("s2")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(556, 198)
+shape = SubResource("s2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(172, 357)
+shape = SubResource("s3")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(468, 357)
+shape = SubResource("s3")
+
+[node name="Wall6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(320, 369)
+shape = SubResource("s4")
+
+[node name="Hearth" parent="." instance=ExtResource("3")]
+position = Vector2(320, 120)
+
+[node name="Bchair" parent="." instance=ExtResource("4")]
+position = Vector2(412, 176)
+
+[node name="BchairLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(412, 180)
+find_id = "hol_window_bchair"
+label = "Look at the chair"
+text = "It faces the window. From here you can see the whole road. He saw all of them go up. He never waved."
+gift = ""
+reach = 38.0
+
+[node name="Drawers" parent="." instance=ExtResource("6")]
+position = Vector2(152, 176)
+
+[node name="DrawersLook" type="Node2D" parent="."]
+script = ExtResource("5")
+position = Vector2(152, 180)
+find_id = "hol_window_drawers"
+label = "Look in the drawers"
+text = "A letter that begins with \"I should have said something\". And a mana potion."
+gift = "mana"
+reach = 38.0
+
+[node name="Ashpile" parent="." instance=ExtResource("7")]
+position = Vector2(232, 300)

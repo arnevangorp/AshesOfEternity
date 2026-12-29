@@ -5,6 +5,7 @@ const DIR := "res://assets/audio/"
 ## Louder or softer than the file, in decibels.
 const LOUD := {"wind": -11.0}
 var _pool: Array[AudioStreamPlayer] = []
+var _sounds := {}
 var _music: AudioStreamPlayer
 var _current := ""
 var _sky: AudioStreamPlayer          # rain, a loop
@@ -30,7 +31,9 @@ func _ready() -> void:
 
 
 func play(sound: String, pitch_jitter := 0.06) -> void:
-	var stream: AudioStream = load(DIR + sound + ".wav")
+	if not _sounds.has(sound):      # from the disk only once
+		_sounds[sound] = load(DIR + sound + ".wav")
+	var stream: AudioStream = _sounds[sound]
 	if stream == null:
 		return
 	for p in _pool:

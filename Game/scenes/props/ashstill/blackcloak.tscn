@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/ash/cloak_drop.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/effects/fx_glow.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/environment/ashstill/blackcloak.png" id="3"]
+
+[node name="BlackCloak" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+find_id = "black_cloak"
+label = "Pick up what he left"
+
+[node name="Glow" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(0, -16)
+scale = Vector2(1.1, 1.1)
+modulate = Color(0.7, 0.8, 1, 0.3)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+hframes = 3
+scale = Vector2(2, 2)
+position = Vector2(0, -46)

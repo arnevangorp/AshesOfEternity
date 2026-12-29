@@ -1,0 +1,231 @@
+{
+ "_readme": "The House of the Old Death, see scripts/world/quests/house_quest.gd",
+ "note": [
+  "The House of the Old Death\n\"It stands behind the water, where the biggest sword stands in the ground.\"",
+  "The House of the Old Death\nHis key fits in a door, behind the waterfall.",
+  "The House of the Old Death\nHe has four rooms. One of them is always open.",
+  "The House of the Old Death\nIt is dark in the garden."
+ ],
+ "water": {
+  "shut": "Hold up the key",
+  "open": "The water has been waiting for that.",
+  "go": "Go behind the water",
+  "back": "Go back through the water"
+ },
+ "garden": "It is so quiet here.",
+ "door": "Turn the key",
+ "door_again": "Go inside",
+ "inside": "Outside there was half a house. In here somebody has just lit the fire.",
+ "out": "Go outside",
+ "locked": "It is locked. From the other side.",
+ "next": "Somewhere in the hallway a door opens.",
+ "people": {
+  "gardener": "The Gardener",
+  "old": "The Old Death"
+ },
+ "morning": {
+  "hello": [
+   "Wipe your feet. ... No, properly. Good.",
+   "You have my face. That's funny. It suits you better.",
+   "I'd shake your hand, but it's full of earth. I'm the gardener here. That's all I am. Until tonight, I think. I have a feeling about tonight.",
+   "I want to make tea, and I've lost everything again. A blue tin. My other cup. And the watering can, that's for the lilies, not for the tea. Would you look around? I never put things far away. I only put them wrong."
+  ],
+  "wait": [
+   "A blue tin, a cup, and the watering can. Look in the hallway too. I walk around when I think."
+  ],
+  "things": {
+   "tin": "Pick up the blue tin",
+   "cup": "Pick up the cup",
+   "can": "Pick up the watering can"
+  },
+  "got": {
+   "tin": "The blue tin. It smells of summer.",
+   "cup": "The other cup. It has never been used.",
+   "can": "The watering can. It is still half full."
+  },
+  "thanks": [
+   "There they are. You're good at this. You look where people stopped, not where they were going.",
+   "Two cups, yes. I live alone. But you never know who comes by, and it's so sad to have to say: sorry, I only have the one.",
+   "Do you know what I like about flowers? They stop. You plant them, they do their very best, and then they stop, and you're allowed to be sad about it, and then it's spring.",
+   "Nobody ever thanked me for the winter. ... Somebody's knocking. In the next room, I think. You go. My hands are dirty."
+  ]
+ },
+ "night": {
+  "start": [
+   "That was the night he came for me. The one before me. He was so tired. He put the lantern in my hand and said: \"They're upstairs. They're waiting. Be nice.\"",
+   "Four of them, in four beds. I was more scared than they were. Take the lantern. Bring them to the door. It's only a few steps, but nobody should have to walk them alone."
+  ],
+  "task": "Bring the four people to the door. Stay close to them, they are afraid of the dark.",
+  "prompt": "Take a hand",
+  "scared": "They let go of your hand. Get close to them again.",
+  "wake": [
+   [
+    "Is it far?"
+   ],
+   [
+    "I left the stove on. ... Does that still matter?"
+   ],
+   [
+    "Will you stay until I'm there? You don't have to talk."
+   ],
+   [
+    "Oh. It's you. I thought you'd be taller."
+   ]
+  ],
+  "bye": [
+   "It wasn't far at all.",
+   "It doesn't matter! How nice that it doesn't matter.",
+   "Thank you for not talking.",
+   "You have cold hands, boy. Get some gloves."
+  ],
+  "done": [
+   "Nobody died here, you know. That's not what it is. They went to sleep, and I was there.",
+   "I sat on that last bed until it was light. Then I went home and I planted four lilies."
+  ]
+ },
+ "years": {
+  "start": [
+   "One lily for everybody was too much, after a while. So I lit a candle. I thought: I'll do this until I've forgotten the first one.",
+   "I never forgot the first one. ... They come at night, the shadows. They want it dark in here. You only have to hold out until the morning. That's what I always told myself."
+  ],
+  "task": "Do not let all the candles go out until it is morning. Walk to a candle to light it again.",
+  "lost": "It is dark. Once more, from the evening.",
+  "left": "Until morning: %d",
+  "done": [
+   "Morning. See? It always comes. It's the only thing I ever promised anybody.",
+   "A thousand years, and I never missed a night. I was proud of that. I should have asked somebody to help me."
+  ]
+ },
+ "evening": {
+  "prompt": "Sit down with him",
+  "scene": [
+   [
+    "old",
+    "Sit down. It's still hot."
+   ],
+   [
+    "old",
+    "This was my last evening. I knew it when I woke up. The lilies had turned around, all of them, to look at the door."
+   ],
+   [
+    "old",
+    "I wrote a letter. I told nobody. Azrael would have fought, and he would have lost, and I'd have had to carry him home."
+   ],
+   [
+    "old",
+    "I wasn't afraid. That's what I want you to know. I was only sorry about the tea."
+   ],
+   [
+    "knock",
+    ""
+   ],
+   [
+    "old",
+    "There he is. Don't get up. He can't see you."
+   ],
+   [
+    "old",
+    "You're late. The tea is cold."
+   ],
+   [
+    "old",
+    "... You were always late. I kept your cup, look."
+   ],
+   [
+    "old",
+    "I know why you are here. You can't stand it, that they stop. You never could. You cried over a bird once, do you remember? You were so small."
+   ],
+   [
+    "old",
+    "It won't work the way you think. They won't be happy. They'll only be there."
+   ],
+   [
+    "old",
+    "Put it down. Sit with me first. Please."
+   ],
+   [
+    "dark",
+    ""
+   ]
+  ],
+  "after": "..."
+ },
+ "shadow": {
+  "meet": [
+   "Is it you?",
+   "... No. You only have his face. They all have his face.",
+   "He never came back. I waited. I thought: he'll come back to say he's sorry, and then the light goes on, and I can go too.",
+   "It's been so dark here."
+  ],
+  "title": "The Last Shadow",
+  "sub": "What He Left Behind",
+  "sub2": "No Moon",
+  "half": [
+   "You're standing on his flowers. YOU'RE STANDING ON HIS FLOWERS."
+  ],
+  "again": [
+   "You came back. Nobody ever comes back."
+  ],
+  "beaten": [
+   "Oh. ... It's getting light.",
+   "I'd forgotten what it does to the grass.",
+   "He would have liked you. He'd have said you were too thin, and given you soup.",
+   "Will you tell him, if you see him? The one who came? Tell him his cup is still here."
+  ]
+ },
+ "azrael": {
+  "name": "Azrael",
+  "meet": [
+   "... So this is where it was.",
+   "I was his right hand for a thousand years. Sometimes he said: \"I'm going home for a bit.\" I never asked where that was. I should have asked.",
+   "I saw you tonight. I stood on the hill. I didn't help you, and I'm sorry. I wanted to see what you would do.",
+   "It was sad, and it was scared, and it had a very big scythe. And at the end you put your sword down, and you listened to it.",
+   "Nobody ever taught you that."
+  ],
+  "letter": [
+   "Did he say something about me, in there?",
+   "... That I would have fought. And that I would have lost, and then he would have had to carry me home.",
+   "... Yes. That's him. That's exactly how he talked."
+  ],
+  "one": [
+   "I put you down beside a road, with good boots. That is all I ever gave you. The rest you did on your own.",
+   "You brought old letters to people you had never met. You gave a man his name back. You held four cold hands in the dark, and nobody was looking.",
+   "I have seen many of you. Some of them were stronger. But I look at you now, and I'm surprised. I didn't know I still could be.",
+   "I always thought you had his face. This morning, in this light, I don't see him any more. I see you.",
+   "I told all the others: you could be the one. Somebody had to say it to them. ... I'm not saying it for that now. You could be the one. I really think so.",
+   "You still have to come to my island. I still can't hold back, you know that. But it's the first time that I hope I lose."
+  ],
+  "lantern": [
+   "Take his lantern. It was never meant to stand on a bench.",
+   "And his clothes are still in there, in the last room. He only had one good set. I think he would like it if somebody wore them again.",
+   "And the tea ... he made two cups, didn't he? Go on. I'll stay here for a bit. I never sat with him, in all that time."
+  ],
+  "prompt": "Talk to Azrael",
+  "stay": [
+   "It's cold. I'm drinking it anyway.",
+   "I came too late for this cup. So did somebody else. But I came.",
+   "Go on. They need you out there. ... And wear something warm."
+  ],
+  "gone": "Both cups are empty. There is a black feather next to them."
+ },
+ "after": {
+  "clothes": "Take his clothes",
+  "clothes_go": "They still smell of tea, and a little of rain.",
+  "lantern": "Take his lantern",
+  "go": "The Last Lantern. The lilies have turned around, all of them, to look at you.",
+  "bench": "Sit down for a while",
+  "rest": "You sit there until the tea would have been cold. You feel better.",
+  "wanderer": [
+   "I don't know how I found it. I was walking, and I thought: here I turn left.",
+   "It's strange. I've never been here. But I knew where the cups were.",
+   "Don't tell anybody about this place. ... Well. Tell the ones who are tired."
+  ],
+  "orla": [
+   "I brought some of my flowers. They wanted to be with others.",
+   "Somebody made this garden for people who aren't afraid any more. I sat down, and I thought: oh. That's me."
+  ],
+  "wanderer_none": [
+   "I dreamed of a bench last night. Two cups. I was very angry in the dream, and I don't know at whom."
+  ]
+ }
+}

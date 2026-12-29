@@ -3,6 +3,8 @@ extends Node2D
 ## Everything a playable room shares: HUD, talking, prompts, pause menu, falling down and getting up, camera.
 ## TestRoom and Level build on this.
 
+## The last thing somebody said to you, anywhere. The Echo on the shore of the third island says it back.
+static var heard := ""
 var _interact_target: Node2D
 var _dialogue_done := Callable()
 var _pages: Array = []
@@ -11,6 +13,8 @@ var _more := Label.new()
 var inventory: Inventory
 ## A point the camera looks at during a scene. INF = the player.
 var look_at_spot := Vector2.INF
+var _look_now := Vector2(0, -20)
+var _camera_at := Vector2.INF
 ## How far the camera leans toward a boss: part of the way, and at most so many pixels.
 var lean := Vector2(0.4, 80.0)
 
@@ -32,6 +36,7 @@ func _ready() -> void:
 	player.incapacitated.connect(func() -> void: down_panel.show())
 	inventory = Inventory.new()
 	$Menus.add_child(inventory)
+	add_child(SteadyCamera.new(player))
 	pause_menu.setup(pause_items())
 	pause_menu.action.connect(_on_pause_action)
 	_room_ready()
@@ -121,7 +126,11 @@ func _process(delta: float) -> void:
 			look += (to * lean.x).limit_length(lean.y)
 	if look_at_spot != Vector2.INF:
 		look = look_at_spot - player.global_position
-	player.camera.position = player.camera.position.lerp(look, 1.0 - exp(-4.0 * delta))
+	if player.camera.position != _camera_at:      # somebody has put it somewhere else
+		_look_now = player.camera.position
+	_look_now = _look_now.lerp(look, 1.0 - exp(-4.0 * delta))
+	player.camera.position = _look_now + player.smooth_position() - player.global_position
+	_camera_at = player.camera.position
 	_interact_target = null
 	var best := 1.0
 	for n: Node2D in get_tree().get_nodes_in_group("interactable"):
@@ -157,6 +166,8 @@ func _next_page(who: Node2D) -> void:
 			done.call()
 		return
 	var line: String = _pages.pop_front()
+	if who.speaker() != "The Echo":
+		heard = line
 	_more.text = "%s  next" % Game.key_name("interact")
 	show_dialogue(who.speaker(), line, _next_page.bind(who))
 	_more.visible = not _pages.is_empty()

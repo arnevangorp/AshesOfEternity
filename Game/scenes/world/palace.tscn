@@ -2182,6 +2182,7 @@ metadata/room = Rect2(1858, 1356, 1724, 100)
 patrol = PackedVector2Array(0, 0, 388.8, 0)
 
 [node name="Stairs1" parent="World" instance=ExtResource("47")]
+leaves_outfit = "highorc"
 position = Vector2(2916, 1404)
 sight = 170.0
 look = Vector2(-1, 0.2)

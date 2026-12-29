@@ -56,14 +56,15 @@ def frame(a,view,cl,first,vx,down):
             if ny+y<h-2 and (o[int(ny+y),int(round(hx+x)),3]>0) and not skin[int(ny+y),int(round(hx+x))]: star(z,on&~skin,hx+x,ny+y,30+n,b)
     if view!='up': kx=cx+(d*3.6 if side else 0); ink(z,em(w,h,kx+.3,ny+.6,2.6,2.6),GO[2]); ink(z,em(w,h,kx-.2,ny+.1,1.9,1.9),GO[3]); ink(z,em(w,h,kx+.3,ny+.6,1.5,1.5),N_[5]); ink(z,em(w,h,kx+.3,ny+.6,.8,.8),N_[0])
     hm=head&~((Y>ny-3)&(np.abs(X-hx)>6)); z[hm]=o[hm]; return z
+import lean_kit
 SHEET=os.environ.get('SHEET','player')        # free = the pictures without arms
 if __name__=='__main__':
-    a=np.array(Image.open(f'{S_}/{SHEET}.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,cast=1.8,hurt=2.5,down=0.)
+    a=np.array(Image.open(f'{S_}/{SHEET}.png').convert('RGBA')); j=json.load(open(f'{S_}/player.json')); a=lean_kit.straight(a,j); w,h=j['frame']; o=np.zeros_like(a); VX=dict(idle=.25,walk=1.7,run=3.1,attack=1.4,heavy=1.7,light=1.5,cast=1.8,hurt=2.5,down=0.)
     for r,n in enumerate(j['anchors']):
         mv,v=n.rsplit('_',1); cnt=len(j['anchors'][n]); cl=Cloth(6,6,np.array([6.3,7.0,6.6,7.1,6.5,6.7])); loop=mv in('idle','walk','run')
         for i in range(cnt*(4 if loop else 1)+(0 if loop else 6)):
             f=i%cnt if loop else max(0,i-6); o[r*h:r*h+h,f*w:f*w+w]=frame(a[r*h:r*h+h,f*w:f*w+w],v,cl,i==0,VX[mv]+(.5*math.sin(i*1.6) if mv!='down' else 0),mv=='down')
-    os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/{SHEET}.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/{SHEET}_frames.tres','w').write(open(f'{S_}/{SHEET}_frames.tres').read().replace('characters/player/','characters/player_cosmic/'))
+    o=lean_kit.bend(o,j); os.makedirs(D_,exist_ok=True); Image.fromarray(o).save(f'{D_}/{SHEET}.png'); shutil.copy(f'{S_}/player.json',D_); open(f'{D_}/{SHEET}_frames.tres','w').write(open(f'{S_}/{SHEET}_frames.tres').read().replace('characters/player/','characters/player_cosmic/'))
     if os.path.isdir('/tmp/wd'):
         N=list(j['anchors']); W_=[('idle_down',0),('walk_down',2),('idle_right',0),('walk_right',1),('run_right',4),('idle_up',0),('walk_up',2),('idle_left',0),('run_left',2),('cast_down',1),('hurt_down',0),('down_down',2)]
         q=cv(w*6,h*2); q[:]=(150,130,150,255); [over(q,o[N.index(n)*h:N.index(n)*h+h,f*w:f*w+w],i%6*w,i//6*h) for i,(n,f) in enumerate(W_)]; Image.fromarray(q[...,:3]).resize((w*6*5,h*2*5),0).save('/tmp/wd/cos.png')

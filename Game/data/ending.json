@@ -6,7 +6,7 @@
  ],
  "weapons": [
   {"id": "death_sword", "name": "The Raven Sword", "stance": "shoulder", "chapter": "end", "damage": 26, "reach": 60, "arc": 145, "speed": 0.85, "knockback": 60, "high_class": true, "ability": "souls", "ability_mana": 30, "ability_wait": 0.9, "soul_count": 5, "soul_damage": 12, "mana_on_hit": 4},
-  {"id": "death_scythe", "name": "The Last Mercy", "stance": "haft", "chapter": "end", "damage": 30, "reach": 70, "arc": 180, "speed": 0.9, "knockback": 60, "high_class": true, "ability": "souls", "ability_mana": 25, "ability_wait": 0.9, "soul_count": 8, "soul_damage": 12, "mana_on_hit": 5}
+  {"id": "death_scythe", "blow": "sweep", "look": "ash", "spark": "ash", "thick": 10, "name": "The Last Mercy", "stance": "haft", "chapter": "end", "damage": 30, "reach": 70, "arc": 180, "speed": 0.9, "knockback": 60, "high_class": true, "ability": "souls", "ability_mana": 25, "ability_wait": 0.9, "soul_count": 8, "soul_damage": 12, "mana_on_hit": 5}
  ],
  "outfits": [
   {"id": "ash", "name": "The Ash Cloak", "folder": "player_ash", "text": "Torn at the end of a very long road. Only looks."},

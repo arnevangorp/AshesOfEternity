@@ -1,0 +1,72 @@
+"""The houses of the third island from the inside. In every one of them lived somebody with your face. The same room as everywhere (rooms.py), in the colours of this island, moonlight through the holes in the roof.
+build_hollow1.py and build_hollow2.py call build(). Writes scenes/world/houses/hol_*.tscn, scenes/props/hollow_home and assets/environment/hollow_home."""
+from hollow_kit import *; import ash_homes as A, rooms as RM
+FIRE_,TAB=A.FIRE_,A.TAB
+def mirror(turned=False):
+    o=cv(26,46); rect(o,2,2,24,42,WOOD[2]); rect(o,2,2,24,4,WOOD[4]); rect(o,2,2,4,42,WOOD[3]); rect(o,4,42,8,46,WOOD[1]); rect(o,18,42,22,46,WOOD[1])
+    if turned: [rect(o,5,y,21,y+1,WOOD[1]) for y in range(8,40,7)]; line(o,(6,8),(20,38),WOOD[1],2)
+    else: rect(o,5,5,21,39,TEAL[0]); rect(o,6,6,20,38,H('2c5c84')); [line(o,(7+i*3,34-i),(16+i*2,12-i*2),H('6fb4cc'),1) for i in range(2)]; line(o,(13,6),(9,20),INKB); line(o,(9,20),(17,30),INKB)
+    return outline(o)
+def coats(n=5):
+    o=cv(n*15+4,44); rect(o,0,2,n*15+4,6,WOOD[2]); rect(o,0,2,n*15+4,3,WOOD[4])
+    for i in range(n): x=3+i*15; c=[H('55507c'),H('7e7ab0'),H('a29ed0')]; rect(o,x+4,4,x+7,9,STONE[1]); [rect(o,x+5-k//5 if k<16 else x+1,8+k,x+6+k//5+1 if k<16 else x+11,9+k,c[1]) for k in range(30)]; rect(o,x+2,14,x+3,36,c[2]); rect(o,x+7,16,x+8,38,c[0]); [rect(o,x+1+k*3,38,x+3+k*3,39+(k*7+i)%4,c[0]) for k in range(3)]
+    return outline(o)
+def lamps():
+    """lanterns on a rack, all of them out but one"""
+    o=cv(62,46); rect(o,0,40,62,44,WOOD[1]); rect(o,0,0,3,46,WOOD[2]); rect(o,59,0,62,46,WOOD[2]); [rect(o,0,y,62,y+3,WOOD[3]) or rect(o,0,y,62,y+1,WOOD[4]) for y in(0,20)]
+    for j in(0,1):
+        for i in range(5): x,y=6+i*11,5+j*20; on=(i,j)==(3,1); rect(o,x+2,y-2,x+3,y+1,STONE[2]); rect(o,x,y,x+6,y+11,STONE[1]); rect(o,x+1,y+2,x+5,y+9,TEAL[2] if on else H('2c2f58')); on and rect(o,x+2,y+3,x+4,y+7,TEAL[3])
+    return outline(o)
+def cups(): o=RM.table(); rect(o,10,8,15,13,H('c4c0e0')); rect(o,10,8,15,9,H('eeecff')); rect(o,36,8,41,13,H('c4c0e0')); rect(o,36,8,41,9,H('eeecff')); return o
+def swords():
+    o=cv(56,40); rect(o,0,26,56,31,WOOD[3]); rect(o,0,26,56,27,WOOD[4]); rect(o,2,31,6,40,WOOD[1]); rect(o,50,31,54,40,WOOD[1])
+    for i in range(6): x=5+i*8; h=[22,18,24,12,20,16][i]; rect(o,x+1,26-h,x+4,28,STONE[3]); rect(o,x+1,26-h,x+2,28,STONE[4]); rect(o,x-1,28,x+6,30,STONE[1]); rect(o,x+1,30,x+4,36,WOOD[2])
+    return outline(o)
+def boat():
+    o=cv(74,30); Y,X=np.mgrid[0:30,0:74]; m=(((X-37)/36.)**2+((Y-6)/20.)**2<1)&(Y>=8); o[m]=(*WOOD[2],255); [o.__setitem__(m&((Y-8)%6==0),(*WOOD[1],255))]; o[m&(Y<10)]=(*WOOD[4],255); m2=m&(np.abs(X-52)<7)&(Y>12); o[m2]=(*INKB,255); [rect(o,x,8,x+2,24,WOOD[3]) for x in(48,55)]; rect(o,14,26,18,30,WOOD[1]); rect(o,56,26,60,30,WOOD[1]); return outline(o)
+def lute(): o=cv(20,34); line(o,(14,2),(8,20),WOOD[3],2); Y,X=np.mgrid[0:34,0:20]; m=((X-8)/7.)**2+((Y-24)/8.)**2<1; o[m]=(*WOOD[3],255); m=((X-7)/5.)**2+((Y-23)/5.5)**2<1; o[m]=(*WOOD[4],255); rect(o,6,22,9,25,INKB); return outline(o)
+def crate_beds(): b=RM.bed(CLOTH); return b
+def tally(t):
+    """the wall, full of lines"""
+    r=rnd(8); X0,Y0,WL=A.X0,A.Y0,A.WL
+    for j in range(4):
+        for i in range(22):
+            x,y=X0+10+i*9,Y0-WL+7+j*8
+            if abs(x-(X0+A.RW//2))<30 or r.rand()<.06: continue
+            [rect(t,x+k*2,y+r.randint(0,2),x+k*2+1,y+6,WALL[0]) for k in range(4)]; line(t,(x-1,y+5),(x+7,y+1),WALL[0],1)
+def sand(t):
+    Y,X=np.mgrid[0:180,0:320]; n=F.fbm(180,320,30,4); m=(X>=A.X0)&(X<A.X0+A.RW)&(Y>=A.Y0)&(Y<A.Y1)&((n+np.clip((X-A.X0-120)/130.,-.3,.5))>.78); t[m,:3]=SANDC[2]; e=m&~ndi.binary_erosion(m); t[e,:3]=SANDC[1]
+def bare(t): pass
+def soul(t):
+    """a ring of candles that burned down long ago"""
+    cx,cy=160,A.Y0+58
+    for k in range(9): a=k/9*2*math.pi; x,y=int(cx+math.cos(a)*34),int(cy+math.sin(a)*17); rect(t,x-1,y-4,x+2,y,H('c4c0e0')); rect(t,x-1,y-4,x+2,y-3,H('eeecff')); rect(t,x,y-6,x+1,y-4,TEAL[2] if k in(2,6) else H('2c2f58'))
+    Y,X=np.mgrid[0:180,0:320]; m=np.abs(np.hypot((X-cx)/34.,(Y-cy)/17.)-.74)<.035; t[m,:3]=H('5a5688')
+EXTRA=dict(mirror=(mirror(),(.9,8,1)),mirror_t=(mirror(True),(.9,8,1)),coats=(coats(),(.96,8,0)),lamps=(lamps(),(.96,12,0)),cups=(cups(),(.96,18,2)),swords=(swords(),(.96,12,1)),boat=(boat(),(.94,14,1)),lute=(lute(),(.7,6,1)))
+PAINT=dict(hol_count=tally,hol_hut=lambda t:None,hol_two=sand,hol_soul=soul)
+HOMES=dict(
+ hol_hut=(1,'The House in the Water',[],[FIRE_,('cups',104,70),*TAB[1:],('bed',20,54),('shelf_b',182,14),('crate',194,104),('barrel',12,104)],dict(cups=('Look at the table','Two cups. One of them has never been used. He washes it every evening anyway.',''),shelf_b=('A shelf with jars','Jars with water in them. "The day I came." "The day after." "The day I stopped writing the day."',''),crate=('Look in the crate','A healing potion, and a pair of boots in your size.','health'))),
+ hol_count=(3,'The House of Lines',[(150,50,30,18)],[FIRE_,('table',104,70),('stool',142,66),('bed',20,54),('drawers',188,26),('pot',196,104)],dict(table=('Look at the table','A piece of chalk, worn down to a crumb. Next to it a box of new chalk. Next to that, eleven more boxes.',''),bed=('Look at the bed','He sleeps on the side of the wall. So he can count in the dark, with his fingers.',''),drawers=('Look in the drawers','A mana potion, and a list of names. It is the same name, four hundred times.','mana'))),
+ hol_letters=(0,'The House of Letters',[(60,44,28,16)],[FIRE_,('bench',104,60),('bed_s',20,46),('shelf',182,14),('ashpile',150,98),('crate',194,104)],dict(bench=('Look at the desk','"Dear me. If you read this, it did not work. Do not be sad about it. You were very tired. Go up anyway. Yours, me."',''),shelf=('A shelf with letters','All of them begin the same way. None of them has an answer.',''),crate=('Look in the crate','A healing potion with a ribbon around it. "For the next one."','health'))),
+ hol_lamps=(1,'The House of the Lantern Keeper',[],[FIRE_,('lamps',26,20),('lamps',176,20),('table',104,70),('stool',66,66),('bed',20,68),('drawers',188,86)],dict(lamps=('Look at the lanterns','Every lantern has a small number on it. One of them is burning. The number on it is yours, although nobody ever gave you a number.',''),bed=('Look at the bed','It is made. There is dust on it. Somebody who looks after lanterns at night has no use for a bed.',''),drawers=('Look in the drawers','Wicks, oil, and a mana potion that he uses as oil when it gets late.','mana'))),
+ hol_two=(3,'The House with the Sand',[(150,60,34,20)],[('bed_s',20,46),('bed_s',188,46),('table',104,70),('stool',66,66),('stool',142,66),('barrel',12,104),('crate',194,104)],dict(bed_s=('Look at the beds','Two beds. For a while there were two of them here at the same time. In the end they could not agree on who was who.',''),table=('Look at the table','A game with black and white stones. Both sides played exactly the same moves. Nobody won.',''),crate=('Look in the crate','A healing potion. The label says "not mine". On the back, in the same handwriting: "not mine either".','health'))),
+ hol_mirror=(2,'The House without Mirrors',[(60,60,28,16)],[FIRE_,('mirror_t',24,24),('mirror_t',52,24),('mirror_t',160,24),('mirror',188,24),('table',104,70),('stool',66,66),('drawers',188,92)],dict(mirror_t=('Look at the mirror','Turned to the wall. So are the others.',''),mirror=('Look in the mirror','The only one that still hangs the right way. You move your hand. After a moment, it moves its hand too.',''),drawers=('Look in the drawers','A cloth to cover a mirror with. Under it: a mana potion.','mana'))),
+ hol_coats=(0,'The House of Coats',[(150,40,30,16)],[FIRE_,('coats',46,16),('coats',164,16),('table',104,70),('stool',142,66),('ashpile_b',40,96),('crate',194,104)],dict(coats=('Look at the coats','The same grey coat, ten times. The last one still has a hole in it, at the height of the heart. It is a very neat hole.',''),table=('Look at the table','Needle and thread. He mended all of them. He did not mend the last one.',''),crate=('Look in the crate','Buttons, and a healing potion.','health'))),
+ hol_inn=(1,'The Last Inn',[],[FIRE_,('table',62,74),('table',146,74),('stool',28,72),('stool',180,72),('barrel',12,30),('barrel',30,30),('shelf_b',182,14),('pot',12,104)],dict(table=('Look at the table','A sign: "Free for everybody who has come this far." Below it, smaller: "It was always the same guest."',''),barrel=('Look in the barrel','Water from the shore. It tastes of nothing at all. He called it his best year.',''),shelf_b=('A shelf with bottles','Behind the bottles stands a healing potion. "For the road."','health'))),
+ hol_swords=(2,'The House of Broken Swords',[(60,30,26,14)],[FIRE_,('swords',30,34),('swords',178,34),('bench',104,66),('crate',20,104),('ashpile',160,98)],dict(swords=('Look at the swords','Sword after sword, all broken at the same spot. Whoever stands at the end of this road always hits the same way.',''),bench=('Look at the desk','A drawing of a man in a black cloak, with arrows and notes. "He does what I do. So what do I never do?"',''),crate=('Look in the crate','A healing potion, wrapped in a bandage. He knew what he was doing.','health'))),
+ hol_boat=(3,'The House of the Boat',[(104,30,50,22)],[FIRE_,('boat',104,76),('stool',40,60),('drawers',188,92),('beam',40,100)],dict(boat=('Look at the boat','He built a boat inside his house. It is wider than the door. You can see the moment he noticed: the hammer still lies where he dropped it.',''),drawers=('Look in the drawers','Nails, a drawing of the sea, and a mana potion.','mana'))),
+ hol_soul=(0,'The House of the Ring',[(104,60,40,20)],[('bchair',30,40),('bchair',178,40),('shelf',26,14),('drawers',188,98)],dict(bchair=('Look at the chair','Somebody sat here and watched the candles. For a long time. The chair remembers his shape better than you do.',''),shelf=('A shelf with books','Only one book. "How the old Death worked, and why nobody should try to repair him." The last page is torn out.',''),drawers=('Look in the drawers','Candles, burnt on both sides. And a mana potion.','mana'))),
+ hol_music=(2,'The House of One Song',[],[FIRE_,('lute',64,60),('stool',84,66),('bed',20,54),('table',146,70),('crate',194,104)],dict(lute=('Look at the lute','It has one string left. He wrote a song for one string. You know the tune. You cannot say from where.',''),table=('Look at the table','Sheets of music. All of them stop at the same note. In the corner: "How does it end???"',''),crate=('Look in the crate','Broken strings, and a healing potion.','health'))),
+ hol_garden=(2,'The House of Pots',[(100,40,40,20)],[('pot',24,40),('pot',48,34),('pot',160,34),('pot',184,40),('pot',24,70),('pot',184,70),('pot',24,100),('pot',184,100),('table',104,74),('crate',104,40)],dict(table=('Look at the table','"Day one: water them. Day two: water them. Day nine hundred: they do not die either. I am sorry, little ones."',''),crate=('Look in the crate','Seeds, soil, and a healing potion with a flower on the cork.','health'))),
+ hol_boots=(3,'The House of the Long Walk',[],[FIRE_,('boots',44,44),('boots',164,44),('boots',44,66),('boots',164,66),('bed',20,84),('drawers',188,92)],dict(boots=('Look at the boots','The same boots, over and over. The soles are gone. He walked up and came back, up and back, and called it practice.',''),bed=('Look at the bed','Too short for him. He never bothered to make it longer. He was always about to leave.',''),drawers=('Look in the drawers','Socks. Sixty. And a mana potion rolled up in one of them.','mana'))),
+ hol_window=(1,'The House with One Chair',[(150,56,30,18)],[FIRE_,('bchair',150,34),('drawers',20,34),('ashpile',60,96)],dict(bchair=('Look at the chair','It faces the window. From here you can see the whole road. He saw all of them go up. He never waved.',''),drawers=('Look in the drawers','A letter that begins with "I should have said something". And a mana potion.','mana'))),
+ hol_four=(0,'The House of Four Beds',[(60,60,30,18)],[('bed_s',20,46),('bed_s',188,46),('bed_s',20,96),('bed_s',188,96),('table',104,70),('stool',66,66)],dict(bed_s=('Look at the beds','Four of them lived here together. They agreed on everything. After a week nobody could stand it any more.',''),table=('Look at the table','A card, signed four times with the same name. "Happy birthday to us."',''))),
+ hol_soup=(3,'The House of Soup',[],[FIRE_,('kettle',150,30),('kettle',40,30),('table',104,70),('stool',66,66),('stool',142,66),('barrel',12,104),('crate',194,104)],dict(kettle=('Look at the kettle','It is empty and it is clean. He cooked for whoever came by. The spoon is worn down on one side.',''),table=('Look at the table','"If you are hungry, sit. If you are not hungry, sit anyway."',''),crate=('Look in the crate','Dried mushrooms and a healing potion. He put both in the soup.','health'))),
+ hol_pages=(2,'The House of Pages',[(150,40,30,16)],[FIRE_,('shelf',26,14),('shelf_b',182,14),('bench',104,62),('yarn',44,98),('crate',194,104)],dict(bench=('Look at the desk','He wrote down everything he could remember from before. It fits on one page. The page is about a dog.',''),shelf=('A shelf with books','Empty books. He bought them for later.',''),crate=('Look in the crate','Ink, dried up, and a healing potion.','health'))),
+ hol_masks=(0,'The House of the Other Face',[],[FIRE_,('mirror',24,24),('mirror_t',188,24),('table',104,70),('stool',142,66),('drawers',20,92)],dict(mirror=('Look in the mirror','Somebody painted another face on the glass. Older, with a beard, laughing. You stand so that it fits.',''),table=('Look at the table','Paint, a brush, and a list: "Names I could have had." The third one is quite nice.',''),drawers=('Look in the drawers','A false nose and a mana potion.','mana'))),
+ hol_empty=(1,'The Empty House',[(150,60,30,18)],[('ashpile',60,40),('crate',194,104)],dict(crate=('Look in the crate','A healing potion and a note. "I came with nothing. I leave the rest to you."','health'))))
+TITLES={k:v[1] for k,v in HOMES.items()}; HUT='hol_hut'
+PLACE1={'ruin_0':'hol_count','ruin_5':'hol_letters','ruin_2':'hol_mirror','ruin_4':'hol_two','ruin_6':'hol_lamps','ruin_3':'hol_coats'}
+PLACE2={0:'hol_inn',1:'hol_boots',2:'hol_soup',3:'hol_swords',4:'hol_music',5:'hol_window',6:'hol_four',7:'hol_boat',8:'hol_soul',9:'hol_garden',10:'hol_pages',11:'hol_masks',14:'hol_empty'}
+def build():
+    A.AH='assets/environment/hollow_home'; A.PH='scenes/props/hollow_home'; A.HOMES=HOMES; A.build(EXTRA,False,PAINT)

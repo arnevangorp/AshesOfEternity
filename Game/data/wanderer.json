@@ -1,0 +1,102 @@
+{
+ "_readme": "The secret quest of the old wanderer (scripts/world/wanderer_quest.gd). Nothing on the screen tells about it. progress.wanderer: 0 nothing, 1 Mother Cinder told you, 2 the key flew into the lava, 3 you met him, 4 you have the golden water, 5 he is healed, 6 you have his sword. progress.ash_helm: you found the helmet.",
+ "glow": "The long key on your belt begins to glow.",
+ "cinder": [
+  "Oh! For a moment I thought ... no. No, he'd be older by now. Everybody is.",
+  "You look just like him, dear. Same coat, same hair. A wanderer. He came through here a hundred years ago. Couldn't tell me his own name, but lovely manners.",
+  "He went down to the bridge, the one right under the lavafall, looked at it for a while, and got in. Like it was a bath! In that ugly warm armor the Ashbound wear. The whole suit.",
+  "He never came out again. I kept a plate for him for a week. ... Your key is glowing, dear. Did you know your key is glowing?"
+ ],
+ "cinder_hint": [
+  "That first bridge, dear, right under the lavafall. He stood there for a long time. I think he was counting. Or he was scared. With men it looks the same."
+ ],
+ "cinder_after": [
+  "It flew away? Well. Keys want to go home too, I suppose.",
+  "You could go after it. But not in those clothes, dear! He had the whole suit on, from the boots to the helmet. The Ashbound up at the factory wear it, only they've lost their helmets, all of them.",
+  "He didn't like the helmet much. He said it itched. The lizards say there's one hanging in a dead tree around here. Who hangs a helmet in a tree?"
+ ],
+ "cinder_healed": [
+  "He's alive? A hundred years behind my lavafall, and he never once called? I would have brought soup!",
+  "He walked by here this morning. He said sorry about the plate. I'd kept it, you know. I didn't tell him that."
+ ],
+ "look_down": "Behind the falling lava something golden is shining. It's your key. You feel the heat on your face from up here. Not in these clothes.",
+ "look_half": "The armor doesn't mind the heat. Your hair does. Something for your head would be good.",
+ "gone": "The key is gone. It flew to where the lava falls.",
+ "arrive": "Quiet. Somebody lived here.",
+ "no_suit": "Not without the armor, helmet and all.",
+ "stay_dressed": "Not while you stand in lava.",
+ "gate_open": "The gate is open.",
+ "come": "Mind the step! ... Is somebody there?",
+ "meet": [
+  "Mind the step. ... Oh. You have my face. No, wait. I have yours? Who was first?",
+  "I'd get up, but there's a hole in me. Small cuts close, you'll have noticed. The ones that should have ended you don't. They just stay open and wait. This one's been waiting for a hundred years.",
+  "I went in there to fight him. Sylval. I blinked. That was the whole fight, I blinked. The gate fell shut behind me, and the key was in my other coat. At home. In the wardrobe.",
+  "And I can't go back through the lava. I hung the helmet in a tree, because it itched. I've had some time to think about that.",
+  "I scratched the days in the wall. After thirty thousand I noticed I had skipped a Tuesday. So I don't really know what day it is. Do you?",
+  "He keeps a bowl of the golden water in there, the last of it. One splash would close this. Be quick in there. No, quicker than that."
+ ],
+ "waiting": [
+  "Stay behind the pillars. Lava can't go around a corner. I worked that out afterwards.",
+  "He gets tired! He'll never tell you, but watch his knees. When he leans on that sword, that's your moment.",
+  "If you see a line on the floor, don't stand on it. I stood on it. I thought it was decoration."
+ ],
+ "won": [
+  "It's quiet in there. It's never quiet in there. Did you ... already? I had my eyes shut for the exciting part. The bowl! Is there still something in the bowl?"
+ ],
+ "bowl": "Take the last golden water",
+ "bowl_empty": "Look into the bowl",
+ "bowl_text": "Empty. A golden ring on the stone shows how full it once was.",
+ "water": "A splash of golden water. The wanderer needs it.",
+ "heal": [
+  "Is that ... you got it? And you're still standing up? Hold on. Let me. I've only got the one hand free."
+ ],
+ "healed": [
+  "It closed. A hundred years, and it closes like a shirt.",
+  "I practised a speech for this. For about forty years. It was very good, there was a bit about the sea in it. It's gone. Thank you. That was the end of it, anyway.",
+  "Did you see the door behind his bowl? There's a back door. There was a back door the whole time.",
+  "I'm going home, if it's still there. Come and find me in the village. I've got something that belongs to you, I think. More than to me."
+ ],
+ "bye": [
+  "You go first. I want to look at this wall a bit longer. I was going to say I'll miss it, but no."
+ ],
+ "done": "Your mission here is done. He is going home, to the first village.",
+ "home": [
+  "There you are! I walked around my own house three times, and then I saw somebody had slept in my bed. No, no, keep it! Keep the house. I've got used to sleeping against a wall.",
+  "Only tell me one thing. The moths. Are they gone? Please say the moths are gone.",
+  "Here. I found this before I went to the volcano. In a place full of lilies there was a chest, just standing there. It never liked me much. It hums when you come closer. Listen!",
+  "It's called the Sword of Death. I know, I know. But it only calls one little ghost at a time, and that one has very good manners."
+ ],
+ "lore": [
+  "I woke up beside the road one morning, just over there. No name, no bag, good boots. They say the same thing happened to you. Look at your boots. Now look at mine.",
+  "I looked after these people for years, and I never asked myself why. It was like a word on the tip of your tongue. I think it's on the tip of yours now.",
+  "In the place with the lilies stood a knight of stone. He opened one eye, looked at me for a long time, and said: no. Not yet. Then he went back to sleep. I was a bit insulted.",
+  "\"Every thousand years,\" he said. And he counted on his fingers. And then he looked at me and counted again.",
+  "Do you dream of a road, too? A long one, and there's somebody small next to you, and they're not afraid at all? ... Never mind. It's a nice dream. I hope you get to have it.",
+  "I'm not sad that it wasn't me. Somebody has to keep the soup warm for the one who comes home.",
+  "Sylval wasn't bad. The King put him there with a bowl and said: watch this for a moment. That's the worst thing you can say to somebody who can't stand still."
+ ],
+ "gossip": {
+  "Nonna": "He's back! He came past my chair last night, and straight to the well for his cup of water. A hundred years late, and he said good evening like it was nothing.",
+  "Wenna": "He was with my bees this morning! He told them where he'd been. I listened. It takes him a while, he tells it all in the wrong order.",
+  "Maribel": "He rang the bell again. Just once, very softly. I was in the middle of a prayer about him, and I thought, well, that was quick.",
+  "Osmund": "Two of you now! I thought it was my eyes. Same face, and one of you has a beard. Don't tell me who's who, I like guessing.",
+  "Chief": "The wanderer's back, and I had no speech ready. Again. I shook his hand for a very long time instead."
+ },
+ "chest_label": "Look into the chest",
+ "chest_text": "Open. Empty. The dust in it has the shape of a sword. Somebody was here before you.",
+ "truth": [
+  "You've got a look on your face. I know that face, I've had it for a hundred years. Sit down. Tell me.",
+  "An angel. With a cloth over his eyes. And he put me down beside the road. ... Huh.",
+  "So I was the first one. You know, I always thought I had forgotten something. My name. My mother. A house with a green door. I looked for that door for years.",
+  "There was no door. There was only a road, and somebody who was very sorry.",
+  "No, I'm all right. Give me a moment. ... It's strange, it's lighter. You can't lose something you never had.",
+  "And it's Death's face! Nonna always says I have a kind face. So Death had a kind face. That's good. I'd want that, at the end.",
+  "He never dared to tell me? Then tell him something from me, when you get there. Tell him they were very good boots."
+ ],
+ "lore_after": [
+  "Do you think he's lonely, your angel? Take him some soup. I'm serious. Hit him first, if you have to, and then the soup.",
+  "I told Pip I'm a hundred years old and nobody's child. He said: then you can be ours. I had to look at the well for a while.",
+  "So we're brothers. Or the same man twice. Osmund says it's cheaper if we're the same man.",
+  "I painted my door this morning. Green."
+ ]
+}

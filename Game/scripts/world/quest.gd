@@ -1,7 +1,8 @@
 class_name Quest
 extends Node
 ## The task of a level: somebody asks, you do it, you go back, the gate opens. Words and kind: data/quests.json.
-## Kind levers: let every chain go. Kind take: you fetch one thing, and with it in your hand the gate opens. Nobody has to be visited again.
+## Kind fires: catch every runaway fire. Kind levers: let every chain go. Kind take: you fetch one thing, and with it in your hand the gate opens. Nobody has to be visited again.
+## Kind stones: free everybody behind the rocks. Kind lanterns: light every lantern, once the undead around it lie down.
 
 enum Step { MEET, BUSY, BACK, DONE }
 
@@ -23,13 +24,15 @@ var _side: KeyPost           # the key of cells that are not part of the task, o
 func begin(level: Level, saved_step := 0) -> void:
 	_level = level
 	data = Game.quests[quest_id]
-	person = get_node(giver)
+	person = get_node_or_null(giver) if giver else null      # nobody has to ask you: then you start with the work at once
+	if person == null and saved_step == Step.MEET:
+		saved_step = Step.BUSY
 	if data.kind == "take":
 		_things = [_level.get_node("World/" + data.item)]
 		if _things[0].find_id in _level.found_things:
 			_things[0].empty()
 	else:
-		_things = get_tree().get_nodes_in_group({"ogres": "enemies", "prisoners": "prisoners", "levers": "levers"}[data.kind])
+		_things = get_tree().get_nodes_in_group({"ogres": "enemies", "prisoners": "prisoners", "levers": "levers", "fires": "fires", "stones": "stones", "lanterns": "lanterns"}[data.kind])
 	if data.has("key_holder"):
 		_keeper = _level.get_node("World/" + data.key_holder)
 		_keeper.went_down.connect(func(_who: Enemy) -> void: _found_key())
@@ -51,7 +54,7 @@ func begin(level: Level, saved_step := 0) -> void:
 		for p: Prisoner in get_tree().get_nodes_in_group("prisoners"):
 			p.freed.connect(func(_who: Node) -> void: _level.save_state())
 	for t: Node in _things:
-		t.connect({"ogres": "went_down", "prisoners": "freed", "levers": "freed", "take": "taken"}[data.kind], func(_who: Node) -> void: _progress())
+		t.connect({"ogres": "went_down", "prisoners": "freed", "levers": "freed", "fires": "freed", "stones": "freed", "lanterns": "freed", "take": "taken"}[data.kind], func(_who: Node) -> void: _progress())
 	step = saved_step as Step
 	_level.pause_menu.set_note(note())
 	match step:

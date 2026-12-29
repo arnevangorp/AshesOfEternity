@@ -103,3 +103,6 @@ def blow(f,d,v): T=t(d); e=np.minimum(1,T/.02)*np.minimum(1,(d-T)/.09); return s
 save('alert',np.concatenate([blow(196,.13,.8),blow(294,.34,1)]),.5)
 # level 4: the King burns. Faster and lower than the other fights, with a melody that keeps falling back to where it began
 battle('music_king',146,[(26,38,41),(26,38,41),(34,41,46),(33,40,45),(26,38,41),(31,38,43),(34,41,46),(33,40,45),(31,38,43),(26,38,41),(27,34,39),(33,40,45),(26,38,41),(34,41,46),(31,38,43),(33,37,40)],[(0,62,3),(3,65,1),(4,69,3),(7,67,1),(8,65,2),(10,62,2),(12,61,3),(16,62,3),(19,65,1),(20,70,3),(23,69,1),(24,65,2),(26,67,2),(28,64,4),(32,70,2),(34,69,2),(36,65,3),(39,62,1),(40,63,2),(42,67,2),(44,64,4),(48,74,3),(51,72,1),(52,70,2),(54,69,2),(56,67,2),(58,65,2),(60,61,4)],.62)
+# a blow you hold back: strength gathers, and a short clear sign that it is full
+T=t(1.1); save('gather',(np.sin(2*np.pi*(70*T+34*T*T))*.7+np.sin(2*np.pi*(140*T+72*T*T))*.28+np.sin(2*np.pi*(211*T+104*T*T))*.12*(1+np.sin(2*np.pi*11*T)))*np.minimum(1,T/.35)*np.minimum(1,(1.1-T)/.25),.3)
+save('ready',bell(1318,.6,7)*.8+np.pad(bell(1976,.5,8)*.6,(int(SR*.6)-int(SR*.5),0)),.4)

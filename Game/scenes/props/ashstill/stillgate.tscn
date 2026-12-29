@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=4]
+
+[ext_resource type="Script" path="res://scripts/world/village_gate.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/ashstill/stillgate.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s1"]
+size = Vector2(60, 24)
+
+[sub_resource type="RectangleShape2D" id="s2"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="s3"]
+size = Vector2(118, 24)
+
+[node name="StillGate" type="StaticBody2D"]
+script = ExtResource("1")
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+hframes = 2
+scale = Vector2(2, 2)
+position = Vector2(0, -119)
+
+[node name="PostWest" type="CollisionShape2D" parent="."]
+position = Vector2(-88, -12)
+shape = SubResource("s1")
+
+[node name="PostEast" type="CollisionShape2D" parent="."]
+position = Vector2(88, -12)
+shape = SubResource("s1")
+
+[node name="Back" type="CollisionShape2D" parent="."]
+position = Vector2(0, -78)
+shape = SubResource("s2")
+
+[node name="Door" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("s3")

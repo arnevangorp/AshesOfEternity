@@ -304,140 +304,141 @@
      "label": "1",
      "level": 1,
      "place": 1,
-     "name": "",
+     "name": "The Burnt Village",
      "kind": "level",
      "pos": [
       458,
       130
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/ashen_1.tscn",
+     "weapon": "chain_sickle"
     },
     {
      "id": "ashen_2",
      "label": "2",
      "level": 1,
      "place": 2,
-     "name": "",
+     "name": "The Factory",
      "kind": "level",
      "pos": [
       482,
       124
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/ashen_2.tscn",
+     "weapon": "steel_gauntlets"
     },
     {
      "id": "ashen_3",
      "label": "3",
-     "level": 1,
-     "place": 3,
-     "name": "",
+     "level": 2,
+     "place": 1,
+     "name": "The Ruins of the Sun",
      "kind": "level",
      "pos": [
       448,
       92
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/ashen_3.tscn",
+     "weapon": "knight_sword"
     },
     {
      "id": "ashen_4",
      "label": "4",
      "level": 2,
-     "place": 1,
-     "name": "",
+     "place": 2,
+     "name": "Inside the Volcano",
      "kind": "level",
      "pos": [
       526,
       100
      ],
-     "scene": "",
+     "scene": "res://scenes/world/ashen_4.tscn",
      "weapon": ""
     },
     {
      "id": "ashen_5",
      "label": "5",
      "level": 2,
-     "place": 2,
-     "name": "",
+     "place": 3,
+     "name": "The Way Out",
      "kind": "level",
      "pos": [
       540,
       136
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/ashen_5.tscn",
+     "weapon": "quarterstaff"
     },
     {
      "id": "ashen_6",
      "label": "6",
-     "level": 2,
-     "place": 3,
-     "name": "",
+     "level": 3,
+     "place": 1,
+     "name": "Peace",
      "kind": "level",
      "pos": [
       578,
       128
      ],
-     "scene": "",
+     "scene": "res://scenes/world/ashen_6.tscn",
      "weapon": ""
     },
     {
      "id": "ashen_7",
      "label": "7",
      "level": 3,
-     "place": 1,
-     "name": "",
+     "place": 2,
+     "name": "The Still Water",
      "kind": "level",
      "pos": [
       608,
       112
      ],
-     "scene": "",
+     "scene": "res://scenes/world/ashen_7.tscn",
      "weapon": ""
     },
     {
      "id": "ashen_8",
      "label": "8",
-     "level": 3,
-     "place": 2,
-     "name": "",
+     "level": 4,
+     "place": 1,
+     "name": "The Long Stairs",
      "kind": "level",
      "pos": [
       598,
       82
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/ashen_8.tscn",
+     "weapon": "ember_spear"
     },
     {
      "id": "ashen_boss",
      "label": "",
-     "level": 3,
-     "place": 3,
-     "name": "Magma Knight",
+     "level": 4,
+     "place": 2,
+     "name": "The King of the Volcano",
      "kind": "boss",
      "pos": [
       584,
       62
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/ashen_boss.tscn",
+     "weapon": "forge_hammer"
     },
     {
      "id": "ashen_secret",
      "label": "",
      "level": 0,
      "place": 0,
-     "name": "",
+     "name": "The Wanderer's Cave",
      "kind": "secret",
+     "near": "ashen_1",
      "pos": [
-      618,
-      82
+      447,
+      140
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/ashen_secret.tscn",
+     "weapon": "molten_greatsword"
     }
    ]
   },
@@ -524,13 +525,13 @@
      "label": "1",
      "level": 1,
      "place": 1,
-     "name": "",
+     "name": "The Shore",
      "kind": "level",
      "pos": [
       252,
       212
      ],
-     "scene": "",
+     "scene": "res://scenes/world/hollow_1.tscn",
      "weapon": ""
     },
     {
@@ -538,20 +539,20 @@
      "label": "2",
      "level": 1,
      "place": 2,
-     "name": "",
+     "name": "The Long Road",
      "kind": "level",
      "pos": [
       274,
       223
      ],
-     "scene": "",
+     "scene": "res://scenes/world/hollow_2.tscn",
      "weapon": ""
     },
     {
      "id": "hollow_3",
      "label": "3",
-     "level": 1,
-     "place": 3,
+     "level": 2,
+     "place": 1,
      "name": "",
      "kind": "level",
      "pos": [
@@ -565,7 +566,7 @@
      "id": "hollow_4",
      "label": "4",
      "level": 2,
-     "place": 1,
+     "place": 2,
      "name": "",
      "kind": "level",
      "pos": [
@@ -578,8 +579,8 @@
     {
      "id": "hollow_5",
      "label": "5",
-     "level": 2,
-     "place": 2,
+     "level": 3,
+     "place": 1,
      "name": "",
      "kind": "level",
      "pos": [
@@ -592,8 +593,8 @@
     {
      "id": "hollow_6",
      "label": "6",
-     "level": 2,
-     "place": 3,
+     "level": 3,
+     "place": 2,
      "name": "",
      "kind": "level",
      "pos": [
@@ -606,7 +607,7 @@
     {
      "id": "hollow_7",
      "label": "7",
-     "level": 3,
+     "level": 4,
      "place": 1,
      "name": "",
      "kind": "level",
@@ -620,7 +621,7 @@
     {
      "id": "hollow_8",
      "label": "8",
-     "level": 3,
+     "level": 4,
      "place": 2,
      "name": "",
      "kind": "level",
@@ -634,8 +635,8 @@
     {
      "id": "hollow_boss",
      "label": "",
-     "level": 3,
-     "place": 3,
+     "level": 5,
+     "place": 1,
      "name": "Azrael",
      "kind": "boss",
      "pos": [
@@ -650,14 +651,15 @@
      "label": "",
      "level": 0,
      "place": 0,
-     "name": "",
+     "name": "The First Star",
      "kind": "secret",
      "pos": [
       262,
       174
      ],
-     "scene": "",
-     "weapon": ""
+     "scene": "res://scenes/world/hollow_star.tscn",
+     "weapon": "star_eater",
+     "near": "hollow_2"
     }
    ]
   },

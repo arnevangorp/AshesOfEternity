@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=4]
+
+[ext_resource type="Texture2D" path="res://assets/environment/hollow_home/ashpile.png" id="1"]
+
+[node name="Ashpile" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+position = Vector2(0, -13)
+scale = Vector2(2, 2)

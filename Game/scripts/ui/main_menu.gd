@@ -36,6 +36,14 @@ func _ready() -> void:
 		_buttons["quit"].hide()
 	UiKit.style(hint, UiKit.BODY, 16, Color("d8cde6"))
 	hint.add_theme_constant_override("outline_size", 4)
+	if Game.is_beta():      # so everybody who finds a mistake can say in which version
+		var mark := Label.new()
+		mark.text = "Beta %s" % ".".join(String(ProjectSettings.get_setting("application/config/version")).split(".").slice(0, 2))
+		UiKit.style(mark, UiKit.BODY, 16, Color("a99bbf"))
+		mark.add_theme_constant_override("outline_size", 4)
+		mark.position = Vector2(8, 340)
+		add_child(mark)
+		move_child(mark, fade.get_index())
 	settings_panel.closed.connect(func() -> void:
 		items.show()
 		$Title.show()
@@ -64,7 +72,11 @@ func _open_map(from: String, note := "") -> void:
 
 ## What Continue will do, in words.
 func _continue_hint() -> String:
+	if Game.quest_place() != "":
+		return "Go back to where you stopped"
 	var next := Game.next_level()
+	if Game.is_beta() and next.scene == "":
+		return Game.beta.done
 	if next.is_empty():
 		return "You finished the story. Choose a level on the map"
 	return "Go on with %s" % Game.level_title(next) if next.scene != "" else ((Errands.words.end_note if Errands.step() == Errands.Step.CHIEF else Errands.words.map_hint) if Errands.is_on() and not Errands.row().is_empty() and Errands.step() < Errands.Step.DONE else "You finished this island. Choose any place on the map")
@@ -96,10 +108,10 @@ func _on_pressed(id: String) -> void:
 		"test_room":
 			_leave(func() -> void: Game.change_scene(Game.TEST_ROOM_SCENE))
 		"continue":
-			if Game.can_play(Game.next_level()):
+			if Game.quest_place() != "" or Game.can_play(Game.next_level()):
 				_leave(Game.continue_game)
 			else:
-				_open_map("continue", "The other islands come later. Every place here is open to you")
+				_open_map("continue", Game.beta.map if Game.is_beta() else "The other islands come later. Every place here is open to you")
 		"map":
 			_open_map("map")
 		"settings":

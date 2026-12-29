@@ -8,6 +8,7 @@ extends Control
 ## burst = [sound or "", ...] at a time, see `events`; title / sub / title_at / low = under the picture; kill (the blow of the opening); join = how it comes in.
 ## Places are in picture pixels (1 = 2 pixels of the game). Layers in front move faster than those far away.
 ## Options of a layer
+##   cols, rows            the frames lie in more than one row
 ##   frames, fps, once     moving picture; once = stops at the last frame; start = second at which it begins to move
 ##   go, by                the way from `from` to `to` starts at second `go` and is there at part `by` of the shot (or second `at`)
 ##   ease                  "in" falls, "out" lands softly, "line" steady, otherwise both ends are soft (only with by/at)
@@ -16,6 +17,7 @@ extends Control
 ##   beat                  [per second, how bright]: glows like a heart
 ##   add                   light: is added to what lies below
 ##   fly                   Vector2 speed: thrown away at second `go`, falls down
+##   size                  1 = painted in the fine pixels of the bosses (normal is 2)
 ##   dies                  turns to ash (opening)
 ##   on                    index of a layer it is tied to: moves with it
 ## events: [second, what, value]; what = "sound" name, "shake" strength, "flash" colour, "specks" amount
@@ -130,8 +132,9 @@ func _build(row: Dictionary) -> TextureRect:
 		var s := Sprite2D.new()
 		s.texture = load(dir + l[0] + ".png")
 		s.centered = false
-		s.scale = Vector2(2, 2)
-		s.hframes = o.get("frames", 1)
+		s.scale = Vector2.ONE * float(o.get("size", 2))
+		s.hframes = o.get("cols", o.get("frames", 1))
+		s.vframes = o.get("rows", 1)
 		if o.get("dies", false):
 			s.material = _burn_material(Color("ffb070"), 0.0)
 		elif o.get("add", false):
@@ -238,7 +241,8 @@ func _move(pic: TextureRect, delta: float) -> void:
 		at.x += sin(t * 1.1) * o.get("sway", 0.0) * 2.0
 		var since: float = t - float(o.get("show", 0.0))
 		var rolls: float = maxf(0.0, t - float(o.get("start", o.get("show", 0.0)))) * float(o.get("fps", 0.0))
-		s.frame = mini(int(rolls), s.hframes - 1) if o.get("once", false) else int(rolls) % s.hframes
+		var n: int = o.get("frames", 1)
+		s.frame = mini(int(rolls), n - 1) if o.get("once", false) else int(rolls) % n
 		if o.has("step") and k < float(o.get("by", 1.0)):      # somebody walks: a little up and down
 			at.y -= absf(sin(rolls * PI / 4.0)) * 3.0 * float(o.step)
 		if o.has("tread"):                                      # a whole row of tired people

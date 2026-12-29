@@ -1,7 +1,7 @@
 """concept art -> animated sprite sheets + meta. Usage: build_figs.py OUT [names...]"""
 from paths import *
 import sys,json,math,pickle
-from px import *; from rigs import R
+from px import *; from rigs import R,SIDE
 S=8
 D=pickle.load(open(CUT+'/D.pkl','rb'))
 _pads=None   # set by build_ogres.py
@@ -106,18 +106,32 @@ def dimmed(o,k,glow):
     L[g,0]*=1-gk; L[g,1:]*=1-.2*k
     rgb=(np.clip(cv2.cvtColor(L.astype(np.float32),cv2.COLOR_LAB2RGB),0,1)*255).round().astype(np.uint8); o=o.copy(); o[a,:3]=rgb[a]; return o
 # ------------------------------------------------------------- pose -> layers
-def pose(f,bx=0,by=0,hx=0,hy=0,ha=0,aL=0,aR=0,aN=0,a2=0,adL=0,adR=0,lL=0,lR=0,wave=None,sq=1.0,lean=0,near=None,far=None,halo=(0,0,0),hide=(),dim=0,armS=1.0):
+def stepleg(f,kk,hip,by,dx,dy,hx=0):
+    """front view: the leg goes from the hip (which sank by `by`) to a foot that stands dx,dy further"""
+    n=f.h-hip; sy=(n+dy-by)/n; sh=(dx-hx)/n; top=(hip+f.oy)*S
+    return np.array([[1,sh,hx*S-sh*top],[0,sy,top+by*S-sy*top]],np.float64)
+def plant(f,drop,near,far,lift=(0,0)):
+    """side view: hip `drop` lower, feet at these places before (+) or behind (-) him. Returns thigh and shin angles: the knee always bends forward."""
+    r=f.r; a=r['knee']-r['hip']; b=f.h-r['knee']; out=[]
+    for x,up in((near,lift[0]),(far,lift[1])):
+        y=a+b-drop-up; q=min(a+b-.02,math.hypot(x,y)); at=math.degrees(math.atan2(x,y))
+        k=math.degrees(math.acos(max(-1,min(1,(a*a+q*q-b*b)/(2*a*q))))); kn=180-math.degrees(math.acos(max(-1,min(1,(a*a+b*b-q*q)/(2*a*b)))))
+        out.append((at+k,-kn,0))
+    return dict(near=out[0],far=out[1],by=drop)
+def pose(f,bx=0,by=0,hx=0,hy=0,ha=0,aL=0,aR=0,aN=0,a2=0,adL=0,adR=0,lL=0,lR=0,wave=None,sq=1.0,lean=0,near=None,far=None,halo=(0,0,0),hide=(),dim=0,armS=1.0,hipx=0,legx=(0,0),feet=(0,0),fold=1.0):
     """one frame. sq<1 folds everything below the hip (kneel). returns rgba, anchors"""
     r=f.r; p=f.parts; k=r['kind']; anc={}
     hip=r.get('hip',r.get('bottom',f.h)); drop=(f.h-hip)*(1-sq); by=by+round(drop)
     root=(f.w/2,hip)
-    B=f.M(root,lean,bx,by)
+    B=f.M(root,lean,bx+hipx,by,1,fold)
     def child(A): # A applied first, then body transform
         a=np.vstack([A,[0,0,1]]); b=np.vstack([B,[0,0,1]]); return (b@a)[:2]
     lay=[]
     def leg(kk,dy,dx=0):
         if kk in p: lay.append((p[kk],f.idx,f.M((0,f.h),0,dx,dy,1,sq)))
-    if k=='front': leg('legL',-lL); leg('legR',-lR)
+    if k=='front':
+        for kk,dy,dx,ln in(('legL',-lL,legx[0],feet[0]),('legR',-lR,legx[1],feet[1])):      # a foot towards you is lower and the leg longer, from hip to foot
+            if kk in p: lay.append((p[kk],f.idx,stepleg(f,kk,hip,by,dx,ln+dy,hipx*.8)) if legx!=(0,0) or feet!=(0,0) else (p[kk],f.idx,f.M((0,f.h),0,0,dy,1,sq)))
     if k=='side':
         piv=r['pLeg']; kn=r['knee']; d=r['dir']; lm=p['leg']; yy=np.zeros_like(lm); yy[:int((kn+1+f.oy)*S)]=True; y2=np.zeros_like(lm); y2[int((kn-.5+f.oy)*S):]=True
         dk=f.dark[f.idx]
@@ -125,7 +139,7 @@ def pose(f,bx=0,by=0,hx=0,hy=0,ha=0,aL=0,aR=0,aN=0,a2=0,adL=0,adR=0,lL=0,lR=0,wa
             if which is None:
                 if ix is f.idx: lay.append((lm,ix,f.M((0,f.h),0,0,0,1,sq)))
                 continue
-            th,sh,ly=which; A=f.M(piv,th*d,0,by+ly); a3=np.vstack([A,[0,0,1]]); K=f.M((piv[0],kn),sh*d); 
+            th,sh,ly=which; A=f.M(piv,th*d,hipx,by+ly); a3=np.vstack([A,[0,0,1]]); K=f.M((piv[0],kn),sh*d); 
             lay.append((lm&y2,ix,(a3@np.vstack([K,[0,0,1]]))[:2])); lay.append((lm&yy,ix,A))
     if 'halo' in p and 'halo' not in hide: lay.append((p['halo'],f.idx,child(f.M((f.w/2,12),halo[2],halo[0],halo[1]))))
     if r.get('wings'):
@@ -187,17 +201,26 @@ def anims(f):
             if side:
                 A['attack']=[pose(f,aN=a*d,lean=l*d,bx=x*d,near=(t,s,0),far=(-t,-s*.3,0)) for a,l,x,t,s in[(150,6,-1,-8,-6),(100,-4,1,16,-6),(48,-8,2,22,-8),(25,-3,1,12,-4)]]
                 A['cast']=[pose(f,aN=a*d,lean=l*d,bx=x*d) for a,l,x in[(-25,4,-1),(84,-4,1),(80,-2,0)]]
+                # real blows: weight on the back foot, a step, the whole body over the front knee, hold, back. (hip down, near foot, far foot, hips, back bent, head, lifted feet)
+                bl=lambda rows:[pose(f,aN=40*d,lean=-l*d,hipx=x*d,ha=h*d,**plant(f,dn,n_-x,f_-x,up)) for dn,n_,f_,x,l,h,up in rows]
+                A['heavy']=bl(SIDE['heavy']); A['light']=bl(SIDE['light'])
                 A['hurt']=[pose(f,aN=-30*d,lean=9*d,bx=-2*d,ha=6*d)]
                 kn=[(70,-95,0),(75,-100,0)]
                 A['down']=[pose(f,aN=20*d,lean=-6*d,by=2,near=(20,-34,0),far=(-10,-20,0)),pose(f,aN=22*d,lean=-10*d,by=7,ha=-6*d,near=(55,-75,0),far=(-5,-60,0)),pose(f,aN=16*d,lean=-12*d,by=9,ha=-14*d,hy=1,near=(72,-92,0),far=(-4,-78,0),dim=.5),pose(f,aN=16*d,lean=-12*d,by=10,ha=-16*d,hy=1,near=(72,-92,0),far=(-4,-78,0),dim=.5)]
             elif up:
                 A['attack']=[pose(f,aR=a,lean=l,bx=x,by=y) for a,l,x,y in[(95,-4,0,1),(140,0,0,0),(172,3,0,-1),(60,2,0,0)]]
                 A['cast']=[pose(f,aL=a,by=y) for a,y in[(-30,1),(-168,-1),(-160,0)]]
+                bl=lambda rows:[pose(f,aL=-10,aR=10,by=dn,hipx=x,lean=l,fold=fo,hy=h,ha=-l*.6,legx=lx,feet=ft) for dn,x,l,fo,h,lx,ft in rows]
+                A['heavy']=bl([(1,2,-7,1,0,(-2,3),(-2,1)),(3,3,-12,1,1,(-3,4),(-2,1)),(0,0,-3,1.04,0,(-2,3),(-3,1)),(3,-1,6,.9,2,(-3,4),(-4,2)),(4,-1,8,.86,3,(-3,4),(-4,2)),(2,0,3,.95,1,(-2,3),(-2,1))])
+                A['light']=bl([(1,1,-4,1,0,(-1,2),(-1,1)),(2,2,-8,1,0,(-2,3),(-1,1)),(0,0,-1,1,0,(-1,2),(-2,1)),(2,-1,4,.95,1,(-2,3),(-3,1)),(2,-1,6,.92,1,(-2,3),(-3,1)),(1,0,2,1,0,(-1,1),(-1,0))])
                 A['hurt']=[pose(f,aL=-28,aR=28,by=2,lean=5,ha=6)]
                 A['down']=[pose(f,by=2,sq=.85,hy=1),pose(f,sq=.6,hy=2,aL=-5,aR=5),pose(f,sq=.45,hy=3,aL=-8,aR=8,dim=.5),pose(f,sq=.45,hy=4,by=1,aL=-8,aR=8,dim=.5)]
             else:
                 A['attack']=[pose(f,aL=a,lean=l,bx=x,by=y) for a,l,x,y in[(-105,5,0,0),(-55,2,0,1),(28,-4,1,2),(16,-2,0,1)]]
                 A['cast']=[pose(f,aR=a,by=y) for a,y in[(30,1),(-22,2),(-18,1)]]
+                bl=lambda rows:[pose(f,aL=-10,aR=10,by=dn,hipx=x,lean=l,fold=fo,hy=h,ha=-l*.6,legx=lx,feet=ft) for dn,x,l,fo,h,lx,ft in rows]
+                A['heavy']=bl([(1,-2,7,1,0,(-3,2),(-1,1)),(3,-3,12,1,1,(-4,3),(-2,1)),(0,0,3,1.04,0,(-3,2),(-1,2)),(3,1,-6,.9,2,(-4,3),(-3,2)),(5,1,-8,.86,3,(-4,3),(-3,2)),(2,0,-3,.95,1,(-3,2),(-1,1))])
+                A['light']=bl([(1,-1,4,1,0,(-2,1),(0,1)),(2,-2,8,1,0,(-3,2),(-1,1)),(0,0,1,1,0,(-2,1),(0,1)),(2,1,-4,.95,1,(-3,2),(-2,2)),(3,1,-6,.92,1,(-3,2),(-2,2)),(1,0,-2,1,0,(-1,1),(0,0))])
                 A['hurt']=[pose(f,aL=-32,aR=32,by=1,lean=-6,ha=-8)]
                 A['down']=[pose(f,by=2,sq=.85,hy=1),pose(f,sq=.6,hy=2,aL=6,aR=-6,ha=4),pose(f,sq=.45,hy=3,aL=10,aR=-10,ha=8,dim=.5),pose(f,sq=.45,hy=4,by=1,aL=10,aR=-10,ha=8,dim=.5)]
             return A

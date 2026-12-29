@@ -9,6 +9,8 @@ var kind := "fire"
 var velocity := Vector2.ZERO
 var damage := 10.0
 var from_player := false
+var through := false          # a fully drawn arrow goes on after the first one
+var _been: Array = []
 var _life := 2.6
 
 @onready var sprite: AnimatedSprite2D = $Sprite
@@ -40,6 +42,7 @@ func _ready() -> void:
 	glow.position.y = -HEIGHT
 	glow.modulate = TINT[kind]
 	glow.visible = kind != "arrow_wood"
+	Settings.glide(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -53,7 +56,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if from_player:
 		for t in get_tree().get_nodes_in_group("hittable"):
-			if t.global_position.distance_to(global_position) < float(t.radius) + 8.0 and t.take_hit(damage, velocity.normalized() * 90.0):
+			if t not in _been and t.global_position.distance_to(global_position) < float(t.radius) + 8.0 and t.take_hit(damage, velocity.normalized() * 90.0):
+				if through:
+					_been.append(t)
+					continue
 				_pop()
 				return
 	else:

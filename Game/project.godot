@@ -5,7 +5,7 @@ config_version=5
 
 config/name="Ashes of Eternity"
 config/description="Dark fantasy pixel-art game. See ../Docs/README.md"
-config/version="0.19.0"
+config/version="0.32.1"
 run/main_scene="res://scenes/ui/main_menu.tscn"
 run/main_scene.dray="res://scenes/world/dray_hall.tscn"
 config/name.dray="Ashes of Eternity - Dray"
@@ -40,6 +40,8 @@ window/stretch/scale_mode="integer"
 [physics]
 
 2d/default_gravity=0.0
+common/physics_interpolation=true
+common/physics_jitter_fix=0.0
 
 [rendering]
 

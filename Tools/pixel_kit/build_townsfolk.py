@@ -14,9 +14,11 @@ WHO=dict(bram=(16,16,33,13,9,[((28,8,38,43),up(0,0,1,2,2,1,0,0))]),
  osmund=(14,20,38,13,9,[((25,7,45,28),up(0,0,1,1,1,1,0,0))]),twins=(24,10,24,24,14,[((4,0,19,10),up(0,0,0,0,-1,-1,-1,0)),((31,0,46,10),up(-1,0,0,0,0,0,0,-1))]),
  maribel=(14,18,32,12,8,[((22,11,34,15),[(0,0),(0,-1),(0,0),(1,0),(0,0),(0,-1),(-1,0),(0,0)])]),
  hesta=(14,14,29,13,9,[((27,12,38,43),up(0,0,2,4,4,3,0,-1))]),dov=(21,10,27,12,8,[((0,18,13,34),[(0,0),(1,0),(1,0),(0,0),(0,0),(-1,0),(-1,0),(0,0)]),((31,18,44,33),[(0,0),(0,0),(1,0),(1,0),(0,0),(0,0),(-1,0),(-1,0)])]),
- nyx=(23,15,33,14,9,[((0,14,13,47),[(0,0),(0,0),(1,0),(2,0),(1,0),(0,0),(0,0),(0,0)]),((37,14,46,36),[(0,0),(0,0),(-1,0),(-2,0),(-1,0),(0,0),(0,0),(0,0)])]))
+ nyx=(23,15,33,14,9,[((0,14,13,47),[(0,0),(0,0),(1,0),(2,0),(1,0),(0,0),(0,0),(0,0)]),((37,14,46,36),[(0,0),(0,0),(-1,0),(-2,0),(-1,0),(0,0),(0,0),(0,0)])]),
+ # the volcano
+ cinder=(12,16,31,13,9,[]),ferro=(27,19,31,15,10,[]),ilse=(13,17,34,13,9,[((31,2,40,20),[(0,0),(0,0),(1,0),(1,1),(1,0),(0,0),(0,0),(0,0)])]),aurelio=(14,20,30,12,8,[]))
 WALK=dict(emil=(44,15),pip=(33,16))         # hem of the coat, middle between the legs
-SRC=dict(bram='cook',wenna='beekeeper',pip='pip',corvin='gravedigger',nonna='knitter',emil='postman',fennick='jester',quill='taxman',vane='doctor',osmund='astronomer',twins='twins',maribel='pilgrim',hesta='smithwoman',dov='glassblower',nyx='mothseller')
+SRC=dict(bram='cook',wenna='beekeeper',pip='pip',corvin='gravedigger',nonna='knitter',emil='postman',fennick='jester',quill='taxman',vane='doctor',osmund='astronomer',twins='twins',maribel='pilgrim',hesta='smithwoman',dov='glassblower',nyx='mothseller',cinder='cinder',ferro='coalman',ilse='lanternwoman',aurelio='noble')
 def down(o,row):        # everything above the row sinks one pixel
     q=o.copy(); q[1:row+1]=o[:row]; q[0]=0; return q
 def move(o,box,d,keep=False):        # keep = inside the body, so nothing may open up behind it
@@ -63,6 +65,8 @@ def make(k):
     id_='npc_'+k; os.makedirs(N+id_,exist_ok=True); Image.fromarray(S).save(f'{N}{id_}/{id_}.png'); open(f'{N}{id_}/{id_}_frames.tres','w').write(tres(id_,w,h,[(a,len(f),v) for a,f,v in R]))
     json.dump(dict(id=id_,frame=[w,h],foot=[fx+P,h],body=[solid*2,base.shape[0]],hover=0,directions=['side'],anchors={},shadow=sh,solid=solid),open(f'{N}{id_}/{id_}.json','w'),separators=(',',':'))
 if __name__=='__main__':
+    import sys
+    if sys.argv[1:]: [make(k) for k in sys.argv[1:]]; sys.exit()
     for k in WHO: make(k)
     import sys; sys.path.insert(0,os.path.join(H,'..','art_pipeline')); import build_people as BP
     j,o=BP.base('npc_young_woman'); t=j['foot'][1]-53; BP.write('npc_innkeeper','npc_young_woman',BP.recolour(o,[(270,360,0,t+9,28,.55,1.15),(0,360,t+12,t+48,352,.46,1.05)],.66),39); print('people',len(WHO)+1)
